@@ -1,7 +1,8 @@
 from django.db import models
+import uuid
 
 class Annonce(models.Model):
-    id_annonce = models.IntegerField(primary_key=True)
+    id_annonce = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     id_entreprise = models.ForeignKey('Entreprise', models.DO_NOTHING, db_column='id_entreprise')
     cp_annonce = models.CharField(max_length=100)
     ville_annonce = models.CharField(max_length=100)
@@ -12,7 +13,6 @@ class Annonce(models.Model):
     descrip_annonce = models.CharField(max_length=1000)
 
     class Meta:
-        managed = False
         db_table = 'annonce'
 
     def __str__(self):
@@ -20,7 +20,7 @@ class Annonce(models.Model):
 
 
 class Candidature(models.Model):
-    id_candidature = models.IntegerField(primary_key=True)
+    id_candidature = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     id_annonce = models.ForeignKey(Annonce, models.DO_NOTHING, db_column='id_annonce')
     id_user = models.ForeignKey('Utilisateur', models.DO_NOTHING, db_column='id_user')
     date = models.DateTimeField()
@@ -31,14 +31,13 @@ class Candidature(models.Model):
     email_user = models.CharField(max_length=100)
 
     class Meta:
-        managed = False
         db_table = 'candidature'
     def __str__(self):
         return self.nom_user
 
 
 class Entreprise(models.Model):
-    id_entreprise = models.IntegerField(primary_key=True)
+    id_entreprise = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     nom_entreprise = models.CharField(max_length=100)
     descrip_entreprise = models.CharField(max_length=1000)
     secteur_entreprise = models.CharField(max_length=1000)
@@ -46,14 +45,13 @@ class Entreprise(models.Model):
     logo_url_entreprise = models.CharField(max_length=1000)
 
     class Meta:
-        managed = False
         db_table = 'entreprise'
     def __str__(self):
         return self.nom_entreprise
 
 
 class Utilisateur(models.Model):
-    id_user = models.IntegerField(primary_key=True)
+    id_user = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     nom_user = models.CharField(max_length=100)
     prenom_user = models.CharField(max_length=100)
     mail_user = models.CharField(unique=True, max_length=100)
@@ -67,8 +65,7 @@ class Utilisateur(models.Model):
     id_entreprise = models.ForeignKey(Entreprise, models.SET_NULL, db_column='id_entreprise', blank=True, null=True)
 
     class Meta:
-        managed = False
-        db_table = 'user'
+        db_table = 'utilisateur'
 
     def __str__(self):
         return self.nom_user

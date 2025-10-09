@@ -1,0 +1,74 @@
+from django.db import models
+
+class Annonce(models.Model):
+    id_annonce = models.IntegerField(primary_key=True)
+    id_entreprise = models.ForeignKey('Entreprise', models.DO_NOTHING, db_column='id_entreprise')
+    cp_annonce = models.CharField(max_length=100)
+    ville_annonce = models.CharField(max_length=100)
+    type_contrat = models.CharField(max_length=100)
+    salaire = models.CharField(max_length=200)
+    avantage = models.CharField(max_length=1000)
+    titre_poste = models.CharField(max_length=100)
+    descrip_annonce = models.CharField(max_length=1000)
+
+    class Meta:
+        managed = False
+        db_table = 'annonce'
+
+    def __str__(self):
+        return self.titre_poste
+
+
+class Candidature(models.Model):
+    id_candidature = models.IntegerField(primary_key=True)
+    id_annonce = models.ForeignKey(Annonce, models.DO_NOTHING, db_column='id_annonce')
+    id_user = models.ForeignKey('Utilisateur', models.DO_NOTHING, db_column='id_user')
+    date = models.DateTimeField()
+    message = models.CharField(max_length=1000, blank=True, null=True)
+    nom_user = models.CharField(max_length=100)
+    prenom_user = models.CharField(max_length=100)
+    tel_user = models.IntegerField()
+    email_user = models.CharField(max_length=100)
+
+    class Meta:
+        managed = False
+        db_table = 'candidature'
+    def __str__(self):
+        return self.nom_user
+
+
+class Entreprise(models.Model):
+    id_entreprise = models.IntegerField(primary_key=True)
+    nom_entreprise = models.CharField(max_length=100)
+    descrip_entreprise = models.CharField(max_length=1000)
+    secteur_entreprise = models.CharField(max_length=1000)
+    url_site_entreprise = models.CharField(max_length=1000)
+    logo_url_entreprise = models.CharField(max_length=1000)
+
+    class Meta:
+        managed = False
+        db_table = 'entreprise'
+    def __str__(self):
+        return self.nom_entreprise
+
+
+class Utilisateur(models.Model):
+    id_user = models.IntegerField(primary_key=True)
+    nom_user = models.CharField(max_length=100)
+    prenom_user = models.CharField(max_length=100)
+    mail_user = models.CharField(unique=True, max_length=100)
+    tel_user = models.CharField(max_length=20)
+    adresse_user = models.CharField(max_length=100)
+    cp_user = models.CharField(max_length=10)
+    pays_user = models.CharField(max_length=100)
+    employeur_user = models.IntegerField(blank=True, null=True)
+    mdp_user = models.CharField(max_length=100)
+    cv = models.CharField(max_length=200, blank=True, null=True)
+    id_entreprise = models.ForeignKey(Entreprise, models.SET_NULL, db_column='id_entreprise', blank=True, null=True)
+
+    class Meta:
+        managed = False
+        db_table = 'user'
+
+    def __str__(self):
+        return self.nom_user

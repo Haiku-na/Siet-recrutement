@@ -1,0 +1,24 @@
+from .models import Annonce, Entreprise, Utilisateur, Candidature
+from rest_framework import serializers
+
+class AnnonceSerializer(serializers.ModelSerializer):
+    class Meta: 
+        model = Annonce
+        fields = ["id_annonce","id_entreprise","cp_annonce","ville_annonce","type_contrat","salaire","avantage","titre_poste","descrip_annonce"]
+        read_only_fields = ["id_annonce"]
+
+class EntrepriseSerializer(serializers.ModelSerializer):
+    class Meta : 
+        model = Entreprise
+        fields = ["id_entreprise","nom_entreprise","descrip_entreprise","secteur_entreprise","url_site_entreprise","logo_url_entreprise"]
+        read_only_fields=["id_entreprise"]
+class UserSerializer(serializers.ModelSerializer): 
+    class Meta:
+        model = Utilisateur
+        fields = ["id_user","nom_user","prenom_user","mail_user","tel_user","adresse_user","cp_user","pays_user","employeur_user","mdp_user","cv"]
+        read_only_fields=["id_user"]
+
+class CandidatureSerializer(serializers.ModelSerializer):
+    class Meta : Candidature
+    fields=["id_candidature","id_annonce","id_user","date","message","nom_user","prenom_user","tel_user","email_user"]
+    read_only_fields = ["id_candidature"]

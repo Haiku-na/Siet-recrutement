@@ -1,5 +1,6 @@
 from django.db import models
 import uuid
+from phonenumber_field.modelfields import PhoneNumberField
 
 class Annonce(models.Model):
     id_annonce = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
@@ -23,17 +24,17 @@ class Candidature(models.Model):
     id_candidature = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     id_annonce = models.ForeignKey(Annonce, models.DO_NOTHING, db_column='id_annonce')
     id_user = models.ForeignKey('Utilisateur', models.DO_NOTHING, db_column='id_user')
-    date = models.DateTimeField()
+    date = models.DateTimeField(auto_now_add=True)
     message = models.CharField(max_length=1000, blank=True, null=True)
     nom_user = models.CharField(max_length=100)
     prenom_user = models.CharField(max_length=100)
-    tel_user = models.IntegerField()
+    tel_user = PhoneNumberField(region='FR')
     email_user = models.CharField(max_length=100)
 
     class Meta:
         db_table = 'candidature'
     def __str__(self):
-        return self.nom_user
+        return self.date
 
 
 class Entreprise(models.Model):
@@ -55,7 +56,7 @@ class Utilisateur(models.Model):
     nom_user = models.CharField(max_length=100)
     prenom_user = models.CharField(max_length=100)
     mail_user = models.CharField(unique=True, max_length=100)
-    tel_user = models.CharField(max_length=20)
+    tel_user = PhoneNumberField(region='FR')
     adresse_user = models.CharField(max_length=100)
     cp_user = models.CharField(max_length=10)
     pays_user = models.CharField(max_length=100)
@@ -68,4 +69,4 @@ class Utilisateur(models.Model):
         db_table = 'utilisateur'
 
     def __str__(self):
-        return self.nom_user
+        return self.prenom_user+" "+self.nom_user

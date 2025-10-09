@@ -19,6 +19,7 @@ class UserSerializer(serializers.ModelSerializer):
         read_only_fields=["id_user"]
 
 class CandidatureSerializer(serializers.ModelSerializer):
-    class Meta : Candidature
-    fields=["id_candidature","id_annonce","id_user","date","message","nom_user","prenom_user","tel_user","email_user"]
-    read_only_fields = ["id_candidature"]
+    class Meta : 
+        model = Candidature
+        fields=["id_candidature","id_annonce","id_user","date","message","nom_user","prenom_user","tel_user","email_user"]
+        read_only_fields = ["id_candidature","date"]

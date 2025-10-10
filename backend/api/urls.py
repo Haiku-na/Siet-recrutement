@@ -9,7 +9,7 @@ urlpatterns = [
     path('entreprise/<uuid:id_entreprise>/',views.EntrepriseRetrieveUpdateDestroyView.as_view()),
 
     path('utilisateur/',views.UserListCreateView.as_view()),
-    path('utilisateur/<uuid:id_utilisateur>/',views.UserRetrieveUpdateDestroyView.as_view()),
+    path('utilisateur/<uuid:id_user>/',views.UserRetrieveUpdateDestroyView.as_view()),
 
     path('candidature/',views.CandidatureListCreateView.as_view()),
     path('candidature/<uuid:id_candidature>/',views.CandidatureRetrieveUpdateDestroyView.as_view())

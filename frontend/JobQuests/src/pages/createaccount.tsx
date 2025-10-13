@@ -1,2 +1,0 @@
-import ConnexionPage from "./connexionpage";
-

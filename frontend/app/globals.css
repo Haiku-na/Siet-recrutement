@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+.htmlpage, .bodypage, .pageroot{
+    height: 100vh;
+    width: 100vw;
+    margin: 0;
+    padding: 0;
+    background-image: url("/backgroundmed.gif");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    overflow: hidden;
+}
+
+.h1page{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 200px;
+    color: hsl(9, 26%, 89%);
+    font-family: Trattatello, fantasy;
+}
+
+
+.navbar {
+  background-color: rgba(230, 215, 215, 0.6); 
+  text-shadow: 1px 1px 2px brown;
+  padding: 1rem 1.5rem;
+  color: aliceblue;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.navbar a {
+  color: white;
+  text-decoration: none;
+}
+
+.navbar a:hover {
+  color: rgb(255, 123, 0); 
+}
+
+.img1{
+    display: inline-block;
+    width: 40px;
+    margin-top: -5%;
+}
+
+
+.Sbar{
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+} 

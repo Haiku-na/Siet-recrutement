@@ -1,78 +1,86 @@
-"use client"
+"use client";
 import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-function ConnexionPage() {
-    const [email, setEmail] = useState<string>("");
-    const [password, setPassword] = useState<string>("");
+import { useUser } from "../contexts/UserContext";
 
+export default function ConnexionPage() {
+    const { setUser } = useUser();
     const router = useRouter();
+    const [email, setEmail] = useState("");
+    const [password, setPassword] = useState("");
+    const [message, setMessage] = useState("");
+    const [isError, setIsError] = useState(false);
 
-    const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
-        console.log("Tentative de connexion avec :", email, password);
+        setMessage("Tentative de connexion...");
+        setIsError(false);
+
+        try {
+            const res = await fetch("http://localhost:8000/api/connexion/", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ email, password }),
+            });
+
+            const data = await res.json();
+
+            if (res.ok) {
+                setMessage(`${data.message}`);
+                setIsError(false);
+                localStorage.setItem("user", JSON.stringify(data.user));
+                setUser(data.user);
+
+                setTimeout(() => router.push("/annonces"), 1000);
+            } else {
+                setMessage(`Échec: ${data.message || "Erreur inconnue"}`);
+                setIsError(true);
+            }
+        } catch (err) {
+            setMessage("Erreur réseau. Le serveur est-il accessible ?");
+            setIsError(true);
+            console.error(err);
+        }
     };
 
     return (
-        <div className="min-h-screen w-full bg-cover bg-center bg-no-repeat flex items-center justify-center">
+        <div className="min-h-screen flex items-center justify-center bg-[url('/backgroundmed.gif')]">
             <div className="bg-[#fdf6e3] border-4 border-[#d2b48c] shadow-xl rounded-xl p-8 w-[90%] max-w-md font-serif">
-                <h1 className=" text-3xl text-center text-[#5c3a21]">Bienvenue</h1>
+                <h1 className="text-3xl text-center text-[#5c3a21]">Bienvenue</h1>
                 <p className="mt-4 text-center text-[#5c3a21]">
-                    L’heure est venue de brandir ton talent.
-                    <br /> Crée ton compte ou connecte-toi pour rejoindre la guilde.
+                    L’heure est venue de brandir ton talent.<br />
+                    Crée ton compte ou connecte-toi pour rejoindre la guilde.
                 </p>
 
-                <form onSubmit={handleSubmit} className="space-y-5">
-                    <div>
-                        <label className="block mb-1">Email</label>
-                        <input
-                            type="email"
-                            className="w-full p-2 border rounded"
-                            value={email}
-                            onChange={(e) => setEmail(e.target.value)}
-                            required
-                        />
+                {message && (
+                    <div className={`mt-4 p-3 rounded-lg text-center font-bold ${isError ? "bg-red-200 text-red-800" : "bg-green-200 text-green-800"}`}>
+                        {message}
                     </div>
+                )}
 
+                <form onSubmit={handleSubmit} className="space-y-5 mt-5">
                     <div>
-                        <label className="block mb-1">Mot de passe</label>
-                        <input
-                            type="password"
-                            className="w-full p-2 border rounded"
-                            value={password}
-                            onChange={(e) => setPassword(e.target.value)}
-                            required
-                        />
+                        <label className="block mb-1 text-[#5c3a21]">Email</label>
+                        <input type="email" className="w-full p-2 border rounded border-[#d2b48c]" value={email} onChange={(e) => setEmail(e.target.value)} required />
                     </div>
-
+                    <div>
+                        <label className="block mb-1 text-[#5c3a21]">Mot de passe</label>
+                        <input type="password" className="w-full p-2 border rounded border-[#d2b48c]" value={password} onChange={(e) => setPassword(e.target.value)} required />
+                    </div>
                     <div className="flex justify-center">
-                        <button
-                            type="button"
-                            onClick={() => router.push("/login")}
-                            className="group relative inline-flex bg-[#FDFDEA]"
-                        >
-                            <span className="relative px-2 py-2.5 border rounded-xl transition-all ease-in duration-200
-                  dark:bg-gray-900 group-hover:bg-yellow-100 group-hover:dark:bg-gray-700">
-                                Se connecter
-                            </span>
+                        <button type="submit" className="px-4 py-2 bg-[#FDFDEA] border border-[#5c3a21] rounded-xl hover:bg-[#d2b48c] transition-colors" >
+                            Se connecter
                         </button>
                     </div>
 
-                    <p className="text-[#5c3a21]">
-                        <br />
+                    <p className="text-[#5c3a21] text-center mt-6">
                         Point de grimoire ? Forgez votre compte pour entrer dans la guilde!
                     </p>
-
                     <div className="flex justify-center">
-                        <Link href="/register" passHref>
-                            <button
-                                type="button"
-                                className="group relative inline-flex bg-[#FDFDEA]"
-                            >
-                                <span className="relative px-2 py-2.5 border rounded-xl transition-all ease-in duration-200
-                    dark:bg-gray-900 group-hover:bg-yellow-100 group-hover:dark:bg-gray-700">
-                                    Créer ton compte
-                                </span>
+                        <Link href="/register">
+                            <button type="button" className="px-4 py-2 bg-[#FDFDEA] border border-[#5c3a21] rounded-xl hover:bg-[#d2b48c] transition-colors">
+                                Créer ton compte
                             </button>
                         </Link>
                     </div>
@@ -81,5 +89,3 @@ function ConnexionPage() {
         </div>
     );
 }
-
-export default ConnexionPage;

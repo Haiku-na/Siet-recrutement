@@ -51,38 +51,32 @@ export default function Publier() {
     titre_poste: "",
     descrip_annonce: "",
   });
-
-  useEffect(() => {
-    const getCurrentUser = async () => {
-      try {
-        const res = await api.get<Utilisateur>("utilisateur/b8db9ca3-031b-4c20-a7c4-90b80b8dea7a/");
-        setUser(res.data);
-      } catch (error) {
-        console.error("Erreur récupération utilisateur", error);
-        toast.error("Impossible de récupérer l'utilisateur");
+  const getCurrentUser = () => {
+    try {
+      const storedUser = localStorage.getItem("user");
+      if (storedUser) {
+        setUser(JSON.parse(storedUser));
+      } else {
+        console.warn("Aucun utilisateur connecté trouvé dans le localStorage.");
+        setUser(null);
       }
-    };
-    getCurrentUser();
-  }, []);
-
-  useEffect(() => {
-    const getEntreprises = async () => {
-      try {
-        const res = await api.get<Entreprise[]>("entreprise/");
-        setEntreprises(res.data);
-      } catch (error) {
-        console.log("Erreur chargement entreprises", error);
-        toast.error("Erreur chargement entreprises");
-      }
-    };
-    getEntreprises();
-  }, []);
-
+    } catch (error) {
+      console.error("Erreur récupération utilisateur depuis le localStorage", error);
+    }
+  };
+  const getEntreprises = async () => {
+    try {
+      const res = await api.get<Entreprise[]>("entreprise/");
+      setEntreprises(res.data);
+    } catch (error) {
+      console.log("Erreur chargement entreprises", error);
+      toast.error("Erreur chargement entreprises");
+    }
+  };
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
     setAnnonce({ ...annonce, [name]: value });
   };
-
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
@@ -102,12 +96,16 @@ export default function Publier() {
       toast.error("Erreur lors de la publication");
     }
   };
+  useEffect(() => {
+    getCurrentUser();
+    getEntreprises();
+  }, []);
 
   if (!user) return (
-    <p  className="text-2xl font-bold text-center text-white ">Chargement...</p>
+    <p className="text-2xl font-bold text-center text-white ">Chargement...</p>
   );
   if (user.employeur_user !== 1) return (
-    <p  className="text-2xl font-bold text-center text-white mb-4">Seuls les recruteurs peuvent publier une annonce.</p>
+    <p className="text-2xl font-bold text-center text-white mb-4">Seuls les recruteurs peuvent publier une annonce.</p>
   );
   return (
     <div className="flex justify-center items-center min-h-screen">

@@ -71,15 +71,20 @@ export default function Annonces() {
     return entreprise ? entreprise.nom_entreprise : id;
   };
 
-  const getCurrentUser = async () => {
+  const getCurrentUser = () => {
     try {
-      const res = await api.get<Utilisateur>("utilisateur/b8db9ca3-031b-4c20-a7c4-90b80b8dea7a/");
-      setUser(res.data);
+      const storedUser = localStorage.getItem("user");
+      if (storedUser) {
+        setUser(JSON.parse(storedUser));
+      } else {
+        console.warn("Aucun utilisateur connecté trouvé dans le localStorage.");
+        setUser(null);
+      }
     } catch (error) {
-      console.error("Erreur récupération utilisateur", error);
-      toast.error("Impossible de récupérer l'utilisateur");
+      console.error("Erreur récupération utilisateur depuis le localStorage", error);
     }
   };
+
 
   useEffect(() => {
     getAnnonces();
@@ -108,10 +113,8 @@ export default function Annonces() {
                 </div>
               </div>
 
-              <button
-                onClick={() => setSelectedAnnonce(annonce)}
-                className=" cursor-pointer mt-auto px-3 py-1 text-sm text-white bg-[#5c3a21] rounded hover:bg-amber-900/30"
-              >
+              <button onClick={() => setSelectedAnnonce(annonce)}
+                className=" cursor-pointer mt-auto px-3 py-1 text-sm text-white bg-[#5c3a21] rounded hover:bg-amber-900/30">
                 Voir plus
               </button>
             </div>
@@ -123,11 +126,8 @@ export default function Annonces() {
 
         <div className="fixed inset-0 flex justify-center items-center z-50 p-4">
           <div className="bg-[#f4e8d8] rounded-lg  border-4 border-amber-900/30 w-full max-w-3xl p-6 relative overflow-y-auto max-h-full shadow-xl">
-
-            <button
-              onClick={() => setSelectedAnnonce(null)}
-              className="absolute top-4 right-4 text-red-500 font-bold text-xl cursor-pointer "
-            >
+            <button onClick={() => setSelectedAnnonce(null)}
+              className="absolute top-4 right-4 text-red-500 font-bold text-xl cursor-pointer">
               ✕
             </button>
             <h2 className="text-2xl font-bold mb-4">{selectedAnnonce.titre_poste}</h2>
@@ -141,9 +141,11 @@ export default function Annonces() {
             <p className="mt-4"><strong>Description:</strong></p>
             <p className="whitespace-pre-wrap">{selectedAnnonce.descrip_annonce}</p>
             {user && user.employeur_user !== 1 && (
-              <button className="cursor-pointer mt-3 px-3 py-1 text-sm text-white bg-[#5c3a21] rounded hover:bg-amber-900/30">
-                Postuler
-              </button>
+              <Link href={`/annonces/${selectedAnnonce.id_annonce}`}>
+                <button className="cursor-pointer mt-3 px-3 py-1 text-sm text-white bg-[#5c3a21] rounded hover:bg-amber-900/30">
+                  Postuler
+                </button>
+              </Link>
             )}
           </div>
         </div>

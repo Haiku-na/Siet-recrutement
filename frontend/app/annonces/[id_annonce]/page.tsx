@@ -19,6 +19,8 @@ type Annonce = {
   date_publication: string;
 };
 
+
+
 type Candidature = {
     id_candidature : string;
     id_annonce  : string;
@@ -62,6 +64,8 @@ export default function PageAnnonce() {
   if (!annonce) return <p className="text-center mt-10">Chargement...</p>;
 
   return (
-    <div>ok</div>
+    <div className="flex justify-center items-center min-h-screen">
+     COUCOU
+    </div>
   );
 }

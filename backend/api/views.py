@@ -1,8 +1,43 @@
 from django.shortcuts import render
-
 from .serializers import AnnonceSerializer,EntrepriseSerializer,UserSerializer,CandidatureSerializer
 from .models import Annonce,Entreprise,Utilisateur, Candidature
 from rest_framework import generics
+from rest_framework.views import APIView
+from rest_framework.response import Response 
+from rest_framework import status
+
+class ConnexionView(APIView):
+    def post(self, request):
+
+        email = request.data.get('email')
+        password = request.data.get('password')
+
+        if not email or not password:
+            return Response(
+                {'message': 'Email et mot de passe requis.'},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+        
+        try:
+            utilisateur = Utilisateur.objects.get(mail_user=email)
+        except Utilisateur.DoesNotExist:
+            return Response(
+                {'message': 'Email ou mot de passe incorrect.'},
+                status=status.HTTP_401_UNAUTHORIZED
+            )
+
+        if utilisateur.mdp_user == password:
+            serializer = UserSerializer(utilisateur)
+            
+            return Response({
+                'message': 'Connexion réussie ! Bienvenue dans la guilde.',
+                'user': serializer.data 
+            }, status=status.HTTP_200_OK)
+        else:
+
+            return Response(
+                {'message': 'Email ou mot de passe incorrect.'},
+                status=status.HTTP_401_UNAUTHORIZED)
 
 class AnnonceListCreateView(generics.ListCreateAPIView):
     queryset = Annonce.objects.all()

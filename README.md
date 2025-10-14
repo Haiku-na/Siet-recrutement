@@ -10,6 +10,9 @@ dans backend :
 
 créer environement virtuel + l'activée, ensuite télécharger tous les requierements et pymsql 
 
+puis installer les requirements : 
+pip install -r requirements.txt
+pip install pymysql ? 
 
 dans frontend 
 faire un npm install 

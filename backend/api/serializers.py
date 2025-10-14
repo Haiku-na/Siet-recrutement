@@ -5,7 +5,7 @@ from rest_framework import serializers
 class AnnonceSerializer(serializers.ModelSerializer):
     class Meta: 
         model = Annonce
-        fields = ["id_annonce","id_entreprise","cp_annonce","ville_annonce","type_contrat","salaire","avantage","titre_poste","descrip_annonce","date_publication"]
+        fields = ["id_annonce","id_entreprise","id_recruteur","cp_annonce","ville_annonce","type_contrat","salaire","avantage","titre_poste","descrip_annonce","date_publication"]
         read_only_fields = ["id_annonce","date_publication"]
 
 class EntrepriseSerializer(serializers.ModelSerializer):

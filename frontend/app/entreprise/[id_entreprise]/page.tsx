@@ -15,26 +15,26 @@ type Entreprise = {
 export default function PageEntreprise() {
   const { id_entreprise } = useParams();
   const [entreprise, setEntreprise] = useState<Entreprise | null>(null);
-
+  const fetchEntreprise = async () => {
+    try {
+      const res = await api.get<Entreprise>(`entreprise/${id_entreprise}/`);
+      setEntreprise(res.data);
+    } catch (error) {
+      console.error("Erreur chargement entreprise", error);
+      toast.error("Erreur chargement entreprise");
+    }
+  };
   useEffect(() => {
-    const fetchEntreprise = async () => {
-      try {
-        const res = await api.get<Entreprise>(`entreprise/${id_entreprise}/`);
-        setEntreprise(res.data);
-      } catch (error) {
-        console.error("Erreur chargement entreprise", error);
-        toast.error("Erreur chargement entreprise");
-      }
-    };
+
     fetchEntreprise();
-  }, [id_entreprise]);
+  });
 
   if (!entreprise) return <p className="text-center mt-10">Chargement...</p>;
 
   return (
     <div className="min-h-screen bg-cover text-[#5c3a21] p-8">
       <div className="max-w-3xl mx-auto bg-[#f4e8d8] p-6 rounded-lg border-4 border-amber-900/30 shadow-lg">
-        <img src={entreprise.logo_url_entreprise} alt={entreprise.nom_entreprise} className="w-24 h-24 rounded-full mx-auto mb-4"/>
+        <img src={entreprise.logo_url_entreprise} alt={entreprise.nom_entreprise} className="w-24 h-24 rounded-full mx-auto mb-4" />
         <h1 className="text-3xl font-bold text-center mb-2">
           🏰 {entreprise.nom_entreprise}
         </h1>

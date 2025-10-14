@@ -24,10 +24,27 @@ type Annonce = {
   descrip_annonce: string;
 }
 
+type Utilisateur = {
+  id_user: string;
+  nom_user: string,
+  prenom_user: string;
+  mail_user: string;
+  tel_user: string;
+  adresse_user: string;
+  cp_user: string;
+  pays_user: string;
+  employeur_user: number;
+  mdp_user: string;
+  cv: string;
+  id_entreprise: string;
+}
+
+
 export default function Annonces() {
   const [annonces, setAnnonces] = useState<Annonce[]>([])
   const [entreprises, setEntreprises] = useState<Entreprise[]>([])
   const [selectedAnnonce, setSelectedAnnonce] = useState<Annonce | null>(null)
+  const [user, setUser] = useState<Utilisateur | null>(null);
 
   const getAnnonces = async () => {
     try {
@@ -36,17 +53,6 @@ export default function Annonces() {
     } catch (error) {
       console.log("Erreur chargement annonces", error);
       toast.error("Erreur chargement annonces");
-    }
-  }
-
-  const deleteAnnonce = async (id_annonce: string) => {
-    try {
-      await api.delete(`annonce/${id_annonce}/`);
-      getAnnonces();
-      toast.success("Annonce supprimée");
-    } catch (error) {
-      console.log("Erreur suppression annonce", error);
-      toast.error("Erreur suppression annonce");
     }
   }
 
@@ -65,9 +71,21 @@ export default function Annonces() {
     return entreprise ? entreprise.nom_entreprise : id;
   };
 
+  const getCurrentUser = async () => {
+    try {
+      const res = await api.get<Utilisateur>("utilisateur/b8db9ca3-031b-4c20-a7c4-90b80b8dea7a/");
+      setUser(res.data);
+    } catch (error) {
+      console.error("Erreur récupération utilisateur", error);
+      toast.error("Impossible de récupérer l'utilisateur");
+    }
+  };
+
   useEffect(() => {
     getAnnonces();
     getEntreprises();
+    getCurrentUser();
+
   }, []);
   return (
     <div className="min-h-screen py-8 bg-cover text-[#5c3a21]">
@@ -115,14 +133,18 @@ export default function Annonces() {
             <h2 className="text-2xl font-bold mb-4">{selectedAnnonce.titre_poste}</h2>
             <Link href={`/entreprise/${selectedAnnonce.id_entreprise}`} className="text-lg font-semibold mb-2 hover:text-amber-900/30 cursor-pointer">
               🏰 {getEntrepriseName(selectedAnnonce.id_entreprise)}
-            </Link>            
+            </Link>
             <p className="mb-2">📍{selectedAnnonce.ville_annonce} ({selectedAnnonce.cp_annonce})</p>
             <p className="mb-2"><strong>Type de contrat:</strong> {selectedAnnonce.type_contrat}</p>
             <p className="mb-2"><strong>Salaire:</strong> {selectedAnnonce.salaire}</p>
             <p className="mb-2"><strong>Avantages:</strong> {selectedAnnonce.avantage}</p>
             <p className="mt-4"><strong>Description:</strong></p>
             <p className="whitespace-pre-wrap">{selectedAnnonce.descrip_annonce}</p>
-            <button className="cursor-pointer mt-3 px-3 py-1 text-sm text-white bg-[#5c3a21] rounded hover:bg-amber-900/30 ">Postuler</button>
+            {user && user.employeur_user !== 1 && (
+              <button className="cursor-pointer mt-3 px-3 py-1 text-sm text-white bg-[#5c3a21] rounded hover:bg-amber-900/30">
+                Postuler
+              </button>
+            )}
           </div>
         </div>
       )}

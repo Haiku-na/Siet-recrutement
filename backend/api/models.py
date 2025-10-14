@@ -1,10 +1,14 @@
 from django.db import models
 import uuid
 from phonenumber_field.modelfields import PhoneNumberField
+from django.utils import timezone
+
+
 
 class Annonce(models.Model):
     id_annonce = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     id_entreprise = models.ForeignKey('Entreprise', models.DO_NOTHING, db_column='id_entreprise')
+    id_recruteur = models.ForeignKey('Utilisateur',models.DO_NOTHING, db_column = 'id_user')
     cp_annonce = models.CharField(max_length=100)
     ville_annonce = models.CharField(max_length=100)
     type_contrat = models.CharField(max_length=100)
@@ -12,6 +16,7 @@ class Annonce(models.Model):
     avantage = models.CharField(max_length=1000)
     titre_poste = models.CharField(max_length=100)
     descrip_annonce = models.CharField(max_length=1000)
+    date_publication = models.DateTimeField(auto_now_add=True)
 
     class Meta:
         db_table = 'annonce'

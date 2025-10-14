@@ -3,6 +3,7 @@ from django.urls import path
 from . import views
 urlpatterns = [
     path('connexion/', views.ConnexionView.as_view(), name='api_connexion'),
+    path('admin/', admin.site.urls),
     
     path('annonce/', views.AnnonceListCreateView.as_view()),
     path('annonce/<uuid:id_annonce>/',views.AnnonceRetreiveUpdateDestroyView.as_view()),

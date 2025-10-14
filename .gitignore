@@ -2,3 +2,10 @@ __pycache__/
 env/
 *.pyc
 questJob.sql
+node_modules
+.venv
+.vscode
+venv
+frontend
+package-lock.json
+package.json

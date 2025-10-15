@@ -14,6 +14,7 @@ type Utilisateur = {
   mdp_user: string;
   cv: string;
   id_entreprise: string;
+  is_admin?: boolean;
 };
 
 type UserContextType = {

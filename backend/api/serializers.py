@@ -20,10 +20,16 @@ class UserSerializer(serializers.ModelSerializer):
         required=False, 
         allow_null=True)
     
+    is_admin = serializers.BooleanField(source='admin_user', read_only=True)
+
     class Meta:
         model = Utilisateur
-        fields = ["id_user","nom_user","prenom_user","mail_user","tel_user","adresse_user","cp_user","pays_user","employeur_user","mdp_user","cv","id_entreprise",]
-        read_only_fields=["id_user"]
+        fields = ["id_user","nom_user","prenom_user","mail_user","tel_user","adresse_user","cp_user","pays_user","employeur_user","mdp_user","cv","id_entreprise","is_admin"]
+        read_only_fields=["id_user","is_admin"]
+    
+    def get_is_admin(self, obj):
+        return obj.is_admin
+    
     def create(self, validated_data):
         validated_data['mdp_user'] = make_password(validated_data['mdp_user'])
         return super().create(validated_data)

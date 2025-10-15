@@ -71,6 +71,7 @@ class Utilisateur(models.Model):
     mdp_user = models.CharField(max_length=100)
     cv = models.FileField(upload_to='cv/', blank=True, null=True)
     id_entreprise = models.ForeignKey(Entreprise, models.SET_NULL, db_column='id_entreprise', blank=True, null=True)
+    admin_user = models.BooleanField(default=False)
 
     class Meta:
         db_table = 'utilisateur'

@@ -72,25 +72,14 @@ export default function Annonces() {
     return entreprise ? entreprise.nom_entreprise : id;
   };
 
-  const getCurrentUser = () => {
-    try {
-      const storedUser = localStorage.getItem("user");
-      if (storedUser) {
-        setUser(JSON.parse(storedUser));
-      } else {
-        console.warn("Aucun utilisateur connecté trouvé dans le localStorage.");
-        setUser(null);
-      }
-    } catch (error) {
-      console.error("Erreur récupération utilisateur depuis le localStorage", error);
-    }
-  };
-
   useEffect(() => {
-    getAnnonces();
-    getEntreprises();
-    getCurrentUser();
-
+    const storedUser = localStorage.getItem("user");
+    if (storedUser) {
+      const parsedUser = JSON.parse(storedUser);
+      setUser(parsedUser);
+      getAnnonces();
+      getEntreprises();
+    }
   }, []);
   return (
     <div className="min-h-screen py-8 bg-cover text-[#5c3a21]">

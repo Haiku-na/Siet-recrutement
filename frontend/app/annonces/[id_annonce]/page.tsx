@@ -172,11 +172,6 @@ export default function PageAnnonce() {
           <label className="font-semibold text-amber-900">Message</label>
           <textarea name="message" value={candidature.message} onChange={handleChange} rows={4} required className="border border-amber-900/30 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-amber-700" />
         </div>
-
-        <div className="flex flex-col">
-          <label className="font-semibold text-amber-900">Message</label>
-          <textarea name="message" value={candidature.message} onChange={handleChange} rows={4} required className="border border-amber-900/30 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-amber-700" />
-        </div>
         <button type="submit" className="mt-4 bg-amber-800 hover:bg-amber-700 text-white font-semibold rounded-lg p-3 transition duration-300">Créer l’annonce</button>
       </form>
     </div>

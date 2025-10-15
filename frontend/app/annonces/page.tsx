@@ -22,6 +22,7 @@ type Annonce = {
   avantage: string;
   titre_poste: string;
   descrip_annonce: string;
+  date_publication: string;
 }
 
 type Utilisateur = {
@@ -85,7 +86,6 @@ export default function Annonces() {
     }
   };
 
-
   useEffect(() => {
     getAnnonces();
     getEntreprises();
@@ -104,6 +104,15 @@ export default function Annonces() {
                 <div className="w-4 h-4 bg-[#5c3a21] rounded-full shadow-md"></div>
               </div>
               <h2 className="text-xl font-bold drop-shadow-md">{annonce.titre_poste}</h2>
+              <p className="space-y-2 text-sm">
+                {annonce.date_publication
+                  ? new Date(annonce.date_publication.split("/").reverse().join("-")).toLocaleDateString("fr-FR", {
+                    day: "2-digit",
+                    month: "long",
+                    year: "numeric",
+                  })
+                  : "Date inconnue"}
+              </p>
               <p className="space-y-2 text-sm border-t-2 border-amber-300 pt-3 mt-3">
                 🏰 {getEntrepriseName(annonce.id_entreprise)}
               </p>

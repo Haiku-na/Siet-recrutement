@@ -31,5 +31,5 @@ class UserSerializer(serializers.ModelSerializer):
 class CandidatureSerializer(serializers.ModelSerializer):
     class Meta : 
         model = Candidature
-        fields=["id_candidature","id_annonce","id_user","date","message","nom_user","prenom_user","tel_user","email_user"]
+        fields=["id_candidature","id_annonce","id_user","date","message","nom_user","prenom_user","tel_user","email_user","statut"]
         read_only_fields = ["id_candidature","date"]

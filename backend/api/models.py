@@ -35,6 +35,7 @@ class Candidature(models.Model):
     prenom_user = models.CharField(max_length=100)
     tel_user = PhoneNumberField(region='FR')
     email_user = models.CharField(max_length=100)
+    statut = models.CharField(max_length=50)
 
     class Meta:
         db_table = 'candidature'

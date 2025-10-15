@@ -22,8 +22,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <body className={`${geistSans.variable} ${geistMono.variable} antialiased bg-[url('/backgroundmed.gif')]`}>
+    <html lang="en" className="h-screen">
+      <body className={`h-screen bg-cover ${geistSans.variable} ${geistMono.variable} antialiased bg-[url('/backgroundmed.gif')] `} >
         <UserProvider>
         <Toaster />
         <Navbar />

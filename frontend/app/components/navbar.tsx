@@ -66,7 +66,7 @@ export default function Navbar() {
           {user?.employeur_user === 1 ? (
             <>
               <li><Link href="/annonces" className="hover:text-gray-300">Quêtes</Link></li>
-              <li><Link href="/" className="hover:text-gray-300">Mes quêtes</Link></li>
+              <li><Link href="/entreprise" className="hover:text-gray-300">Mes quêtes</Link></li>
               <li><Link href="/publier" className="hover:text-gray-300">Publier une quête</Link></li>
             </>
           ) : user ? (

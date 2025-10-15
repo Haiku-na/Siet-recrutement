@@ -14,6 +14,7 @@ type Entreprise = {
 
 type Annonce = {
   id_entreprise: string;
+  id_recruteur? : string;
   cp_annonce: string;
   ville_annonce: string;
   type_contrat: string;
@@ -83,8 +84,14 @@ export default function Publier() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+     if (!user) {
+    toast.error("Utilisateur non connecté !");
+    return; 
+  }
     try {
-      await api.post("annonce/", annonce);
+      const annonceData = { ...annonce, id_recruteur: user.id_user };
+
+      await api.post("annonce/", annonceData);
       setAnnonce({
         id_entreprise: "",
         cp_annonce: "",

@@ -35,8 +35,8 @@ class Candidature(models.Model):
     prenom_user = models.CharField(max_length=100)
     tel_user = PhoneNumberField(region='FR')
     email_user = models.CharField(max_length=100)
-    statut = models.CharField(max_length=50)
-    cv = models.CharField(max_length=500)
+    statut = models.CharField(max_length=50, default= 'En attente')
+    cv = models.FileField(upload_to='cv/', blank=True, null=True)
 
     class Meta:
         db_table = 'candidature'

@@ -34,6 +34,9 @@ class UserSerializer(serializers.ModelSerializer):
         return super().update(instance, validated_data)
 
 class CandidatureSerializer(serializers.ModelSerializer):
+    id_user = serializers.PrimaryKeyRelatedField(queryset=Utilisateur.objects.all())
+    id_annonce = serializers.PrimaryKeyRelatedField(queryset=Annonce.objects.all())
+    cv = serializers.FileField(required=False, allow_null=True)
     class Meta : 
         model = Candidature
         fields=["id_candidature","id_annonce","id_user","date","message","nom_user","prenom_user","tel_user","email_user","statut","cv"]

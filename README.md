@@ -8,18 +8,24 @@ NEXT_PUBLIC_API_URL=http://localhost:8000/
 
 dans backend : 
 
-créer environement virtuel + l'activée, ensuite télécharger tous les requierements et pymsql 
+créer environement virtuel : 
 
-puis installer les requirements : 
+
+
+ l'activée, ensuite télécharger tous les requierements et pymsql 
+
+installer les dépendances: 
 pip install -r requirements.txt
-pip install pymysql ? 
+pip install pymysql
+
+python manage.py runserver
+
 
 dans frontend 
 faire un npm install 
 
 pour lancer le backend : 
 
-python manage.py runserver
 
 pour lancer le front 
 

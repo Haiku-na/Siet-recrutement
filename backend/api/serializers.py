@@ -13,18 +13,19 @@ class EntrepriseSerializer(serializers.ModelSerializer):
         model = Entreprise
         fields = ["id_entreprise","nom_entreprise","descrip_entreprise","secteur_entreprise","url_site_entreprise","logo_url_entreprise"]
         read_only_fields=["id_entreprise"]
+
 class UserSerializer(serializers.ModelSerializer): 
     class Meta:
         model = Utilisateur
         fields = ["id_user","nom_user","prenom_user","mail_user","tel_user","adresse_user","cp_user","pays_user","employeur_user","mdp_user","cv"]
         read_only_fields=["id_user"]
     def create(self, validated_data):
-        validated_data["mdp_user"] = make_password(validated_data["mdp_user"])
+        validated_data['mdp_user'] = make_password(validated_data['mdp_user'])
         return super().create(validated_data)
 
     def update(self, instance, validated_data):
-        if "mdp_user" in validated_data:
-            validated_data["mdp_user"] = make_password(validated_data["mdp_user"])
+        if 'mdp_user' in validated_data:
+            validated_data['mdp_user'] = make_password(validated_data['mdp_user'])
         return super().update(instance, validated_data)
 
 class CandidatureSerializer(serializers.ModelSerializer):

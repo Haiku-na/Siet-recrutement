@@ -8,7 +8,7 @@ import Link from "next/link";
 type Annonce = {
   id_annonce: string;
   id_entreprise: string;
-  id_recruteur : string;
+  id_recruteur: string;
   cp_annonce: string;
   ville_annonce: string;
   type_contrat: string;
@@ -19,23 +19,68 @@ type Annonce = {
   date_publication: string;
 };
 
-
-
 type Candidature = {
-    id_candidature : string;
-    id_annonce  : string;
-    id_user  : string;
-    date : string; 
-    message  : string; 
-    nom_user : string; 
-    prenom_user : string; 
-    tel_user : string; 
-    email_user : string; 
+  id_annonce: string;
+  id_user: string;
+  message: string;
+  nom_user: string;
+  prenom_user: string;
+  tel_user: string;
+  email_user: string;
+}
+
+type Utilisateur = {
+  id_user: string;
+  nom_user: string,
+  prenom_user: string;
+  mail_user: string;
+  tel_user: string;
+  adresse_user: string;
+  cp_user: string;
+  pays_user: string;
+  employeur_user: number;
+  mdp_user: string;
+  cv: string;
+  id_entreprise: string;
 }
 
 export default function PageAnnonce() {
-  const {id_annonce} = useParams(); 
+  const { id_annonce } = useParams();
+  const [user, setUser] = useState<Utilisateur | null>(null);
   const [annonce, setAnnonce] = useState<Annonce | null>(null);
+  const [candidature, setCandidature] = useState<Candidature>({
+    id_annonce: "",
+    id_user: "",
+    message: "",
+    nom_user: "",
+    prenom_user: "",
+    tel_user: "",
+    email_user: "",
+  });
+
+  const getCurrentUser = () => {
+    try {
+      const storedUser = localStorage.getItem("user");
+      if (storedUser) {
+        const parseUser : Utilisateur = JSON.parse(storedUser);
+        setUser(parseUser);
+        setCandidature((prev)=>({
+          ...prev,
+          id_user: parseUser.id_user,
+          nom_user: parseUser.nom_user,
+          prenom_user: parseUser.prenom_user,
+          tel_user: parseUser.tel_user,
+          email_user: parseUser.mail_user,
+          id_annonce: id_annonce as string,
+        }));
+      } else {
+        console.warn("Aucun utilisateur connecté trouvé dans le localStorage.");
+        setUser(null);
+      }
+    } catch (error) {
+      console.error("Erreur récupération utilisateur depuis le localStorage", error);
+    }
+  };
 
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
@@ -48,24 +93,87 @@ export default function PageAnnonce() {
     }).replace(",", "");
   };
 
+  const fetchAnnonce = async () => {
+    try {
+      const res = await api.get<Annonce>(`annonce/${id_annonce}/`);
+      setAnnonce(res.data);
+    } catch (error) {
+      console.error("Erreur chargement annonce", error);
+      toast.error("Erreur chargement annonce");
+    }
+  };
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
+    const { name, value } = e.target;
+    setCandidature({ ...candidature, [name]: value });
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    try {
+      await api.post("candidature/", candidature);
+      setCandidature({
+        id_annonce: ``,
+        id_user: "",
+        message: "",
+        nom_user: "",
+        prenom_user: "",
+        tel_user: "",
+        email_user: "",
+      });
+
+      toast.success("Candidature envoyée")
+    } catch (error) {
+      console.error(error);
+      toast.error("Erreur lors de l'envoie de la candidature");
+    }
+  };
+
   useEffect(() => {
-    const fetchAnnonce = async () => {
-      try {
-        const res = await api.get<Annonce>(`annonce/${id_annonce}/`);
-        setAnnonce(res.data);
-      } catch (error) {
-        console.error("Erreur chargement annonce", error);
-        toast.error("Erreur chargement annonce");
-      }
-    };
+    getCurrentUser();
     fetchAnnonce();
   }, [id_annonce]);
 
-  if (!annonce) return <p className="text-center mt-10">Chargement...</p>;
+  if (user && user.employeur_user === 1) return (
+    <p className="text-center mt-10">Si vous souhaitez postuer à une annonce utilisez un compte personnel et pas employeur.</p>
+  );
 
+  if (!annonce) return (
+    <p className="text-center mt-10">Chargement...</p>
+  );
   return (
     <div className="flex justify-center items-center min-h-screen">
-     COUCOU
+      <form onSubmit={handleSubmit}  className="bg-[#f4e8d8] shadow-lg rounded-xl p-8 border-4 border-amber-900/30 w-full max-w-2xl flex flex-col gap-4 mt-3">
+        <h2 className="text-2xl font-bold text-center text-amber-900 mb-4">Candidater</h2>
+        <div className="grid grid-cols-2 gap-4">
+          <div className="flex flex-col">
+            <label className="font-semibold text-amber-900">Prénom</label>
+            <input type="text" name="prenom_user
+            " value={candidature.prenom_user} onChange={handleChange} required className="border border-amber-900/30 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-amber-700" />
+          </div>
+
+          <div className="flex flex-col">
+            <label className="font-semibold text-amber-900">Nom de famille</label>
+            <input type="text" name="nom_user" value={candidature.nom_user} onChange={handleChange} required className="border border-amber-900/30 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-amber-700" />
+          </div>
+        </div>
+
+        <div className="flex flex-col">
+          <label className="font-semibold text-amber-900">Email</label>
+          <input type="text" name="email_user" value={candidature.email_user} onChange={handleChange} required className="border border-amber-900/30 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-amber-700" />
+        </div>
+
+        <div className="flex flex-col">
+          <label className="font-semibold text-amber-900">Tel</label>
+          <input type="text" name="tel_user" value={candidature.tel_user} onChange={handleChange} required className="border border-amber-900/30 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-amber-700" />
+        </div>
+
+        <div className="flex flex-col">
+          <label className="font-semibold text-amber-900">Message</label>
+          <textarea name="message" value={candidature.message} onChange={handleChange} rows={4} required className="border border-amber-900/30 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-amber-700" />
+        </div>
+        <button type="submit" className="mt-4 bg-amber-800 hover:bg-amber-700 text-white font-semibold rounded-lg p-3 transition duration-300">Créer l’annonce</button>
+      </form>
     </div>
   );
 }

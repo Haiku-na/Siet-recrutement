@@ -51,6 +51,7 @@ export default function Publier() {
     titre_poste: "",
     descrip_annonce: "",
   });
+
   const getCurrentUser = () => {
     try {
       const storedUser = localStorage.getItem("user");
@@ -64,6 +65,7 @@ export default function Publier() {
       console.error("Erreur récupération utilisateur depuis le localStorage", error);
     }
   };
+
   const getEntreprises = async () => {
     try {
       const res = await api.get<Entreprise[]>("entreprise/");
@@ -73,10 +75,12 @@ export default function Publier() {
       toast.error("Erreur chargement entreprises");
     }
   };
+
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
     setAnnonce({ ...annonce, [name]: value });
   };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
@@ -96,6 +100,7 @@ export default function Publier() {
       toast.error("Erreur lors de la publication");
     }
   };
+  
   useEffect(() => {
     getCurrentUser();
     getEntreprises();

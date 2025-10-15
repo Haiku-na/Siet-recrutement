@@ -82,7 +82,7 @@ export default function Annonces() {
     }
   }, []);
   return (
-    <div className="min-h-screen py-8 bg-cover text-[#5c3a21]">
+    <div className="py-8 text-[#5c3a21]">
       <div className="container mx-auto px-4">
         <h1 className="text-5xl mb-3 drop-shadow-lg text-white text-center p-3">⚔️ Tableau des Quêtes ⚔️</h1>
 

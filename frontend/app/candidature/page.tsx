@@ -22,6 +22,7 @@ type Utilisateur = {
 };
 
 type Candidature = {
+    id_candidature : string;
     id_annonce: string;
     id_user: string;
     message: string;
@@ -120,7 +121,7 @@ export default function MesAnnonces() {
                 <div className="space-y-4">
 
                     {candidatures.map(candidature => (
-                        <div key={candidature.id_annonce} className="bg-[#f4e8d8] p-6 rounded-lg border-4 border-amber-900/30 flex flex-col">
+                        <div key={candidature.id_candidature} className="bg-[#f4e8d8] p-6 rounded-lg border-4 border-amber-900/30 flex flex-col">
                             {candidature.statut === "En attente" && (
                                 <span className="self-start inline-block bg-gray-100 text-gray-800 text-sm font-medium me-2 px-2.5 py-0.5 rounded-sm dark:bg-gray-700 dark:text-gray-300">
                                     En attente

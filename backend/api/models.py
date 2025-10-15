@@ -7,8 +7,8 @@ from django.utils import timezone
 
 class Annonce(models.Model):
     id_annonce = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
-    id_entreprise = models.ForeignKey('Entreprise', models.DO_NOTHING, db_column='id_entreprise')
-    id_recruteur = models.ForeignKey('Utilisateur',models.DO_NOTHING, db_column = 'id_user')
+    id_entreprise = models.ForeignKey('Entreprise',on_delete=models.CASCADE, db_column='id_entreprise')
+    id_recruteur = models.ForeignKey('Utilisateur',on_delete=models.CASCADE, db_column = 'id_user')
     cp_annonce = models.CharField(max_length=100)
     ville_annonce = models.CharField(max_length=100)
     type_contrat = models.CharField(max_length=100)
@@ -27,19 +27,21 @@ class Annonce(models.Model):
 
 class Candidature(models.Model):
     id_candidature = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
-    id_annonce = models.ForeignKey(Annonce, models.DO_NOTHING, db_column='id_annonce')
-    id_user = models.ForeignKey('Utilisateur', models.DO_NOTHING, db_column='id_user')
+    id_annonce = models.ForeignKey('Annonce', on_delete=models.CASCADE, db_column='id_annonce')
+    id_user = models.ForeignKey('Utilisateur',on_delete=models.CASCADE, db_column='id_user')
     date = models.DateTimeField(auto_now_add=True)
     message = models.CharField(max_length=1000, blank=True, null=True)
     nom_user = models.CharField(max_length=100)
     prenom_user = models.CharField(max_length=100)
     tel_user = PhoneNumberField(region='FR')
     email_user = models.CharField(max_length=100)
+    statut = models.CharField(max_length=50)
+    cv = models.CharField(max_length=500)
 
     class Meta:
         db_table = 'candidature'
     def __str__(self):
-        return self.date
+        return self.date.strftime("%Y-%m-%d %H:%M:%S")
 
 
 class Entreprise(models.Model):

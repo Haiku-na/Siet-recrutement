@@ -25,16 +25,16 @@ class UserSerializer(serializers.ModelSerializer):
         fields = ["id_user","nom_user","prenom_user","mail_user","tel_user","adresse_user","cp_user","pays_user","employeur_user","mdp_user","cv","id_entreprise",]
         read_only_fields=["id_user"]
     def create(self, validated_data):
-        validated_data["mdp_user"] = make_password(validated_data["mdp_user"])
+        validated_data['mdp_user'] = make_password(validated_data['mdp_user'])
         return super().create(validated_data)
 
     def update(self, instance, validated_data):
-        if "mdp_user" in validated_data:
-            validated_data["mdp_user"] = make_password(validated_data["mdp_user"])
+        if 'mdp_user' in validated_data:
+            validated_data['mdp_user'] = make_password(validated_data['mdp_user'])
         return super().update(instance, validated_data)
 
 class CandidatureSerializer(serializers.ModelSerializer):
     class Meta : 
         model = Candidature
-        fields=["id_candidature","id_annonce","id_user","date","message","nom_user","prenom_user","tel_user","email_user"]
+        fields=["id_candidature","id_annonce","id_user","date","message","nom_user","prenom_user","tel_user","email_user","statut","cv"]
         read_only_fields = ["id_candidature","date"]

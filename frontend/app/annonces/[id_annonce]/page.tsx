@@ -27,6 +27,8 @@ type Candidature = {
   prenom_user: string;
   tel_user: string;
   email_user: string;
+  cv: string;
+  statut: string;
 }
 
 type Utilisateur = {
@@ -56,15 +58,17 @@ export default function PageAnnonce() {
     prenom_user: "",
     tel_user: "",
     email_user: "",
+    cv: "",
+    statut: "",
   });
 
   const getCurrentUser = () => {
     try {
       const storedUser = localStorage.getItem("user");
       if (storedUser) {
-        const parseUser : Utilisateur = JSON.parse(storedUser);
+        const parseUser: Utilisateur = JSON.parse(storedUser);
         setUser(parseUser);
-        setCandidature((prev)=>({
+        setCandidature((prev) => ({
           ...prev,
           id_user: parseUser.id_user,
           nom_user: parseUser.nom_user,
@@ -72,6 +76,8 @@ export default function PageAnnonce() {
           tel_user: parseUser.tel_user,
           email_user: parseUser.mail_user,
           id_annonce: id_annonce as string,
+          cv: parseUser.cv,
+          statut: "En attente"
         }));
       } else {
         console.warn("Aucun utilisateur connecté trouvé dans le localStorage.");
@@ -120,6 +126,8 @@ export default function PageAnnonce() {
         prenom_user: "",
         tel_user: "",
         email_user: "",
+        cv: "",
+        statut: "",
       });
 
       toast.success("Candidature envoyée")
@@ -142,14 +150,13 @@ export default function PageAnnonce() {
     <p className="text-center mt-10">Chargement...</p>
   );
   return (
-    <div className="flex justify-center items-center min-h-screen">
-      <form onSubmit={handleSubmit}  className="bg-[#f4e8d8] shadow-lg rounded-xl p-8 border-4 border-amber-900/30 w-full max-w-2xl flex flex-col gap-4 mt-3">
+    <div className="flex justify-center items-center">
+      <form onSubmit={handleSubmit} className="bg-[#f4e8d8] shadow-lg rounded-xl p-8 border-4 border-amber-900/30 w-full max-w-2xl flex flex-col gap-4 mt-3">
         <h2 className="text-2xl font-bold text-center text-amber-900 mb-4">Candidater</h2>
         <div className="grid grid-cols-2 gap-4">
           <div className="flex flex-col">
             <label className="font-semibold text-amber-900">Prénom</label>
-            <input type="text" name="prenom_user
-            " value={candidature.prenom_user} onChange={handleChange} required className="border border-amber-900/30 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-amber-700" />
+            <input type="text" name="prenom_user" value={candidature.prenom_user} onChange={handleChange} required className="border border-amber-900/30 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-amber-700" />
           </div>
 
           <div className="flex flex-col">
@@ -169,10 +176,15 @@ export default function PageAnnonce() {
         </div>
 
         <div className="flex flex-col">
+          <label className="font-semibold text-amber-900">Upload CV</label>
+          <input type="text" name="cv" value={candidature.cv} onChange={handleChange} required className="border border-amber-900/30 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-amber-700" />
+        </div>
+
+        <div className="flex flex-col">
           <label className="font-semibold text-amber-900">Message</label>
           <textarea name="message" value={candidature.message} onChange={handleChange} rows={4} required className="border border-amber-900/30 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-amber-700" />
         </div>
-        <button type="submit" className="mt-4 bg-amber-800 hover:bg-amber-700 text-white font-semibold rounded-lg p-3 transition duration-300">Créer l’annonce</button>
+        <button type="submit" className="mt-4 bg-amber-800 hover:bg-amber-700 text-white font-semibold rounded-lg p-3 transition duration-300">Envoyer la candidature</button>
       </form>
     </div>
   );

@@ -1,8 +1,11 @@
 import React from "react";
-export default function Acceuil() {
+import Actualites from "./components/actualites";
+
+export default function Home() {
   return (
-    <div>
-      coucou
+    <div className="relative min-h-screen bg-[url('/backgroundmed.gif')] bg-cover bg-no-repeat bg-fixed">
+      <Actualites />
     </div>
   );
 }
+

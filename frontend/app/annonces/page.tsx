@@ -22,6 +22,7 @@ type Annonce = {
   avantage: string;
   titre_poste: string;
   descrip_annonce: string;
+  date_publication: string;
 }
 
 type Utilisateur = {
@@ -71,29 +72,17 @@ export default function Annonces() {
     return entreprise ? entreprise.nom_entreprise : id;
   };
 
-  const getCurrentUser = () => {
-    try {
-      const storedUser = localStorage.getItem("user");
-      if (storedUser) {
-        setUser(JSON.parse(storedUser));
-      } else {
-        console.warn("Aucun utilisateur connecté trouvé dans le localStorage.");
-        setUser(null);
-      }
-    } catch (error) {
-      console.error("Erreur récupération utilisateur depuis le localStorage", error);
-    }
-  };
-
-
   useEffect(() => {
-    getAnnonces();
-    getEntreprises();
-    getCurrentUser();
-
+    const storedUser = localStorage.getItem("user");
+    if (storedUser) {
+      const parsedUser = JSON.parse(storedUser);
+      setUser(parsedUser);
+      getAnnonces();
+      getEntreprises();
+    }
   }, []);
   return (
-    <div className="min-h-screen py-8 bg-cover text-[#5c3a21]">
+    <div className="py-8 text-[#5c3a21]">
       <div className="container mx-auto px-4">
         <h1 className="text-5xl mb-3 drop-shadow-lg text-white text-center p-3">⚔️ Tableau des Quêtes ⚔️</h1>
 
@@ -104,6 +93,15 @@ export default function Annonces() {
                 <div className="w-4 h-4 bg-[#5c3a21] rounded-full shadow-md"></div>
               </div>
               <h2 className="text-xl font-bold drop-shadow-md">{annonce.titre_poste}</h2>
+              <p className="space-y-2 text-sm">
+                {annonce.date_publication
+                  ? new Date(annonce.date_publication.split("/").reverse().join("-")).toLocaleDateString("fr-FR", {
+                    day: "2-digit",
+                    month: "long",
+                    year: "numeric",
+                  })
+                  : "Date inconnue"}
+              </p>
               <p className="space-y-2 text-sm border-t-2 border-amber-300 pt-3 mt-3">
                 🏰 {getEntrepriseName(annonce.id_entreprise)}
               </p>

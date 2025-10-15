@@ -85,7 +85,7 @@ export default function PageEntreprise() {
         <p className="whitespace-pre-wrap mb-6">{entreprise.descrip_entreprise}</p>
 
         <div className="mt-6">
-          <h2 className="text-2xl mb-4">Toutes les annonces de l'entreprise</h2>
+          <h2 className="text-2xl mb-4">Toutes les annonces de cette entreprise</h2>
           {annoncesEntreprise.length > 0 ? (
             <ul>
               {annoncesEntreprise.map(a => (

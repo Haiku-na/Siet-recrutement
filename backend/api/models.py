@@ -63,7 +63,7 @@ class Utilisateur(models.Model):
     mail_user = models.CharField(unique=True, max_length=100)
     tel_user = PhoneNumberField(region='FR')
     adresse_user = models.CharField(max_length=100)
-    cp_user = models.CharField(max_length=10)
+    cp_user = models.FileField(upload_to='cv/', null=True, blank=True)
     pays_user = models.CharField(max_length=100)
     employeur_user = models.IntegerField(blank=True, null=True)
     mdp_user = models.CharField(max_length=100)

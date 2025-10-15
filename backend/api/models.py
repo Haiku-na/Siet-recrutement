@@ -65,11 +65,11 @@ class Utilisateur(models.Model):
     mail_user = models.CharField(unique=True, max_length=100)
     tel_user = PhoneNumberField(region='FR')
     adresse_user = models.CharField(max_length=100)
-    cp_user = models.FileField(upload_to='cv/', null=True, blank=True)
+    cp_user = models.CharField(max_length=10)
     pays_user = models.CharField(max_length=100)
     employeur_user = models.IntegerField(blank=True, null=True)
     mdp_user = models.CharField(max_length=100)
-    cv = models.CharField(max_length=200, blank=True, null=True)
+    cv = models.FileField(upload_to='cv/', blank=True, null=True)
     id_entreprise = models.ForeignKey(Entreprise, models.SET_NULL, db_column='id_entreprise', blank=True, null=True)
 
     class Meta:

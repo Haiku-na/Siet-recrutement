@@ -52,7 +52,6 @@ const Actualites: React.FC = () => {
         <h2 className="text-xl font-bold mb-4 underline text-[#5c3a21] text-center md:text-left">
           Chroniques du Royaume
         </h2>
-
         <ul className="space-y-3 text-sm list-disc list-inside text-[#5c3a21]">
           <li>⚔️ La bataille de l'Est s'est soldée par une victoire éclatante.</li>
           <li>🏰 Le marché de Galdor ouvre ses portes ce samedi.</li>

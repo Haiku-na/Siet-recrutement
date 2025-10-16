@@ -4,6 +4,7 @@ import api from "../api";
 import toast from "react-hot-toast";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import Loader from "../components/loader";
 
 
 type Annonce = {
@@ -93,7 +94,7 @@ export default function MesAnnonces() {
         }
     })
 
-
+    if (loading) return (<Loader />)
     if (!user) return <p className="text-center mt-10">Veuillez vous connecter pour accéder à vos candidatures.</p>;
 
     return (

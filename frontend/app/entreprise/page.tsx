@@ -4,6 +4,7 @@ import api from "../api";
 import toast from "react-hot-toast";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import Loader from "../components/loader";
 
 
 type Entreprise = {
@@ -162,7 +163,7 @@ export default function EntreprisePage() {
   })
 
 
-
+  if (loading) return (<Loader />)
   if (!user) return <p className="text-center text-3xl font-bold mb-4 text-white">Veuillez vous connecter pour accéder à cette page.</p>;
   if (user.employeur_user!==1) return(
     <p className="text-center text-3xl font-bold mb-4 text-white">Vous devez être recruteur pour accéder à cette page.</p>

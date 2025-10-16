@@ -4,7 +4,7 @@ import api from "../api";
 import toast from "react-hot-toast";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-
+import Loader from "../components/loader";
 
 
 type Entreprise = {
@@ -88,11 +88,12 @@ export default function Annonces() {
     }
   }, []);
 
-    useEffect(()=>{
-      if (!loading && !user) {
-        router.push("/connexion");
-     }
-    })
+  useEffect(() => {
+    if (!loading && !user) {
+      router.push("/connexion");
+    }
+  })
+  if (loading) return (<Loader />)
   return (
     <div className="py-8 text-[#5c3a21]">
       <div className="container mx-auto px-4">

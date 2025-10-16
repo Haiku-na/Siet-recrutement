@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import api from "../api";
 import toast from "react-hot-toast";
 import { useRouter } from "next/navigation";
+import Loader from "../components/loader";
 
 
 type Annonce = {
@@ -116,7 +117,7 @@ export default function MesQuetes() {
   })
 
 
-
+  if (loading) return (<Loader />)
   if (!user) return <p className="text-center text-3xl font-bold mb-4 text-white">Veuillez vous connecter pour accéder à vos annonces.</p>;
 
   return (

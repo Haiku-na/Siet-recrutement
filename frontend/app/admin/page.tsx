@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import api from "../api";
 import toast from "react-hot-toast";
+import Loader from "../components/loader";
 
 type Table = "utilisateur" | "annonce" | "entreprise" | "candidature";
 
@@ -267,9 +268,8 @@ export default function AdminPage() {
       router.push("/connexion");
     }
   }, []);
-  if (loading) return (
-    <p className="text-center text-3xl font-bold mb-4 text-white">Chargement...</p>
-  )
+  if (loading) return (<Loader />)
+
   return (
     <div className="container mx-auto p-6">
       <h1 className="text-3xl font-bold mb-6">Admin Dashboard</h1>

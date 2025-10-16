@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import api from "../../api";
 import toast from "react-hot-toast";
 import { useRouter } from "next/navigation";
+import Loader from "../../components/loader";
 
 
 type Candidature = {
@@ -91,6 +92,8 @@ export default function CandidaturesPage() {
       router.push("/connexion");
     }
   })
+
+  if (loading) return (<Loader />)
   return (
     <div className="container mx-auto p-4">
       <h1 className="text-3xl font-bold mb-4 text-white">Candidatures reçues</h1>

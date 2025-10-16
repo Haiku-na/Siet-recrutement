@@ -53,3 +53,30 @@
     top: 50%; left: 50%;
     transform: translate(-50%, -50%);
 } 
+
+
+@keyframes tranche{
+  0% {
+    transform: rotate(0deg) translateY(0);
+  }
+  20% {
+    transform: rotate(-45deg) translateY(10px);
+  }
+  40% {
+    transform: rotate(45deg) translateY(-10px);
+  }
+  60% {
+    transform: rotate(-30deg) translateY(5px);
+  }
+  80% {
+    transform: rotate(15deg) translateY(-5px);
+  }
+  100% {
+    transform: rotate(0deg) translateY(0);
+  }
+}
+
+.anime_lodaer {
+  animation: tranche 1s ease-in-out infinite;
+  transform-origin: center;
+}

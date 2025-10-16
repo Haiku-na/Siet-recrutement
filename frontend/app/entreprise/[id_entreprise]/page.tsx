@@ -4,6 +4,7 @@ import { useParams } from "next/navigation";
 import api from "../../api";
 import toast from "react-hot-toast";
 import { useRouter } from "next/navigation";
+import Loader from "../../components/loader";
 
 
 type Entreprise = {
@@ -81,7 +82,7 @@ export default function PageEntreprise() {
     }
   })
 
-  if (!entreprise) return <p className="text-center mt-10">Chargement...</p>;
+  if (!entreprise || loading) return <Loader/>;
 
   return (
     <div className="min-h-screen bg-cover text-[#5c3a21] p-8">

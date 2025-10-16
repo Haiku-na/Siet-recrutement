@@ -2,6 +2,8 @@
 import { useEffect, useState } from "react";
 import api from "../api";
 import toast from "react-hot-toast";
+import { useRouter } from "next/navigation";
+
 
 type Entreprise = {
   id_entreprise: string;
@@ -14,7 +16,7 @@ type Entreprise = {
 
 export default function Inscription() {
   const [role, setRole] = useState<"candidat" | "recruteur">("candidat");
-
+  const router = useRouter();
   const [userData, setUserData] = useState({
     nom_user: "",
     prenom_user: "",
@@ -82,11 +84,8 @@ export default function Inscription() {
     await api.post("utilisateur/", formData, {
     headers: { "Content-Type": "multipart/form-data" },
     });
-
     toast.success("Inscription réussie !");
-
-
-      toast.success("Inscription réussie !");
+    router.push("/connexion");
     } catch (error: any) {
     console.error("Erreur lors de l'inscription :", error);
     console.log("Détails de l'erreur :", error.response?.data);

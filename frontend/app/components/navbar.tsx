@@ -49,6 +49,7 @@ export default function Navbar() {
               <li><Link href="/mes_quetes" className="hover:text-gray-300">Mes quêtes</Link></li>
               <li><Link href="/entreprise" className="hover:text-gray-300">Entreprise</Link></li>
               <li><Link href="/recruteur/candidature" className="hover:text-gray-300">Candidatures reçues</Link></li>
+              <li><Link href="/compte" className="hover:text-gray-300">Mon Compte</Link></li>
             </>
           )}
 
@@ -56,13 +57,14 @@ export default function Navbar() {
             <>
               <li><Link href="/annonces" className="hover:text-gray-300">Offres</Link></li>
               <li><Link href="/candidature" className="hover:text-gray-300">Mes candidatures</Link></li>
+              <li><Link href="/compte" className="hover:text-gray-300">Mon Compte</Link></li>
             </>
           )}
 
           {!user && (
             <li><Link href="/connexion" className="hover:text-gray-300">Connexion</Link></li>
           )}
-
+        
           {user && (
             <li>
               <button onClick={handleLogout} className="hover:text-gray-300">Déconnexion</button>

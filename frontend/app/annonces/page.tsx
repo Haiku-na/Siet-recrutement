@@ -49,6 +49,7 @@ type Candidature = {
   id_candidature: string;
   id_annonce: string;
   id_user: string;
+  date : string; 
 }
 
 export default function Annonces() {
@@ -123,7 +124,7 @@ export default function Annonces() {
               <div className="absolute -top-3 left-1/2 -translate-x-1/2 flex flex-col items-center">
                 <div className="w-4 h-4 bg-[#5c3a21] rounded-full shadow-md"></div>
               </div>
-              {annonces.filter(candidature => candidature.id_annonce === annonce.id_annonce).length > 0 &&
+              {candidatures.filter(candidature => candidature.id_annonce === annonce.id_annonce).length > 0 &&
                 <div>
                   <span className="self-start inline-block bg-gray-100 text-gray-800 text-sm font-medium me-2 px-2.5 py-0.5 rounded-sm dark:bg-gray-700 dark:text-gray-300">
                     Déjà postulé
@@ -176,7 +177,8 @@ export default function Annonces() {
             <p className="mt-4"><strong>Description:</strong></p>
             <p className="whitespace-pre-wrap">{selectedAnnonce.descrip_annonce}</p>
             {user && user.employeur_user !== 1 && (
-              annonces.filter(candidature => candidature.id_annonce === selectedAnnonce.id_annonce).length === 0 ? (
+              candidatures.filter(candidature => candidature.id_annonce === selectedAnnonce.id_annonce).length === 0 ? (
+                
                 <Link href={`/annonces/${selectedAnnonce.id_annonce}`}>
                   <button className="cursor-pointer mt-3 px-3 py-1 text-sm text-white bg-[#5c3a21] rounded hover:bg-amber-900/30">
                     Postuler

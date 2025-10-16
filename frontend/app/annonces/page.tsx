@@ -3,6 +3,9 @@ import { useEffect, useState } from "react";
 import api from "../api";
 import toast from "react-hot-toast";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+
+
 
 type Entreprise = {
   id_entreprise: string;
@@ -42,10 +45,12 @@ type Utilisateur = {
 
 
 export default function Annonces() {
+  const router = useRouter();
   const [annonces, setAnnonces] = useState<Annonce[]>([])
   const [entreprises, setEntreprises] = useState<Entreprise[]>([])
   const [selectedAnnonce, setSelectedAnnonce] = useState<Annonce | null>(null)
   const [user, setUser] = useState<Utilisateur | null>(null);
+  const [loading, setLoading] = useState(true);
 
   const getAnnonces = async () => {
     try {
@@ -79,8 +84,15 @@ export default function Annonces() {
       setUser(parsedUser);
       getAnnonces();
       getEntreprises();
+      setLoading(false);
     }
   }, []);
+
+    useEffect(()=>{
+      if (!loading && !user) {
+        router.push("/connexion");
+     }
+    })
   return (
     <div className="py-8 text-[#5c3a21]">
       <div className="container mx-auto px-4">

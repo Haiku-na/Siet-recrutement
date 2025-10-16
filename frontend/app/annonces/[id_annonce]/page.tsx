@@ -1,8 +1,10 @@
 "use client"
-import { useEffect, useState } from "react";
+import { useEffect, useEffectEvent, useState } from "react";
 import { useParams } from "next/navigation";
 import api from "../../api";
 import toast from "react-hot-toast";
+import { useRouter } from "next/navigation";
+
 
 type Annonce = {
   id_annonce: string;
@@ -45,9 +47,11 @@ type Utilisateur = {
   id_entreprise: string;
 }
 
-export default function PageAnnonce() {
+export default function Candidater() {
+  const router = useRouter();
   const { id_annonce } = useParams();
   const [user, setUser] = useState<Utilisateur | null>(null);
+  const [loading, setLoading] = useState(true);
   const [annonce, setAnnonce] = useState<Annonce | null>(null);
   const [candidature, setCandidature] = useState<Candidature>({
     id_annonce: "",
@@ -87,17 +91,6 @@ export default function PageAnnonce() {
     }
   };
 
-  const formatDate = (dateString: string) => {
-    const date = new Date(dateString);
-    return date.toLocaleString("fr-FR", {
-      day: "2-digit",
-      month: "2-digit",
-      year: "numeric",
-      hour: "2-digit",
-      minute: "2-digit",
-    }).replace(",", "");
-  };
-
   const fetchAnnonce = async () => {
     try {
       const res = await api.get<Annonce>(`annonce/${id_annonce}/`);
@@ -126,7 +119,6 @@ export default function PageAnnonce() {
       formData.append("email_user", candidature.email_user);
       formData.append("statut", candidature.statut);
 
-      // Ajouter le CV seulement si c'est un fichier
       if (candidature.cv instanceof File) {
         formData.append("cv", candidature.cv);
       }
@@ -157,10 +149,18 @@ export default function PageAnnonce() {
   useEffect(() => {
     getCurrentUser();
     fetchAnnonce();
+    setLoading(false);
   }, [id_annonce]);
 
+  useEffect(()=>{
+      if (!loading && !user) {
+        router.push("/connexion");
+    }
+  }
+  )
+
   if (user && user.employeur_user === 1) return (
-    <p className="text-center mt-10">Si vous souhaitez postuler à une annonce utilisez un compte personnel et pas employeur.</p>
+    <p className="text-center text-3xl font-bold mb-4 text-white">Si vous souhaitez postuler à une annonce utilisez un compte personnel et pas employeur.</p>
   );
 
   if (!annonce) return (

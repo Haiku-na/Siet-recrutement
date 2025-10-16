@@ -3,6 +3,8 @@
 import { useEffect, useState } from "react";
 import api from "../api";
 import toast from "react-hot-toast";
+import { useRouter } from "next/navigation";
+
 
 type Annonce = {
   id_annonce: string;
@@ -24,6 +26,9 @@ type Utilisateur = {
 };
 
 export default function MesQuetes() {
+  const router = useRouter();
+  const [loading, setLoading] = useState(true);
+
   const [user, setUser] = useState<Utilisateur | null>(null);
   const [annonces, setAnnonces] = useState<Annonce[]>([]);
   const [newAnnonce, setNewAnnonce] = useState<Partial<Annonce>>({
@@ -36,16 +41,6 @@ export default function MesQuetes() {
     descrip_annonce: "",
   });
   const [editingAnnonce, setEditingAnnonce] = useState<Annonce | null>(null);
-
-  useEffect(() => {
-    const storedUser = localStorage.getItem("user");
-    if (storedUser) {
-      const parsedUser: Utilisateur = JSON.parse(storedUser);
-      setUser(parsedUser);
-      fetchAnnonces(parsedUser);
-    }
-  }, []);
-
   const fetchAnnonces = async (currentUser: Utilisateur) => {
     try {
       const res = await api.get<Annonce[]>("annonce/");
@@ -103,6 +98,24 @@ export default function MesQuetes() {
       toast.error("Erreur mise à jour annonce");
     }
   };
+  useEffect(() => {
+    const storedUser = localStorage.getItem("user");
+    if (storedUser) {
+      const parsedUser: Utilisateur = JSON.parse(storedUser);
+      setUser(parsedUser);
+      fetchAnnonces(parsedUser);
+      setLoading(false);
+    }
+  }, []);
+
+
+  useEffect(() => {
+    if (!loading && !user) {
+      router.push("/connexion");
+    }
+  })
+
+
 
   if (!user) return <p className="text-center mt-10">Veuillez vous connecter pour accéder à vos annonces.</p>;
 
@@ -110,8 +123,6 @@ export default function MesQuetes() {
     <div className="min-h-screen py-8 bg-cover text-[#5c3a21]">
       <div className="container mx-auto px-4">
         <h1 className="text-4xl mb-6 text-white text-center p-3">💼 Gestion de mes annonces</h1>
-
-        {/* Formulaire création */}
         <div className="bg-[#f4e8d8] p-6 rounded-lg border-4 border-amber-900/30 mb-8">
           <h2 className="text-2xl mb-4 font-semibold">Créer une nouvelle annonce</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

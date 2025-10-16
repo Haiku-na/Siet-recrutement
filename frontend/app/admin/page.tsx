@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import api from "../api";
 import toast from "react-hot-toast";
 
+
 type Table = "utilisateur" | "annonce" | "entreprise" | "candidature";
 
 type Utilisateur = {
@@ -65,13 +66,9 @@ export default function AdminPage() {
   const [annonces, setAnnonces] = useState<Annonce[]>([]);
   const [entreprises, setEntreprises] = useState<Entreprise[]>([]);
   const [candidatures, setCandidatures] = useState<Candidature[]>([]);
-
-  // ✅ Fix TS: table peut maintenant être null si on n'édite rien
   const [editing, setEditing] = useState<{ table: Table | null; id: string | null }>({ table: null, id: null });
   const [form, setForm] = useState<any>({});
   const router = useRouter();
-
-  // Pagination states
   const itemsPerPage = 10;
   const [pages, setPages] = useState({
     utilisateur: 1,
@@ -139,7 +136,6 @@ export default function AdminPage() {
         await api.put(`${table}/${editing.id}/`, form);
         toast.success(`Modification réussie !`);
       }
-      // ✅ Fix TS: table = null au lieu de ""
       setEditing({ table: null, id: null });
       setForm({});
       fetchAll();
@@ -216,7 +212,6 @@ export default function AdminPage() {
                         >
                           Enregistrer
                         </button>
-                        {/* ✅ Fix TS ici aussi */}
                         <button
                           onClick={() => setEditing({ table: null, id: null })}
                           className="px-2 py-1 bg-gray-400 text-white rounded hover:bg-gray-500"

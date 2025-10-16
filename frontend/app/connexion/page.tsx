@@ -34,11 +34,11 @@ export default function ConnexionPage() {
 
                 setTimeout(() => {
                     if (data.user.is_admin) {
-                        router.push("/admin"); // Page réservée aux admins
+                        router.push("/admin");
                     } else if (data.user.employeur_user === 1) {
-                        router.push("/mes_quetes"); // Recruteur
+                        router.push("/mes_quetes"); 
                     } else {
-                        router.push("/annonces"); // Candidat
+                        router.push("/annonces");
                     }
                 }, 1000);
             }

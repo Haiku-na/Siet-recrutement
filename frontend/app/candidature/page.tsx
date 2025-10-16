@@ -3,6 +3,8 @@ import { useEffect, useState } from "react";
 import api from "../api";
 import toast from "react-hot-toast";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+
 
 type Annonce = {
     id_annonce: string;
@@ -22,7 +24,7 @@ type Utilisateur = {
 };
 
 type Candidature = {
-    id_candidature : string;
+    id_candidature: string;
     id_annonce: string;
     id_user: string;
     message: string;
@@ -35,21 +37,23 @@ type Candidature = {
 }
 
 export default function MesAnnonces() {
+    const router = useRouter();
+    const [loading, setLoading] = useState(true);
+
     const [user, setUser] = useState<Utilisateur | null>(null);
     const [annonces, setAnnonces] = useState<Annonce[]>([]);
     const [candidatures, setCandidatures] = useState<Candidature[]>([]);
 
     const getCandidatures = async (currentUser: Utilisateur) => {
-    try {
-        const res = await api.get<Candidature[]>("candidature/");
-        // Ici id_user est maintenant un UUID string
-        const filtered = res.data.filter(a => a.id_user === currentUser.id_user);
-        setCandidatures(filtered);
-    } catch (error) {
-        console.error("Erreur récupération candidatures :", error);
-        toast.error("Impossible de récupérer vos candidatures.");
-    }
-};
+        try {
+            const res = await api.get<Candidature[]>("candidature/");
+            const filtered = res.data.filter(a => a.id_user === currentUser.id_user);
+            setCandidatures(filtered);
+        } catch (error) {
+            console.error("Erreur récupération candidatures :", error);
+            toast.error("Impossible de récupérer vos candidatures.");
+        }
+    };
 
     const getAnnonces = async () => {
         try {
@@ -73,6 +77,7 @@ export default function MesAnnonces() {
             setUser(parsedUser);
             getCandidatures(parsedUser);
             getAnnonces();
+            setLoading(false);
         }
     }, []);
 
@@ -82,7 +87,11 @@ export default function MesAnnonces() {
         accepted: candidatures.filter(c => c.statut === "Acceptée").length,
         rejected: candidatures.filter(c => c.statut === "Refusée").length,
     };
-
+    useEffect(() => {
+        if (!loading && !user) {
+            router.push("/connexion");
+        }
+    })
 
 
     if (!user) return <p className="text-center mt-10">Veuillez vous connecter pour accéder à vos candidatures.</p>;

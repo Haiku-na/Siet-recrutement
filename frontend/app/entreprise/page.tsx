@@ -3,6 +3,8 @@ import { useEffect, useState } from "react";
 import api from "../api";
 import toast from "react-hot-toast";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+
 
 type Entreprise = {
   id_entreprise: string;
@@ -29,62 +31,13 @@ type Utilisateur = {
 };
 
 export default function EntreprisePage() {
+  const router = useRouter();
+  const [loading, setLoading] = useState(true);
   const [user, setUser] = useState<Utilisateur | null>(null);
   const [entreprise, setEntreprise] = useState<Entreprise | null>(null);
   const [annonces, setAnnonces] = useState<Annonce[]>([]);
   const [entreprises, setEntreprises] = useState<Entreprise[]>([]);
   const [newEntreprise, setNewEntreprise] = useState<string>("");
-
-  // Récupération utilisateur et liste entreprises
-  useEffect(() => {
-    const storedUser = localStorage.getItem("user");
-    if (!storedUser) return;
-
-    const parsedUser: Utilisateur = JSON.parse(storedUser);
-    setUser(parsedUser);
-
-    const fetchEntreprises = async () => {
-      try {
-        const res = await api.get<Entreprise[]>("entreprise/");
-        setEntreprises(res.data);
-      } catch (err) {
-        console.error(err);
-        toast.error("Erreur chargement entreprises");
-      }
-    };
-
-    fetchEntreprises();
-  }, []);
-
-  // Charger entreprise et annonces dès que user.id_entreprise change
-  useEffect(() => {
-    if (!user?.id_entreprise) return;
-
-    const fetchEntrepriseAndAnnonces = async () => {
-      try {
-        const resEntreprise = await api.get<Entreprise>(`entreprise/${user.id_entreprise}/`);
-        setEntreprise(resEntreprise.data);
-      } catch (err) {
-        console.error(err);
-        toast.error("Erreur chargement entreprise");
-      }
-
-      try {
-        const resAnnonces = await api.get<Annonce[]>("annonce/");
-        const filtered = resAnnonces.data.filter(
-          (a) => a.id_entreprise === user.id_entreprise
-        );
-        setAnnonces(filtered);
-      } catch (err) {
-        console.error(err);
-        toast.error("Erreur chargement annonces");
-      }
-    };
-
-    fetchEntrepriseAndAnnonces();
-  }, [user?.id_entreprise]);
-
-  // Créer une nouvelle entreprise et l'associer à l'utilisateur
   const handleCreateEntreprise = async () => {
     if (!newEntreprise.trim()) return toast.error("Nom requis");
 
@@ -108,7 +61,6 @@ export default function EntreprisePage() {
     }
   };
 
-  // Associer une entreprise existante à l'utilisateur
   const handleSelectEntreprise = async (idEntreprise: string) => {
     if (!user) return;
     try {
@@ -123,9 +75,48 @@ export default function EntreprisePage() {
     }
   };
 
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const storedUser = localStorage.getItem("user");
+        if (!storedUser) return;
+        const parsedUser: Utilisateur = JSON.parse(storedUser);
+        setUser(parsedUser);
+        const resEntreprises = await api.get<Entreprise[]>("entreprise/");
+        setEntreprises(resEntreprises.data);
+
+        if (parsedUser.id_entreprise) {
+          const resEntreprise = await api.get<Entreprise>(
+            `entreprise/${parsedUser.id_entreprise}/`
+          );
+          setEntreprise(resEntreprise.data);
+
+          const resAnnonces = await api.get<Annonce[]>("annonce/");
+          const filtered = resAnnonces.data.filter(
+            (a) => a.id_entreprise === parsedUser.id_entreprise
+          );
+          setAnnonces(filtered);
+        }
+      } catch (err) {
+        console.error(err);
+        toast.error("Erreur lors du chargement des données");
+      }
+    };
+
+    fetchData();
+    setLoading(false);
+  }, []);
+
+  useEffect(() => {
+    if (!loading && !user) {
+      router.push("/connexion");
+    }
+  })
+
+
+
   if (!user) return <p className="text-center mt-10">Veuillez vous connecter pour accéder à cette page.</p>;
 
-  // Si l'utilisateur n'a pas d'entreprise
   if (!user.id_entreprise)
     return (
       <div className="max-w-md mx-auto p-6 bg-[#f4e8d8] rounded-lg border-4 border-amber-900/30 mt-10">

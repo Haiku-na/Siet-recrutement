@@ -3,6 +3,8 @@ import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import api from "../../api";
 import toast from "react-hot-toast";
+import { useRouter } from "next/navigation";
+
 
 type Entreprise = {
   id_entreprise: string;
@@ -28,6 +30,8 @@ type Utilisateur = {
 };
 
 export default function PageEntreprise() {
+  const router = useRouter();
+  const [loading, setLoading] = useState(true);
   const { id_entreprise } = useParams();
   const [entreprise, setEntreprise] = useState<Entreprise | null>(null);
   const [annoncesRecruteur, setAnnoncesRecruteur] = useState<Annonce[]>([]);
@@ -68,7 +72,14 @@ export default function PageEntreprise() {
     };
 
     fetchData();
+    setLoading(false);
   }, [id_entreprise]);
+
+  useEffect(() => {
+    if (!loading && !user) {
+      router.push("/connexion");
+    }
+  })
 
   if (!entreprise) return <p className="text-center mt-10">Chargement...</p>;
 

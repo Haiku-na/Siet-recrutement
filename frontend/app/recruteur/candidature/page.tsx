@@ -2,6 +2,8 @@
 import { useEffect, useState } from "react";
 import api from "../../api";
 import toast from "react-hot-toast";
+import { useRouter } from "next/navigation";
+
 
 type Candidature = {
   id_candidature: string;
@@ -16,9 +18,19 @@ type Candidature = {
 type Annonce = {
   id_annonce: string;
   titre_poste: string;
+  id_recruteur: string;
+};
+
+type Utilisateur = {
+  id_user: string;
+  employeur_user: number;
+  id_entreprise: string;
 };
 
 export default function CandidaturesPage() {
+  const router = useRouter();
+  const [loading, setLoading] = useState(true);
+  const [user, setUser] = useState<Utilisateur | null>(null);
   const [candidatures, setCandidatures] = useState<Candidature[]>([]);
   const [annonces, setAnnonces] = useState<Annonce[]>([]);
 
@@ -37,7 +49,13 @@ export default function CandidaturesPage() {
   };
 
   useEffect(() => {
-    fetchData();
+    const storedUser = localStorage.getItem("user");
+    if (storedUser) {
+      const parsedUser = JSON.parse(storedUser);
+      setUser(parsedUser);
+      fetchData();
+      setLoading(false);
+    }
   }, []);
 
   const updateStatut = async (id: string, statut: string) => {
@@ -58,34 +76,59 @@ export default function CandidaturesPage() {
     return annonce ? annonce.titre_poste : "Annonce inconnue";
   };
 
+  const getAnnonceIdRecruteur = (id: string) => {
+    const annonce = annonces.find((a) => a.id_annonce === id);
+    return annonce ? annonce.id_recruteur : "Annonce inconnue";
+  };
+
+  const candidaturesFiltrees = candidatures.filter(
+    (c) => getAnnonceIdRecruteur(c.id_annonce) === user?.id_user
+  );
+
+
+  useEffect(() => {
+    if (!loading && !user) {
+      router.push("/connexion");
+    }
+  })
   return (
     <div className="container mx-auto p-4">
       <h1 className="text-3xl font-bold mb-4 text-white">Candidatures reçues</h1>
-      {candidatures.length === 0 ? (
-        <p className="text-white">Aucune candidature pour l'instant.</p>
+
+      {candidaturesFiltrees.length === 0 ? (
+        <p className="text-white">Aucune candidature reçue pour vos annonces.</p>
       ) : (
         <div className="space-y-4">
-          {candidatures.map((c) => (
-            <div key={c.id_candidature} className="bg-[#f4e8d8] p-4 rounded-lg border-2 border-amber-900/30">
-              <h2 className="text-xl font-semibold">{getAnnonceTitre(c.id_annonce)}</h2>
-              <p><strong>Candidat:</strong> {c.prenom_user} {c.nom_user}</p>
-              <p><strong>Message:</strong> {c.message}</p>
+          {candidaturesFiltrees.map((c) => (
+            <div
+              key={c.id_candidature}
+              className="bg-[#f4e8d8] p-4 rounded-lg border-2 border-amber-900/30"
+            >
+              <h2 className="text-xl font-semibold">
+                {getAnnonceTitre(c.id_annonce)}
+              </h2>
+              <p>
+                <strong>Candidat:</strong> {c.prenom_user} {c.nom_user}
+              </p>
+              <p>
+                <strong>Message:</strong> {c.message}
+              </p>
               <p>
                 <strong>CV:</strong>{" "}
-                {c.cv ? <a href={c.cv} target="_blank" className="text-blue-600 underline">Voir CV</a> : "Non fourni"}
+                {c.cv ? (
+                  <a href={c.cv} target="_blank" className="text-blue-600 underline">
+                    Télécharger le CV
+                  </a>
+                ) : ("Non fourni")}
               </p>
-              <p><strong>Statut:</strong> {c.statut}</p>
+              <p>
+                <strong>Statut:</strong> {c.statut}
+              </p>
               <div className="mt-2 flex gap-2">
-                <button
-                  onClick={() => updateStatut(c.id_candidature, "Acceptée")}
-                  className="bg-green-600 text-white px-3 py-1 rounded"
-                >
+                <button onClick={() => updateStatut(c.id_candidature, "Acceptée")} className="bg-green-600 text-white px-3 py-1 rounded">
                   Accepter
                 </button>
-                <button
-                  onClick={() => updateStatut(c.id_candidature, "Refusée")}
-                  className="bg-red-600 text-white px-3 py-1 rounded"
-                >
+                <button onClick={() => updateStatut(c.id_candidature, "Refusée")} className="bg-red-600 text-white px-3 py-1 rounded">
                   Refuser
                 </button>
               </div>

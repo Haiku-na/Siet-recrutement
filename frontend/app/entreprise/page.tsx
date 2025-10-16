@@ -23,6 +23,11 @@ type Annonce = {
   titre_poste: string;
   ville_annonce: string;
   cp_annonce: string;
+  date_publication: string;
+  descrip_annonce: string;
+  avantage: string;
+  salaire: string;
+  type_contrat: string;
 };
 
 type Utilisateur = {
@@ -31,128 +36,80 @@ type Utilisateur = {
   id_entreprise?: string;
 };
 
+type Candidature = {
+  id_candidature: string;
+  id_annonce: string;
+  id_user: string;
+  date: string;
+}
+
 export default function EntreprisePage() {
   const router = useRouter();
   const [loading, setLoading] = useState(true);
   const [user, setUser] = useState<Utilisateur | null>(null);
   const [entreprise, setEntreprise] = useState<Entreprise | null>(null);
-  const [annonces, setAnnonces] = useState<Annonce[]>([]);
   const [entreprises, setEntreprises] = useState<Entreprise[]>([]);
-  const [newEntreprise, setNewEntreprise] = useState<string>("");
+  const [annonces, setAnnonces] = useState<Annonce[]>([]);
+  const [candidatures, setCandidature] = useState<Candidature[]>([]);
+  const [selectedAnnonce, setSelectedAnnonce] = useState<Annonce | null>(null)
+
+  const getCandidatures = async (currentUser: Utilisateur) => {
+    try {
+      const res = await api.get<Candidature[]>("candidature/");
+      const filtered = res.data.filter((a) => a.id_user === currentUser.id_user);
+      setCandidature(filtered);
+    } catch (error) {
+      console.log("Erreur chargement candidatures", error);
+      toast.error("Erreur chargement candidatures");
+    }
+  };
+
+  const getEntreprises = async () => {
+    try {
+      const res = await api.get<Entreprise[]>("entreprise/");
+      setEntreprises(res.data);
+    } catch (error) {
+      console.error("Erreur chargement entreprises", error);
+      toast.error("Erreur chargement entreprises");
+    }
+  };
+
+  const getEntreprise = async (id: string) => {
+    try {
+      const res = await api.get<Entreprise>(`entreprise/${id}/`);
+      setEntreprise(res.data);
+    } catch (error) {
+      console.error("Erreur chargement entreprise", error);
+      toast.error("Erreur chargement entreprise");
+    }
+  };
+  const getEntrepriseName = (id: string) => {
+    const entreprise = entreprises.find(e => e.id_entreprise === id);
+    return entreprise ? entreprise.nom_entreprise : id;
+  };
+  const getAnnonces = async (idEntreprise: string) => {
+    try {
+      const res = await api.get<Annonce[]>("annonce/");
+      const filtered = res.data.filter((a) => a.id_entreprise === idEntreprise);
+      setAnnonces(filtered);
+    } catch (error) {
+      console.error("Erreur chargement annonces", error);
+      toast.error("Erreur chargement annonces");
+    }
+  };
+
 
   useEffect(() => {
     const storedUser = localStorage.getItem("user");
     if (!storedUser) return;
-
     const parsedUser: Utilisateur = JSON.parse(storedUser);
     setUser(parsedUser);
-
-    const fetchEntreprises = async () => {
-      try {
-        const res = await api.get<Entreprise[]>("entreprise/");
-        setEntreprises(res.data);
-      } catch (err) {
-        console.error(err);
-        toast.error("Erreur chargement entreprises");
-      }
-    };
-
-    fetchEntreprises();
-  }, []);
-
-  useEffect(() => {
-    if (!user?.id_entreprise) return;
-
-    const fetchEntrepriseAndAnnonces = async () => {
-      try {
-        const resEntreprise = await api.get<Entreprise>(`entreprise/${user.id_entreprise}/`);
-        setEntreprise(resEntreprise.data);
-      } catch (err) {
-        console.error(err);
-        toast.error("Erreur chargement entreprise");
-      }
-
-      try {
-        const resAnnonces = await api.get<Annonce[]>("annonce/");
-        const filtered = resAnnonces.data.filter(
-          (a) => a.id_entreprise === user.id_entreprise
-        );
-        setAnnonces(filtered);
-      } catch (err) {
-        console.error(err);
-        toast.error("Erreur chargement annonces");
-      }
-    };
-
-    fetchEntrepriseAndAnnonces();
-  }, [user?.id_entreprise]);
-
-  const handleCreateEntreprise = async () => {
-    if (!newEntreprise.trim()) return toast.error("Nom requis");
-
-    try {
-      const res = await api.post("entreprise/", { nom_entreprise: newEntreprise });
-      const created = res.data;
-      setEntreprises([...entreprises, created]);
-
-      if (user) {
-        await api.patch(`user/${user.id_user}/`, { id_entreprise: created.id_entreprise });
-        const updatedUser = { ...user, id_entreprise: created.id_entreprise };
-        setUser(updatedUser);
-        localStorage.setItem("user", JSON.stringify(updatedUser));
-        toast.success("Entreprise créée et associée !");
-      }
-
-      setNewEntreprise("");
-    } catch (err) {
-      console.error(err);
-      toast.error("Erreur création entreprise");
+    getEntreprises();
+    if (parsedUser.id_entreprise) {
+      getEntreprise(parsedUser.id_entreprise);
+      getAnnonces(parsedUser.id_entreprise);
     }
-  };
-
-  const handleSelectEntreprise = async (idEntreprise: string) => {
-    if (!user) return;
-    try {
-      await api.patch(`user/${user.id_user}/`, { id_entreprise: idEntreprise });
-      const updatedUser = { ...user, id_entreprise: idEntreprise };
-      setUser(updatedUser);
-      localStorage.setItem("user", JSON.stringify(updatedUser));
-      toast.success("Entreprise associée !");
-    } catch (err) {
-      console.error(err);
-      toast.error("Erreur association entreprise");
-    }
-  };
-
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const storedUser = localStorage.getItem("user");
-        if (!storedUser) return;
-        const parsedUser: Utilisateur = JSON.parse(storedUser);
-        setUser(parsedUser);
-        const resEntreprises = await api.get<Entreprise[]>("entreprise/");
-        setEntreprises(resEntreprises.data);
-
-        if (parsedUser.id_entreprise) {
-          const resEntreprise = await api.get<Entreprise>(
-            `entreprise/${parsedUser.id_entreprise}/`
-          );
-          setEntreprise(resEntreprise.data);
-
-          const resAnnonces = await api.get<Annonce[]>("annonce/");
-          const filtered = resAnnonces.data.filter(
-            (a) => a.id_entreprise === parsedUser.id_entreprise
-          );
-          setAnnonces(filtered);
-        }
-      } catch (err) {
-        console.error(err);
-        toast.error("Erreur lors du chargement des données");
-      }
-    };
-
-    fetchData();
+    getCandidatures(parsedUser);
     setLoading(false);
   }, []);
 
@@ -160,54 +117,16 @@ export default function EntreprisePage() {
     if (!loading && !user) {
       router.push("/connexion");
     }
-  })
+  }, [loading, user]);
 
-
-  if (loading) return (<Loader />)
+  if (loading || !entreprise) return (<Loader />)
   if (!user) return <p className="text-center text-3xl font-bold mb-4 text-white">Veuillez vous connecter pour accéder à cette page.</p>;
-  if (user.employeur_user!==1) return(
+  if (user.employeur_user !== 1) return (
     <p className="text-center text-3xl font-bold mb-4 text-white">Vous devez être recruteur pour accéder à cette page.</p>
   )
-  if (!user.id_entreprise)
-    return (
-      <div className="max-w-md mx-auto p-6 bg-[#f4e8d8] rounded-lg border-4 border-amber-900/30 mt-10">
-        <h2 className="text-xl mb-4">Sélectionnez ou créez votre entreprise</h2>
-
-        <select
-          className="border p-2 w-full mb-2"
-          defaultValue=""
-          onChange={(e) => handleSelectEntreprise(e.target.value)}
-        >
-          <option value="">Sélectionnez une entreprise existante</option>
-          {entreprises.map((e) => (
-            <option key={e.id_entreprise} value={e.id_entreprise}>
-              {e.nom_entreprise}
-            </option>
-          ))}
-        </select>
-
-        <div className="flex gap-2 mt-2">
-          <input
-            type="text"
-            placeholder="Créer une entreprise"
-            className="border p-2 flex-1"
-            value={newEntreprise}
-            onChange={(e) => setNewEntreprise(e.target.value)}
-          />
-          <button
-            onClick={handleCreateEntreprise}
-            className="bg-green-600 text-white px-4 py-2 rounded"
-          >
-            Créer
-          </button>
-        </div>
-      </div>
-    );
-
-  if (!entreprise) return <p className="text-center mt-10">Chargement de l'entreprise...</p>;
 
   return (
-    <div className="min-h-screen bg-cover text-[#5c3a21] p-8">
+    <div className=" bg-cover text-[#5c3a21] p-8">
       <div className="max-w-3xl mx-auto bg-[#f4e8d8] p-6 rounded-lg border-4 border-amber-900/30 shadow-lg">
         <img
           src={entreprise.logo_entreprise}
@@ -218,22 +137,106 @@ export default function EntreprisePage() {
         <p className="text-center text-sm italic mb-4">Secteur : {entreprise.secteur_entreprise}</p>
         <p className="whitespace-pre-wrap mb-6">{entreprise.descrip_entreprise}</p>
 
-        <div className="mt-6">
-          <h2 className="text-2xl mb-4">Toutes les quêtes de cette entreprise</h2>
-          {annonces.length > 0 ? (
-            <ul className="space-y-2">
-              {annonces.map((a) => (
-                <li key={a.id_annonce}>
-                  
-                    {a.titre_poste} - {a.ville_annonce} ({a.cp_annonce})
-                  
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p>Aucune quête pour cette entreprise.</p>
-          )}
-        </div>
+
+      </div>
+      <div className="mt-6">
+        <h2 className="text-center text-3xl font-bold mb-4 text-white">Toutes les quêtes de cette entreprise</h2>
+        {annonces.length > 0 ? (
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-6">
+            {annonces.map((annonce) => (
+              <div key={annonce.id_annonce} className="relative bg-[#f4e8d8] rounded-lg m-1 p-6 border-4 border-amber-900/30 flex flex-col transform hover:scale-105 transition-all duration-300 hover:z-20">
+                <div className="absolute -top-3 left-1/2 -translate-x-1/2 flex flex-col items-center">
+                  <div className="w-4 h-4 bg-[#5c3a21] rounded-full shadow-md"></div>
+                </div>
+                {candidatures.filter(candidature => candidature.id_annonce === annonce.id_annonce).length > 0 &&
+                  <div>
+                    <span className="self-start inline-block bg-gray-100 text-gray-800 text-sm font-medium me-2 px-2.5 py-0.5 rounded-sm dark:bg-gray-700 dark:text-gray-300">
+                      Déjà postulé
+                    </span>
+                  </div>}
+                <h2 className="text-xl font-bold drop-shadow-md">{annonce.titre_poste}</h2>
+                <p className="space-y-2 text-sm">
+                  {annonce.date_publication
+                    ? new Date(annonce.date_publication.split("/").reverse().join("-")).toLocaleDateString("fr-FR", {
+                      day: "2-digit",
+                      month: "long",
+                      year: "numeric",
+                    })
+                    : "Date inconnue"}
+                </p>
+                <p className="space-y-2 text-sm border-t-2 border-amber-300 pt-3 mt-3">
+                  🏰 {getEntrepriseName(annonce.id_entreprise)}
+                </p>
+                <div className="flex flex-col gap-1 text-xs">
+                  <div className="flex items-center gap-1 space-y-2 text-sm border-b-2 border-amber-300 pb-3 mb-3">
+                    📍{annonce.ville_annonce} ({annonce.cp_annonce})
+                  </div>
+                </div>
+
+                <button onClick={() => setSelectedAnnonce(annonce)} className="cursor-pointer mt-auto px-3 py-1 text-sm text-white bg-[#5c3a21] rounded hover:bg-amber-900/30">
+                  Voir plus
+                </button>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <p className="text-white">Aucune quête pour cette entreprise.</p>
+        )}
+
+        {selectedAnnonce && (
+          <div className="fixed inset-0 flex justify-center items-center z-50 p-4">
+            <div className="bg-[#f4e8d8] rounded-lg border-4 border-amber-900/30 w-full max-w-3xl p-6 relative overflow-y-auto max-h-full shadow-xl">
+              <button
+                onClick={() => setSelectedAnnonce(null)}
+                className="absolute top-4 right-4 text-red-500 font-bold text-xl cursor-pointer"
+              >
+                ✕
+              </button>
+              <h2 className="text-2xl font-bold mb-4">{selectedAnnonce.titre_poste}</h2>
+              <Link
+                href={`/entreprise/${selectedAnnonce.id_entreprise}`}
+                className="text-lg font-semibold mb-2 hover:text-amber-900/30 cursor-pointer"
+              >
+                🏰 {getEntrepriseName(selectedAnnonce.id_entreprise)}
+              </Link>
+              <p className="mb-2">
+                📍{selectedAnnonce.ville_annonce} ({selectedAnnonce.cp_annonce})
+              </p>
+              <p className="mb-2">
+                <strong>Type de contrat:</strong> {selectedAnnonce.type_contrat}
+              </p>
+              <p className="mb-2">
+                <strong>Salaire:</strong> {selectedAnnonce.salaire}
+              </p>
+              <p className="mb-2">
+                <strong>Avantages:</strong> {selectedAnnonce.avantage}
+              </p>
+              <p className="mt-4">
+                <strong>Description:</strong>
+              </p>
+              <p className="whitespace-pre-wrap">{selectedAnnonce.descrip_annonce}</p>
+
+              {user && user.employeur_user !== 1 && (
+                candidatures.filter(
+                  (candidature) => candidature.id_annonce === selectedAnnonce.id_annonce
+                ).length === 0 ? (
+                  <Link href={`/annonces/${selectedAnnonce.id_annonce}`}>
+                    <button className="cursor-pointer mt-3 px-3 py-1 text-sm text-white bg-[#5c3a21] rounded hover:bg-amber-900/30">
+                      Postuler
+                    </button>
+                  </Link>
+                ) : (
+                  <button
+                    onClick={() => toast.error("Vous avez déjà postulé à cette annonce")}
+                    className="cursor-pointer mt-3 px-3 py-1 text-sm text-white bg-[#5c3a21] rounded hover:bg-amber-900/30"
+                  >
+                    Postuler
+                  </button>
+                )
+              )}
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );

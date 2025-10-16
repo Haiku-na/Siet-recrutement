@@ -38,8 +38,6 @@ export default function EntreprisePage() {
   const [annonces, setAnnonces] = useState<Annonce[]>([]);
   const [entreprises, setEntreprises] = useState<Entreprise[]>([]);
   const [newEntreprise, setNewEntreprise] = useState<string>("");
-<<<<<<< HEAD
-=======
 
   useEffect(() => {
     const storedUser = localStorage.getItem("user");
@@ -88,7 +86,6 @@ export default function EntreprisePage() {
     fetchEntrepriseAndAnnonces();
   }, [user?.id_entreprise]);
 
->>>>>>> b8bebac232c003f23ca0744e9f062c7839c10a91
   const handleCreateEntreprise = async () => {
     if (!newEntreprise.trim()) return toast.error("Nom requis");
 

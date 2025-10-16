@@ -148,8 +148,7 @@ export default function MonCompte() {
 
           <button
             onClick={handleSave}
-            className="cursor-pointer mt-3 px-3 py-1 text-sm text-white bg-[#5c3a21] rounded hover:bg-amber-900/30"
-          >
+            className="cursor-pointer mt-3 px-3 py-1 text-sm text-white bg-[#5c3a21] rounded hover:bg-amber-900/30">
             Sauvegarder
           </button>
         </div>

@@ -103,35 +103,38 @@ export default function CandidaturesPage() {
       ) : (
         <div className="space-y-4">
           {candidaturesFiltrees.map((c) => (
-            <div
-              key={c.id_candidature}
-              className="bg-[#f4e8d8] p-4 rounded-lg border-2 border-amber-900/30"
-            >
-              <h2 className="text-xl font-semibold">
-                {getAnnonceTitre(c.id_annonce)}
-              </h2>
-              <p>
-                <strong>Candidat:</strong> {c.prenom_user} {c.nom_user}
-              </p>
-              <p>
-                <strong>Message:</strong> {c.message}
-              </p>
-              <p>
-                <strong>CV:</strong>{" "}
+            <div key={c.id_candidature} className="bg-[#f4e8d8] p-4 rounded-lg border-2 border-amber-900/30 grid grid-flow-col" >
+              <div>
+                <h2 className="text-xl font-semibold">
+                  {getAnnonceTitre(c.id_annonce)}
+                </h2>
+                {c.statut === "Acceptée" && (
+                  <p className="text-green-600">{c.statut}</p>
+                )}
+                {c.statut === "Refusée" && (
+                  <p className="text-red-600">{c.statut}</p>
+                )}
+                {c.statut === "En attente" && (
+                  <p className="text-black">{c.statut}</p>
+                )}
+                <p>
+                  <strong>Candidat:</strong> {c.prenom_user} {c.nom_user}
+                </p>
+                <p>
+                  <strong>Message:</strong> {c.message}
+                </p>
+
                 {c.cv ? (
-                  <a href={c.cv} target="_blank" className="text-blue-600 underline">
+                  <a href={c.cv} target="_blank" className="cursor-pointer mt-3 px-3 py-1 text-sm text-white bg-[#5c3a21] rounded hover:bg-amber-900/30">
                     Télécharger le CV
                   </a>
                 ) : ("Non fourni")}
-              </p>
-              <p>
-                <strong>Statut:</strong> {c.statut}
-              </p>
-              <div className="mt-2 flex gap-2">
-                <button onClick={() => updateStatut(c.id_candidature, "Acceptée")} className="bg-green-600 text-white px-3 py-1 rounded">
+              </div>
+              <div className="grid place-content-center gap-4">
+                <button onClick={() => updateStatut(c.id_candidature, "Acceptée")} className="justify-self-end cursor-pointer bg-green-600 text-white px-3 py-1 rounded hover:bg-green-600/30">
                   Accepter
                 </button>
-                <button onClick={() => updateStatut(c.id_candidature, "Refusée")} className="bg-red-600 text-white px-3 py-1 rounded">
+                <button onClick={() => updateStatut(c.id_candidature, "Refusée")} className="cursor-pointer bg-red-600 text-white px-3 py-1 rounded hover:bg-red-600/30">
                   Refuser
                 </button>
               </div>

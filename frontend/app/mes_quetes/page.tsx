@@ -111,7 +111,6 @@ export default function MesQuetes() {
       <div className="container mx-auto px-4">
         <h1 className="text-4xl mb-6 text-white text-center p-3">💼 Gestion de mes annonces</h1>
 
-        {/* Formulaire création */}
         <div className="bg-[#f4e8d8] p-6 rounded-lg border-4 border-amber-900/30 mb-8">
           <h2 className="text-2xl mb-4 font-semibold">Créer une nouvelle annonce</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -172,7 +171,6 @@ export default function MesQuetes() {
           </div>
         </div>
 
-        {/* Liste annonces */}
         {annonces.length === 0 && <p className="text-center text-white">Aucune annonce pour l’instant.</p>}
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">

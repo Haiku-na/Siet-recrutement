@@ -35,7 +35,6 @@ export default function EntreprisePage() {
   const [entreprises, setEntreprises] = useState<Entreprise[]>([]);
   const [newEntreprise, setNewEntreprise] = useState<string>("");
 
-  // Récupération utilisateur et liste entreprises
   useEffect(() => {
     const storedUser = localStorage.getItem("user");
     if (!storedUser) return;
@@ -56,7 +55,6 @@ export default function EntreprisePage() {
     fetchEntreprises();
   }, []);
 
-  // Charger entreprise et annonces dès que user.id_entreprise change
   useEffect(() => {
     if (!user?.id_entreprise) return;
 
@@ -84,7 +82,6 @@ export default function EntreprisePage() {
     fetchEntrepriseAndAnnonces();
   }, [user?.id_entreprise]);
 
-  // Créer une nouvelle entreprise et l'associer à l'utilisateur
   const handleCreateEntreprise = async () => {
     if (!newEntreprise.trim()) return toast.error("Nom requis");
 
@@ -108,7 +105,6 @@ export default function EntreprisePage() {
     }
   };
 
-  // Associer une entreprise existante à l'utilisateur
   const handleSelectEntreprise = async (idEntreprise: string) => {
     if (!user) return;
     try {
@@ -125,7 +121,6 @@ export default function EntreprisePage() {
 
   if (!user) return <p className="text-center mt-10">Veuillez vous connecter pour accéder à cette page.</p>;
 
-  // Si l'utilisateur n'a pas d'entreprise
   if (!user.id_entreprise)
     return (
       <div className="max-w-md mx-auto p-6 bg-[#f4e8d8] rounded-lg border-4 border-amber-900/30 mt-10">

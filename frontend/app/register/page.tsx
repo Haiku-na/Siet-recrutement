@@ -54,14 +54,12 @@ export default function Inscription() {
     try {
       let entrepriseId = selectedEntreprise;
 
-      // Si recruteur sans entreprise sélectionnée → création automatique
       if (role === "recruteur" && selectedEntreprise === "") {
         const resNewEntreprise = await api.post("entreprise/", newEntreprise);
         entrepriseId = resNewEntreprise.data.id_entreprise;
         toast.success("Entreprise créée !");
       }
 
-      // Création d'un FormData pour gérer texte + fichier
       const formData = new FormData();
       formData.append("nom_user", userData.nom_user);
       formData.append("prenom_user", userData.prenom_user);
@@ -77,7 +75,6 @@ export default function Inscription() {
         formData.append("id_entreprise", entrepriseId);
         }
 
-      // Si candidat → ajouter fichier CV
       if (role === "candidat" && userData.cv instanceof File) {
         formData.append("cv", userData.cv);
       }
@@ -102,7 +99,6 @@ export default function Inscription() {
       <div className="w-full max-w-3xl bg-[#f4e8d8] p-8 rounded-2xl border-4 border-amber-900/30 shadow-lg">
         <h1 className="text-3xl font-bold mb-6 text-center text-[#5c3a21]">📝 Inscription</h1>
 
-        {/* Choix du rôle */}
         <div className="mb-6 text-[#5c3a21] flex justify-center gap-6">
           <label className="flex items-center gap-2">
             <input
@@ -126,7 +122,6 @@ export default function Inscription() {
           </label>
         </div>
 
-        {/* Formulaire utilisateur */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6 text-[#5c3a21]">
           <input
             type="text"
@@ -185,7 +180,6 @@ export default function Inscription() {
             onChange={(e) => setUserData({ ...userData, mdp_user: e.target.value })}
           />
 
-          {/* Upload CV uniquement pour les candidats */}
           {role === "candidat" && (
             <input
               type="file"
@@ -198,7 +192,6 @@ export default function Inscription() {
           )}
         </div>
 
-        {/* Gestion des entreprises pour recruteur */}
         {role === "recruteur" && (
           <div className="mb-6">
             <select

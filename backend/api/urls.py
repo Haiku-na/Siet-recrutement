@@ -1,8 +1,6 @@
 from django.contrib import admin
 from django.urls import path
 from . import views
-from django.conf import settings
-from django.conf.urls.static import static
 
 urlpatterns = [
     path('connexion/', views.ConnexionView.as_view(), name='api_connexion'),
@@ -18,5 +16,5 @@ urlpatterns = [
     path('utilisateur/<uuid:id_user>/',views.UserRetrieveUpdateDestroyView.as_view()),
 
     path('candidature/',views.CandidatureListCreateView.as_view()),
-    path('candidature/<uuid:id_candidature>/',views.CandidatureRetrieveUpdateDestroyView.as_view())
-]+ static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+    path('candidature/<uuid:id_candidature>/',views.CandidatureRetrieveUpdateDestroyView.as_view()),
+]

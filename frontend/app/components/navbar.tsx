@@ -19,11 +19,11 @@ export default function Navbar() {
       const storedUser = localStorage.getItem("user");
       if (storedUser) {
         const parsedUser = JSON.parse(storedUser);
-        console.log("Navbar loaded user:", parsedUser); // Debug is_admin
+        console.log("Navbar loaded user:", parsedUser);
         setUser(parsedUser);
       }
     } else {
-      console.log("Navbar context user:", user); // Debug is_admin
+      console.log("Navbar context user:", user);
     }
   }, [user, setUser]);
 
@@ -37,14 +37,12 @@ export default function Navbar() {
         <ul className="flex gap-6">
           <li><Link href="/" className="hover:text-gray-300">Accueil</Link></li>
 
-          {/* Lien Admin */}
           {user?.is_admin && (
             <li>
               <Link href="/admin" className="hover:text-gray-300">Administration</Link>
             </li>
           )}
 
-          {/* Lien Recruteur */}
           {!user?.is_admin && user?.employeur_user === 1 && (
             <>
               <li><Link href="/annonces" className="hover:text-gray-300">Quêtes</Link></li>
@@ -54,7 +52,6 @@ export default function Navbar() {
             </>
           )}
 
-          {/* Lien Candidat */}
           {!user?.is_admin && user && user.employeur_user !== 1 && (
             <>
               <li><Link href="/annonces" className="hover:text-gray-300">Offres</Link></li>
@@ -62,12 +59,10 @@ export default function Navbar() {
             </>
           )}
 
-          {/* Connexion */}
           {!user && (
             <li><Link href="/connexion" className="hover:text-gray-300">Connexion</Link></li>
           )}
 
-          {/* Déconnexion */}
           {user && (
             <li>
               <button onClick={handleLogout} className="hover:text-gray-300">Déconnexion</button>

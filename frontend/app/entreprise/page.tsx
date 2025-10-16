@@ -38,6 +38,57 @@ export default function EntreprisePage() {
   const [annonces, setAnnonces] = useState<Annonce[]>([]);
   const [entreprises, setEntreprises] = useState<Entreprise[]>([]);
   const [newEntreprise, setNewEntreprise] = useState<string>("");
+<<<<<<< HEAD
+=======
+
+  useEffect(() => {
+    const storedUser = localStorage.getItem("user");
+    if (!storedUser) return;
+
+    const parsedUser: Utilisateur = JSON.parse(storedUser);
+    setUser(parsedUser);
+
+    const fetchEntreprises = async () => {
+      try {
+        const res = await api.get<Entreprise[]>("entreprise/");
+        setEntreprises(res.data);
+      } catch (err) {
+        console.error(err);
+        toast.error("Erreur chargement entreprises");
+      }
+    };
+
+    fetchEntreprises();
+  }, []);
+
+  useEffect(() => {
+    if (!user?.id_entreprise) return;
+
+    const fetchEntrepriseAndAnnonces = async () => {
+      try {
+        const resEntreprise = await api.get<Entreprise>(`entreprise/${user.id_entreprise}/`);
+        setEntreprise(resEntreprise.data);
+      } catch (err) {
+        console.error(err);
+        toast.error("Erreur chargement entreprise");
+      }
+
+      try {
+        const resAnnonces = await api.get<Annonce[]>("annonce/");
+        const filtered = resAnnonces.data.filter(
+          (a) => a.id_entreprise === user.id_entreprise
+        );
+        setAnnonces(filtered);
+      } catch (err) {
+        console.error(err);
+        toast.error("Erreur chargement annonces");
+      }
+    };
+
+    fetchEntrepriseAndAnnonces();
+  }, [user?.id_entreprise]);
+
+>>>>>>> b8bebac232c003f23ca0744e9f062c7839c10a91
   const handleCreateEntreprise = async () => {
     if (!newEntreprise.trim()) return toast.error("Nom requis");
 

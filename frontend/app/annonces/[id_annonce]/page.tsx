@@ -161,13 +161,8 @@ export default function Candidater() {
 
   if (loading) return (<Loader />)
   if (user && user.employeur_user === 1) return (
-    <p className="text-center text-3xl font-bold mb-4 text-white">Si vous souhaitez postuler à une annonce utilisez un compte personnel et pas employeur.</p>
+    <p className="text-center text-3xl font-bold mb-4 text-white">Si vous souhaitez postuler à une quête utilisez un compte personnel et pas employeur.</p>
   );
-
-  if (!annonce) return (
-    <p className="text-center mt-10">Chargement...</p>
-  );
-
   return (
     <div className="flex justify-center items-center">
       <form onSubmit={handleSubmit} className="bg-[#f4e8d8] shadow-lg rounded-xl p-8 border-4 border-amber-900/30 w-full max-w-2xl flex flex-col gap-4 mt-3">

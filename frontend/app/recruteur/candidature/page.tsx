@@ -96,7 +96,7 @@ export default function CandidaturesPage() {
   if (loading) return (<Loader />)
   return (
     <div className="container mx-auto p-4">
-      <h1 className="text-3xl font-bold mb-4 text-white">Candidatures reçues</h1>
+      <p className="text-center text-3xl font-bold mb-4 text-white">Candidatures reçues</p>
 
       {candidaturesFiltrees.length === 0 ? (
         <p className="text-white">Aucune candidature reçue pour vos annonces.</p>

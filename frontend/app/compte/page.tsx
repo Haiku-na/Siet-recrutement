@@ -3,6 +3,8 @@
 import { useEffect, useState } from "react";
 import api from "../api";
 import toast from "react-hot-toast";
+import { useRouter } from "next/navigation";
+import Loader from "../components/loader";
 
 type Utilisateur = {
   id_user: string;
@@ -20,6 +22,8 @@ type Utilisateur = {
 };
 
 export default function MonCompte() {
+  const router = useRouter();
+  const [loading, setLoading] = useState(true);
   const [user, setUser] = useState<Utilisateur | null>(null);
   const [form, setForm] = useState<Partial<Utilisateur>>({});
 
@@ -29,6 +33,7 @@ export default function MonCompte() {
       const parsedUser: Utilisateur = JSON.parse(storedUser);
       setUser(parsedUser);
       setForm(parsedUser);
+      setLoading(false);
     }
   }, []);
 
@@ -48,9 +53,12 @@ export default function MonCompte() {
       console.error(error);
     }
   };
-
-  if (!user) return <p>Chargement...</p>;
-
+  useEffect(() => {
+    if (!loading && !user) {
+      router.push("/connexion");
+    }
+  })
+  if (loading || !user) return (<Loader />)
   return (
     <div className="flex justify-center items-center min-h-screen">
       <div className="bg-[#f4e8d8] shadow-lg rounded-xl p-8 border-4 border-amber-900/30 w-full max-w-2xl flex flex-col gap-4 mt-3">

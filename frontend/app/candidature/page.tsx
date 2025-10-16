@@ -99,7 +99,7 @@ export default function MesAnnonces() {
 
     return (
         <div className="container mx-auto px-4">
-            <h1 className="text-4xl mb-6 text-white text-center p-3">💼 Mes Candiatures</h1>
+            <p className="text-center text-3xl font-bold mb-4 text-white">⚔️ Mes Candiatures ⚔️</p>
             <div className="py-8 text-[#5c3a21]">
 
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">

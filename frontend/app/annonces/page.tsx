@@ -116,7 +116,7 @@ export default function Annonces() {
   return (
     <div className="py-8 text-[#5c3a21]">
       <div className="container mx-auto px-4">
-        <h1 className="text-5xl mb-3 drop-shadow-lg text-white text-center p-3">⚔️ Tableau des Quêtes ⚔️</h1>
+        <p className="text-center text-3xl font-bold mb-4 text-white">⚔️ Tableau des Quêtes ⚔️</p>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-6">
           {annonces.map((annonce) => (

@@ -5,7 +5,6 @@ import { useRouter } from "next/navigation";
 import api from "../api";
 import toast from "react-hot-toast";
 
-
 type Table = "utilisateur" | "annonce" | "entreprise" | "candidature";
 
 type Utilisateur = {
@@ -61,6 +60,7 @@ type Candidature = {
 };
 
 export default function AdminPage() {
+  const [loading, setLoading] = useState(true);
   const [user, setUser] = useState<Utilisateur | null>(null);
   const [utilisateurs, setUtilisateurs] = useState<Utilisateur[]>([]);
   const [annonces, setAnnonces] = useState<Annonce[]>([]);
@@ -76,23 +76,6 @@ export default function AdminPage() {
     entreprise: 1,
     candidature: 1,
   });
-
-  useEffect(() => {
-    const storedUser = localStorage.getItem("user");
-    if (storedUser) {
-      const parsedUser: Utilisateur = JSON.parse(storedUser);
-      setUser(parsedUser);
-
-      if (!parsedUser.is_admin) {
-        toast.error("Accès interdit : page réservée aux administrateurs");
-        router.push("/");
-      } else {
-        fetchAll();
-      }
-    } else {
-      router.push("/connexion");
-    }
-  }, []);
 
   const fetchAll = async () => {
     try {
@@ -169,7 +152,6 @@ export default function AdminPage() {
     const currentPage = pages[table];
     const startIndex = (currentPage - 1) * itemsPerPage;
     const paginatedRecords = records.slice(startIndex, startIndex + itemsPerPage);
-
     return (
       <section className="mb-10">
         <h2 className="text-2xl mb-2 capitalize bg-[#d4b08f] p-2 rounded">{table}</h2>
@@ -268,6 +250,26 @@ export default function AdminPage() {
     );
   };
 
+  useEffect(() => {
+    const storedUser = localStorage.getItem("user");
+    if (storedUser) {
+      const parsedUser: Utilisateur = JSON.parse(storedUser);
+      setUser(parsedUser);
+
+      if (!parsedUser.is_admin) {
+        toast.error("Accès interdit : page réservée aux administrateurs");
+        router.push("/");
+      } else {
+        fetchAll();
+        setLoading(false);
+      }
+    } else {
+      router.push("/connexion");
+    }
+  }, []);
+  if (loading) return (
+    <p className="text-center text-3xl font-bold mb-4 text-white">Chargement...</p>
+  )
   return (
     <div className="container mx-auto p-6">
       <h1 className="text-3xl font-bold mb-6">Admin Dashboard</h1>
@@ -275,29 +277,29 @@ export default function AdminPage() {
       {renderTable(
         "utilisateur",
         utilisateurs,
-        ["id_user","nom_user","prenom_user","mail_user","tel_user","adresse_user","cp_user","pays_user","employeur_user","cv","id_entreprise","is_admin"],
-        ["ID","Nom","Prénom","Email","Tel","Adresse","CP","Pays","Employeur","CV","Entreprise","Admin"]
+        ["id_user", "nom_user", "prenom_user", "mail_user", "tel_user", "adresse_user", "cp_user", "pays_user", "employeur_user", "cv", "id_entreprise", "is_admin"],
+        ["ID", "Nom", "Prénom", "Email", "Tel", "Adresse", "CP", "Pays", "Employeur", "CV", "Entreprise", "Admin"]
       )}
 
       {renderTable(
         "annonce",
         annonces,
-        ["id_annonce","id_entreprise","id_recruteur","cp_annonce","ville_annonce","type_contrat","salaire","avantage","titre_poste","descrip_annonce"],
-        ["ID","Entreprise","Recruteur","CP","Ville","Contrat","Salaire","Avantage","Titre","Description"]
+        ["id_annonce", "id_entreprise", "id_recruteur", "cp_annonce", "ville_annonce", "type_contrat", "salaire", "avantage", "titre_poste", "descrip_annonce"],
+        ["ID", "Entreprise", "Recruteur", "CP", "Ville", "Contrat", "Salaire", "Avantage", "Titre", "Description"]
       )}
 
       {renderTable(
         "entreprise",
         entreprises,
-        ["id_entreprise","nom_entreprise","descrip_entreprise","secteur_entreprise","url_site_entreprise","logo_url_entreprise"],
-        ["ID","Nom","Description","Secteur","Site","Logo"]
+        ["id_entreprise", "nom_entreprise", "descrip_entreprise", "secteur_entreprise", "url_site_entreprise", "logo_url_entreprise"],
+        ["ID", "Nom", "Description", "Secteur", "Site", "Logo"]
       )}
 
       {renderTable(
         "candidature",
         candidatures,
-        ["id_candidature","id_annonce","id_user","date","message","nom_user","prenom_user","tel_user","email_user","statut","cv"],
-        ["ID","Annonce","Utilisateur","Date","Message","Nom","Prénom","Tel","Email","Statut","CV"]
+        ["id_candidature", "id_annonce", "id_user", "date", "message", "nom_user", "prenom_user", "tel_user", "email_user", "statut", "cv"],
+        ["ID", "Annonce", "Utilisateur", "Date", "Message", "Nom", "Prénom", "Tel", "Email", "Statut", "CV"]
       )}
     </div>
   );

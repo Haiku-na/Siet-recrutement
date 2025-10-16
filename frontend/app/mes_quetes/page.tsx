@@ -117,7 +117,7 @@ export default function MesQuetes() {
 
 
 
-  if (!user) return <p className="text-center mt-10">Veuillez vous connecter pour accéder à vos annonces.</p>;
+  if (!user) return <p className="text-center text-3xl font-bold mb-4 text-white">Veuillez vous connecter pour accéder à vos annonces.</p>;
 
   return (
     <div className="min-h-screen py-8 bg-cover text-[#5c3a21]">

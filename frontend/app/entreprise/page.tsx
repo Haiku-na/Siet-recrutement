@@ -163,8 +163,10 @@ export default function EntreprisePage() {
 
 
 
-  if (!user) return <p className="text-center mt-10">Veuillez vous connecter pour accéder à cette page.</p>;
-
+  if (!user) return <p className="text-center text-3xl font-bold mb-4 text-white">Veuillez vous connecter pour accéder à cette page.</p>;
+  if (user.employeur_user!==1) return(
+    <p className="text-center text-3xl font-bold mb-4 text-white">Vous devez être recruteur pour accéder à cette page.</p>
+  )
   if (!user.id_entreprise)
     return (
       <div className="max-w-md mx-auto p-6 bg-[#f4e8d8] rounded-lg border-4 border-amber-900/30 mt-10">

@@ -158,8 +158,8 @@ export default function Candidater() {
     }
   }
   )
-  if (loading) return (<Loader />)
 
+  if (loading) return (<Loader />)
   if (user && user.employeur_user === 1) return (
     <p className="text-center text-3xl font-bold mb-4 text-white">Si vous souhaitez postuler à une annonce utilisez un compte personnel et pas employeur.</p>
   );

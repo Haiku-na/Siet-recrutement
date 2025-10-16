@@ -35,8 +35,8 @@ class Candidature(models.Model):
     prenom_user = models.CharField(max_length=100)
     tel_user = PhoneNumberField(region='FR')
     email_user = models.CharField(max_length=100)
-    statut = models.CharField(max_length=50)
-    cv = models.CharField(max_length=500)
+    statut = models.CharField(max_length=50, default= 'En attente')
+    cv = models.FileField(upload_to='cv/', blank=True, null=True)
 
     class Meta:
         db_table = 'candidature'
@@ -69,8 +69,9 @@ class Utilisateur(models.Model):
     pays_user = models.CharField(max_length=100)
     employeur_user = models.IntegerField(blank=True, null=True)
     mdp_user = models.CharField(max_length=100)
-    cv = models.CharField(max_length=200, blank=True, null=True)
+    cv = models.FileField(upload_to='cv/', blank=True, null=True)
     id_entreprise = models.ForeignKey(Entreprise, models.SET_NULL, db_column='id_entreprise', blank=True, null=True)
+    admin_user = models.BooleanField(default=False)
 
     class Meta:
         db_table = 'utilisateur'

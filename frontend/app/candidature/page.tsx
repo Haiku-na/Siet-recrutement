@@ -40,15 +40,16 @@ export default function MesAnnonces() {
     const [candidatures, setCandidatures] = useState<Candidature[]>([]);
 
     const getCandidatures = async (currentUser: Utilisateur) => {
-        try {
-            const res = await api.get<Candidature[]>("candidature/");
-            const filtered = res.data.filter(a => a.id_user === currentUser.id_user);
-            setCandidatures(filtered);
-        } catch (error) {
-            console.error("Erreur chargement annonces", error);
-            toast.error("Erreur chargement annonces");
-        }
-    };
+    try {
+        const res = await api.get<Candidature[]>("candidature/");
+        // Ici id_user est maintenant un UUID string
+        const filtered = res.data.filter(a => a.id_user === currentUser.id_user);
+        setCandidatures(filtered);
+    } catch (error) {
+        console.error("Erreur récupération candidatures :", error);
+        toast.error("Impossible de récupérer vos candidatures.");
+    }
+};
 
     const getAnnonces = async () => {
         try {

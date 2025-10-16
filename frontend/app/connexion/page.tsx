@@ -32,10 +32,15 @@ export default function ConnexionPage() {
                 localStorage.setItem("user", JSON.stringify(data.user));
                 setUser(data.user);
 
-                setTimeout(() => router.push("/annonces"), 1000);
-            } else {
-                setMessage(`Échec: ${data.message || "Erreur inconnue"}`);
-                setIsError(true);
+                setTimeout(() => {
+                    if (data.user.is_admin) {
+                        router.push("/admin"); // Page réservée aux admins
+                    } else if (data.user.employeur_user === 1) {
+                        router.push("/mes_quetes"); // Recruteur
+                    } else {
+                        router.push("/annonces"); // Candidat
+                    }
+                }, 1000);
             }
         } catch (err) {
             setMessage("Erreur réseau. Le serveur est-il accessible ?");

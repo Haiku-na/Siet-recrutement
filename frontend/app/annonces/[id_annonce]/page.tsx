@@ -3,7 +3,6 @@ import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import api from "../../api";
 import toast from "react-hot-toast";
-import Link from "next/link";
 
 type Annonce = {
   id_annonce: string;
@@ -27,7 +26,7 @@ type Candidature = {
   prenom_user: string;
   tel_user: string;
   email_user: string;
-  cv: string;
+  cv: File | string;
   statut: string;
 }
 
@@ -117,9 +116,27 @@ export default function PageAnnonce() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
-      await api.post("candidature/", candidature);
+      const formData = new FormData();
+      formData.append("id_annonce", candidature.id_annonce);
+      formData.append("id_user", candidature.id_user);
+      formData.append("message", candidature.message);
+      formData.append("nom_user", candidature.nom_user);
+      formData.append("prenom_user", candidature.prenom_user);
+      formData.append("tel_user", candidature.tel_user);
+      formData.append("email_user", candidature.email_user);
+      formData.append("statut", candidature.statut);
+
+      // Ajouter le CV seulement si c'est un fichier
+      if (candidature.cv instanceof File) {
+        formData.append("cv", candidature.cv);
+      }
+
+      await api.post("candidature/", formData, {
+        headers: { "Content-Type": "multipart/form-data" },
+      });
+
       setCandidature({
-        id_annonce: ``,
+        id_annonce: "",
         id_user: "",
         message: "",
         nom_user: "",
@@ -130,10 +147,10 @@ export default function PageAnnonce() {
         statut: "",
       });
 
-      toast.success("Candidature envoyée")
+      toast.success("Candidature envoyée !");
     } catch (error) {
       console.error(error);
-      toast.error("Erreur lors de l'envoie de la candidature");
+      toast.error("Erreur lors de l'envoi de la candidature");
     }
   };
 
@@ -143,16 +160,18 @@ export default function PageAnnonce() {
   }, [id_annonce]);
 
   if (user && user.employeur_user === 1) return (
-    <p className="text-center mt-10">Si vous souhaitez postuer à une annonce utilisez un compte personnel et pas employeur.</p>
+    <p className="text-center mt-10">Si vous souhaitez postuler à une annonce utilisez un compte personnel et pas employeur.</p>
   );
 
   if (!annonce) return (
     <p className="text-center mt-10">Chargement...</p>
   );
+
   return (
     <div className="flex justify-center items-center">
       <form onSubmit={handleSubmit} className="bg-[#f4e8d8] shadow-lg rounded-xl p-8 border-4 border-amber-900/30 w-full max-w-2xl flex flex-col gap-4 mt-3">
         <h2 className="text-2xl font-bold text-center text-amber-900 mb-4">Candidater</h2>
+
         <div className="grid grid-cols-2 gap-4">
           <div className="flex flex-col">
             <label className="font-semibold text-amber-900">Prénom</label>
@@ -177,9 +196,17 @@ export default function PageAnnonce() {
 
         <div className="flex flex-col">
           <label className="font-semibold text-amber-900">Upload CV</label>
-          <input type="text" name="cv" value={candidature.cv} onChange={handleChange} required className="border border-amber-900/30 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-amber-700" />
+          <input
+            type="file"
+            accept=".pdf,.doc,.docx"
+            name="cv"
+            onChange={(e) =>
+              setCandidature({ ...candidature, cv: e.target.files?.[0] || "" })
+            }
+            className="border border-amber-900/30 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-amber-700"
+          />
         </div>
-
+        
         <div className="flex flex-col">
           <label className="font-semibold text-amber-900">Message</label>
           <textarea name="message" value={candidature.message} onChange={handleChange} rows={4} required className="border border-amber-900/30 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-amber-700" />

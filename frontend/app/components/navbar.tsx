@@ -1,43 +1,12 @@
 "use client";
-import { useEffect, useState } from "react";
-import api from "../api";
+import { useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import React from "react";
-
-type Utilisateur = {
-  id_user: string;
-  nom_user: string;
-  prenom_user: string;
-  mail_user: string;
-  tel_user: string;
-  adresse_user: string;
-  cp_user: string;
-  pays_user: string;
-  employeur_user: number;
-  mdp_user: string;
-  cv: string;
-  id_entreprise: string;
-};
+import { useUser } from "../contexts/UserContext";
 
 export default function Navbar() {
-  const [user, setUser] = useState<Utilisateur | null>(null);
+  const { user, setUser } = useUser();
   const router = useRouter();
-
- const getCurrentUser = () => {
-  try {
-    const storedUser = localStorage.getItem("user");
-    if (storedUser) {
-      setUser(JSON.parse(storedUser));
-    } else {
-      console.warn("Aucun utilisateur connecté trouvé dans le localStorage.");
-      setUser(null);
-    }
-  } catch (error) {
-    console.error("Erreur récupération utilisateur depuis le localStorage", error);
-  }
-};
-
 
   const handleLogout = () => {
     localStorage.removeItem("user");
@@ -46,13 +15,17 @@ export default function Navbar() {
   };
 
   useEffect(() => {
-    const storedUser = localStorage.getItem("user");
-    if (storedUser) {
-      setUser(JSON.parse(storedUser));
+    if (!user) {
+      const storedUser = localStorage.getItem("user");
+      if (storedUser) {
+        const parsedUser = JSON.parse(storedUser);
+        console.log("Navbar loaded user:", parsedUser); // Debug is_admin
+        setUser(parsedUser);
+      }
     } else {
-      getCurrentUser();
+      console.log("Navbar context user:", user); // Debug is_admin
     }
-  }, []);
+  }, [user, setUser]);
 
   return (
     <div>
@@ -63,26 +36,41 @@ export default function Navbar() {
         </div>
         <ul className="flex gap-6">
           <li><Link href="/" className="hover:text-gray-300">Accueil</Link></li>
-          {user?.employeur_user === 1 ? (
+
+          {/* Lien Admin */}
+          {user?.is_admin && (
+            <li>
+              <Link href="/admin" className="hover:text-gray-300">Administration</Link>
+            </li>
+          )}
+
+          {/* Lien Recruteur */}
+          {!user?.is_admin && user?.employeur_user === 1 && (
             <>
               <li><Link href="/annonces" className="hover:text-gray-300">Quêtes</Link></li>
-              <li><Link href="/entreprise" className="hover:text-gray-300">Mes quêtes</Link></li>
-              <li><Link href="/publier" className="hover:text-gray-300">Publier une quête</Link></li>
+              <li><Link href="/mes_quetes" className="hover:text-gray-300">Mes quêtes</Link></li>
+              <li><Link href="/entreprise" className="hover:text-gray-300">Entreprise</Link></li>
+              <li><Link href="/recruteur/candidature" className="hover:text-gray-300">Candidatures reçues</Link></li>
             </>
-          ) : user ? (
+          )}
+
+          {/* Lien Candidat */}
+          {!user?.is_admin && user && user.employeur_user !== 1 && (
             <>
               <li><Link href="/annonces" className="hover:text-gray-300">Offres</Link></li>
               <li><Link href="/candidature" className="hover:text-gray-300">Mes candidatures</Link></li>
             </>
-          ) : null}
+          )}
+
+          {/* Connexion */}
           {!user && (
             <li><Link href="/connexion" className="hover:text-gray-300">Connexion</Link></li>
           )}
+
+          {/* Déconnexion */}
           {user && (
             <li>
-              <button onClick={handleLogout} className="hover:text-gray-300">
-                Déconnexion
-              </button>
+              <button onClick={handleLogout} className="hover:text-gray-300">Déconnexion</button>
             </li>
           )}
         </ul>

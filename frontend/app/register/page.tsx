@@ -11,7 +11,7 @@ type Entreprise = {
   descrip_entreprise: string;
   secteur_entreprise: string;
   url_site_entreprise: string;
-  logo_url_entreprise: string;
+  logo_entreprise: string;
 };
 
 export default function Inscription() {
@@ -36,7 +36,7 @@ export default function Inscription() {
     descrip_entreprise: "",
     secteur_entreprise: "",
     url_site_entreprise: "",
-    logo_url_entreprise: "",
+    logo_entreprise: "" as File | string,
   });
 
   useEffect(() => {
@@ -57,7 +57,21 @@ export default function Inscription() {
       let entrepriseId = selectedEntreprise;
 
       if (role === "recruteur" && selectedEntreprise === "") {
-        const resNewEntreprise = await api.post("entreprise/", newEntreprise);
+        const entrepriseForm = new FormData();
+
+        entrepriseForm.append("nom_entreprise", newEntreprise.nom_entreprise);
+        entrepriseForm.append("descrip_entreprise", newEntreprise.descrip_entreprise);
+        entrepriseForm.append("secteur_entreprise", newEntreprise.secteur_entreprise);
+        entrepriseForm.append("url_site_entreprise", newEntreprise.url_site_entreprise);
+
+        if (newEntreprise.logo_entreprise instanceof File) {
+          entrepriseForm.append("logo_entreprise", newEntreprise.logo_entreprise);
+        }
+
+        const resNewEntreprise = await api.post("entreprise/", entrepriseForm, {
+          headers: { "Content-Type": "multipart/form-data" },
+        });
+
         entrepriseId = resNewEntreprise.data.id_entreprise;
         toast.success("Entreprise créée !");
       }
@@ -73,25 +87,25 @@ export default function Inscription() {
       formData.append("mdp_user", userData.mdp_user);
       formData.append("employeur_user", role === "recruteur" ? "1" : "0");
 
-        if (role === "recruteur" && entrepriseId) {
+      if (role === "recruteur" && entrepriseId) {
         formData.append("id_entreprise", entrepriseId);
-        }
+      }
 
       if (role === "candidat" && userData.cv instanceof File) {
         formData.append("cv", userData.cv);
       }
 
-    await api.post("utilisateur/", formData, {
-    headers: { "Content-Type": "multipart/form-data" },
-    });
-    toast.success("Inscription réussie !");
-    router.push("/connexion");
+      await api.post("utilisateur/", formData, {
+        headers: { "Content-Type": "multipart/form-data" },
+      });
+      toast.success("Inscription réussie !");
+      router.push("/connexion");
     } catch (error: any) {
-    console.error("Erreur lors de l'inscription :", error);
-    console.log("Détails de l'erreur :", error.response?.data);
-    toast.error("Erreur lors de l'inscription.");
+      console.error("Erreur lors de l'inscription :", error);
+      console.log("Détails de l'erreur :", error.response?.data);
+      toast.error("Erreur lors de l'inscription.");
     }
-};
+  };
 
   return (
     <div className="min-h-screen py-8 bg-[#f4e8d8] flex items-center justify-center">
@@ -236,12 +250,11 @@ export default function Inscription() {
                   }
                 />
                 <input
-                  type="text"
-                  placeholder="URL du logo"
-                  className="p-2 border rounded"
-                  value={newEntreprise.logo_url_entreprise}
+                  type="file"
+                  accept=".jpg, .jpeg, .gif, .webp, .png"
+                  className="p-2 border rounded col-span-1 sm:col-span-2"
                   onChange={(e) =>
-                    setNewEntreprise({ ...newEntreprise, logo_url_entreprise: e.target.value })
+                    setNewEntreprise({ ...newEntreprise, logo_entreprise: e.target.files?.[0] || "" })
                   }
                 />
                 <textarea

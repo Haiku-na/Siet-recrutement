@@ -50,7 +50,7 @@ class Entreprise(models.Model):
     descrip_entreprise = models.CharField(max_length=1000)
     secteur_entreprise = models.CharField(max_length=1000)
     url_site_entreprise = models.CharField(max_length=1000)
-    logo_url_entreprise = models.CharField(max_length=1000)
+    logo_entreprise = models.FileField(upload_to='logo_entreprise/', blank=True, null=True)
 
     class Meta:
         db_table = 'entreprise'

@@ -13,7 +13,7 @@ type Entreprise = {
   descrip_entreprise: string;
   secteur_entreprise: string;
   url_site_entreprise: string;
-  logo_url_entreprise: string;
+  logo_entreprise: string;
 };
 
 type Annonce = {
@@ -210,7 +210,7 @@ export default function EntreprisePage() {
     <div className="min-h-screen bg-cover text-[#5c3a21] p-8">
       <div className="max-w-3xl mx-auto bg-[#f4e8d8] p-6 rounded-lg border-4 border-amber-900/30 shadow-lg">
         <img
-          src={entreprise.logo_url_entreprise}
+          src={entreprise.logo_entreprise}
           alt={entreprise.nom_entreprise}
           className="w-24 h-24 rounded-full mx-auto mb-4"
         />
@@ -224,12 +224,9 @@ export default function EntreprisePage() {
             <ul className="space-y-2">
               {annonces.map((a) => (
                 <li key={a.id_annonce}>
-                  <Link
-                    href={`/annonce/${a.id_annonce}`}
-                    className="text-blue-600 hover:underline"
-                  >
+                  
                     {a.titre_poste} - {a.ville_annonce} ({a.cp_annonce})
-                  </Link>
+                  
                 </li>
               ))}
             </ul>

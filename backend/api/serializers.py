@@ -9,9 +9,10 @@ class AnnonceSerializer(serializers.ModelSerializer):
         read_only_fields = ["id_annonce","date_publication"]
 
 class EntrepriseSerializer(serializers.ModelSerializer):
+    logo_entreprise = serializers.FileField(required=False, allow_null=True)
     class Meta : 
         model = Entreprise
-        fields = ["id_entreprise","nom_entreprise","descrip_entreprise","secteur_entreprise","url_site_entreprise","logo_url_entreprise"]
+        fields = ["id_entreprise","nom_entreprise","descrip_entreprise","secteur_entreprise","url_site_entreprise","logo_entreprise"]
         read_only_fields=["id_entreprise"]
 
 class UserSerializer(serializers.ModelSerializer): 

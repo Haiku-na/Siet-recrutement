@@ -11,7 +11,7 @@ const Actualites: React.FC = () => {
   };
   return (
     <div className="grid grid-cols-1 md:grid-cols-4 gap-6 p-6 w-full max-w-7xl mx-auto">
-      <div className="md:col-span-1 border-4 border-yellow-700 bg-amber-50 hover:not-focus:bg-amber-100 rounded-lg shadow-xl p-6 text-brown-900 font-serif">
+      <div className="md:col-span-1 border-4 border-amber-900/30 bg-[#f4e8d8] hover:not-focus:bg-amber-100 rounded-lg shadow-xl p-6 text-brown-900 font-serif">
         <h3 className="text-lg font-bold underline mb-2 text-[#5c3a21] text-center">
           Rejoignez la Guilde
         </h3>
@@ -29,7 +29,7 @@ const Actualites: React.FC = () => {
         dark:border-red-500 dark:text-red-500 dark:hover:text-white dark:hover:bg-red-600 dark:focus:ring-red-900">
            Nous rejoindre</button>
       </div>
-      <div className="md:col-span-1 border-4 border-yellow-700 bg-amber-50 hover:not-focus:bg-amber-100 rounded-lg shadow-xl p-6 text-brown-900 font-serif">
+      <div className="md:col-span-1 border-4 border-amber-900/30 bg-[#f4e8d8] hover:not-focus:bg-amber-100 rounded-lg shadow-xl p-6 text-brown-900 font-serif">
         <h3 className="text-lg font-bold underline mb-2 text-[#5c3a21] text-center">
           Annonces de la Guilde
         </h3>
@@ -48,7 +48,7 @@ const Actualites: React.FC = () => {
           Restez à l'affût : d'autres missions vous attendent !
         </p>
       </div>
-      <div className="md:col-span-2 border-4 border-yellow-700 bg-amber-50 hover:not-focus:bg-amber-100 rounded-lg shadow-xl p-6 text-brown-900 font-serif overflow-y-auto">
+      <div className="md:col-span-2 border-4 border-amber-900/30 bg-[#f4e8d8] hover:not-focus:bg-amber-100 rounded-lg shadow-xl p-6 text-brown-900 font-serif overflow-y-auto">
         <h2 className="text-xl font-bold mb-4 underline text-[#5c3a21] text-center md:text-left">
           Chroniques du Royaume
         </h2>

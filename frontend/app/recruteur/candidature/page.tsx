@@ -114,7 +114,7 @@ export default function CandidaturesPage() {
       ) : (
         <div className="space-y-4">
           {candidaturesFiltrees.map((c) => (
-            <div key={c.id_candidature} className="bg-[#f4e8d8] p-4 rounded-lg border-2 border-amber-900/30 grid grid-flow-col" >
+            <div key={c.id_candidature} className="bg-[#f4e8d8] p-4 rounded-lg border-2 border-amber-900/30 grid md:grid-flow-col" >
               <div>
                 <h2 className="text-xl font-semibold">
                   {getAnnonceTitre(c.id_annonce)}
@@ -141,11 +141,11 @@ export default function CandidaturesPage() {
                   </a>
                 ) : ("Non fourni")}
               </div>
-              <div className="grid place-content-center gap-4">
-                <button onClick={() => updateStatut(c.id_candidature, "Acceptée")} className="justify-self-end cursor-pointer bg-green-600 text-white px-3 py-1 rounded hover:bg-green-600/30">
+              <div className="flex md:grid md:place-content-end place-content-start content-center gap-4">
+                <button onClick={() => updateStatut(c.id_candidature, "Acceptée")} className="cursor-pointer bg-green-600 text-white p-2 md:p-3 md:px-10 rounded hover:bg-green-600/30">
                   Accepter
                 </button>
-                <button onClick={() => updateStatut(c.id_candidature, "Refusée")} className="cursor-pointer bg-red-600 text-white px-3 py-1 rounded hover:bg-red-600/30">
+                <button onClick={() => updateStatut(c.id_candidature, "Refusée")} className="cursor-pointer bg-red-600 text-white p-2 md:p-3 md:px-10  rounded hover:bg-red-600/30">
                   Refuser
                 </button>
               </div>

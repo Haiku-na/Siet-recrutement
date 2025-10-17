@@ -7,7 +7,7 @@ import { useRouter } from "next/navigation";
 const Actualites: React.FC = () => {
   const router = useRouter();
   const handleConnexion = () => {
-    router.push("/connexion");
+    router.push("/register");
   };
   return (
     <div className="grid grid-cols-1 md:grid-cols-4 gap-6 p-6 w-full max-w-7xl mx-auto">

@@ -62,9 +62,12 @@ export default function Navbar() {
           )}
 
           {!user && (
-            <li><Link href="/connexion" className="hover:text-gray-300">Connexion</Link></li>
+            <>
+              <li><Link href="/register" className="hover:text-gray-300">Rejoins-nous</Link></li>
+              <li><Link href="/connexion" className="hover:text-gray-300">Connexion</Link></li>
+            </>
           )}
-        
+
           {user && (
             <li><Link href="/" onClick={handleLogout} className="cursor-pointer hover:text-gray-300">Déconnexion</Link></li>
           )}

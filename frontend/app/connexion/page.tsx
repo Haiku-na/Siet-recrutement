@@ -82,7 +82,7 @@ export default function ConnexionPage() {
             <div className="bg-[#fdf6e3] border-4 border-[#d2b48c] shadow-xl rounded-xl p-8 w-[90%] max-w-md font-serif">
                 <h1 className="text-3xl text-center text-[#5c3a21]">Bienvenue</h1>
                 <p className="mt-4 text-center text-[#5c3a21]">
-                    L’heure est venue de brandir ton talent.<br />
+                    L'heure est venue de brandir ton talent.<br />
                     Crée ton compte ou connecte-toi pour rejoindre la guilde.
                 </p>
 
@@ -108,7 +108,7 @@ export default function ConnexionPage() {
                     </div>
 
                     <p className="text-[#5c3a21] text-center mt-6">
-                        Point de grimoire ? Forgez votre compte pour entrer dans la guilde!
+                        Point de grimoire ? Forgez votre compte pour entrer dans la guilde!
                     </p>
                     <div className="flex justify-center">
                         <Link href="/register">

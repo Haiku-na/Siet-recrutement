@@ -87,7 +87,13 @@ export default function Inscription() {
       formData.append("nom_user", userData.nom_user);
       formData.append("prenom_user", userData.prenom_user);
       formData.append("mail_user", userData.mail_user);
-      formData.append("tel_user", userData.tel_user);
+
+      const formattedTel = userData.tel_user
+        .replace(/\s+/g, "")           
+        .replace(/^0/, "+33");
+
+      formData.append("tel_user", formattedTel);
+        
       formData.append("adresse_user", userData.adresse_user);
       formData.append("cp_user", userData.cp_user);
       formData.append("pays_user", userData.pays_user);

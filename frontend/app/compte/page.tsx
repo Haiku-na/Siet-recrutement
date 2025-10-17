@@ -32,7 +32,10 @@ export default function MonCompte() {
     if (storedUser) {
       const parsedUser: Utilisateur = JSON.parse(storedUser);
       setUser(parsedUser);
-      setForm(parsedUser);
+      setForm({
+      ...parsedUser,
+      mdp_user: "" 
+    });
     }
     setLoading(false);
 
@@ -44,23 +47,62 @@ export default function MonCompte() {
 
   const handleSave = async () => {
     if (!user) return;
+
+    const requiredFields: (keyof Utilisateur)[] = [
+    "nom_user",
+    "prenom_user",
+    "mail_user",
+    "adresse_user",
+    "cp_user",
+    "pays_user",
+    "tel_user",
+    "mdp_user",
+  ];
+
+  for (const field of requiredFields) {
+    if (!form[field] || form[field]?.toString().trim() === "") {
+      toast.error("Veuillez remplir tous les champs");
+      return;
+    }
+  }
     try {
-      const res = await api.put(`utilisateur/${user.id_user}/`, form);
+      const payload: Partial<Utilisateur> = {
+        nom_user: form.nom_user!,
+        prenom_user: form.prenom_user!,
+        mail_user: form.mail_user!,
+        adresse_user: form.adresse_user!,
+        cp_user: form.cp_user!,
+        pays_user: form.pays_user!,
+        tel_user: form.tel_user!.startsWith("0")
+          ? "+33" + form.tel_user!.substring(1).replace(/\s/g, "")
+          : form.tel_user!.replace(/\s/g, ""),
+        ...(form.mdp_user && form.mdp_user.trim() !== ""
+          ? { mdp_user: form.mdp_user }
+          : {}),
+        ...(user.employeur_user === 1 && form.id_entreprise
+          ? { id_entreprise: form.id_entreprise }
+          : {}),
+      };
+
+      const res = await api.put(`utilisateur/${user.id_user}/`, payload);
+      
       setUser(res.data);
       localStorage.setItem("user", JSON.stringify(res.data));
       toast.success("Informations mises à jour !");
     } catch (error) {
       toast.error("Erreur lors de la mise à jour");
-      console.error(error);
     }
   };
+
   useEffect(() => {
     if (!loading && !user) {
       router.push("/connexion");
       toast.error("Vous devez vous connecter pour accéder à cette page")
     }
   })
+
   if (loading || !user) return (<Loader />)
+
   return (
     <div className="flex justify-center items-center">
       <div className="m-4 bg-[#f4e8d8] shadow-lg rounded-xl p-8 border-4 border-amber-900/30 w-full max-w-2xl flex flex-col gap-4">
@@ -106,6 +148,18 @@ export default function MonCompte() {
               <input type="text" name="id_entreprise" value={form.id_entreprise || ""} readOnly className="border p-2 w-full rounded" />
             </div>
           )}
+            <div>
+              <label className="block">Mot de passe :</label>
+              <input
+                type="password"
+                name="mdp_user"
+                placeholder="Laissez vide pour ne pas changer"
+                value={form.mdp_user || ""}
+                onChange={handleChange}
+                className="border p-2 w-full rounded"
+              />
+            </div>
+          
           <button onClick={handleSave} className="cursor-pointer mt-3 px-3 py-1 text-sm text-white bg-[#5c3a21] rounded hover:bg-amber-900/30">
             Sauvegarder
           </button>

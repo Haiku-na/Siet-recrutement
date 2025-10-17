@@ -19,7 +19,7 @@ const Actualites: React.FC = () => {
           La Guilde cherche de nouveaux talents pour ses partenaires. Rejoignez-nous !
         </p>
         <p className="text-[#5c3a21]">
-          🌟 2 000 membres ont trouvé une mission<br /><br />
+          🌟 2 000 membres ont trouvé une mission<br /><br />
           ⚔️ 500 recrues ont été formées par nos partenaires<br /><br />
           🏰 300 guildes collaborent avec nos talents <br /><br />
           Devenez vous aussi acteur du royaume et trouvez votre mission idéale !
@@ -38,14 +38,14 @@ const Actualites: React.FC = () => {
         </p>
         <ul className="space-y-3 text-sm">
           <li>📜 Réunion des carrières ce samedi au hall principal.</li>
-          <p className="text-[#5c3a21]"> - Ce samedi, lors de la réunion des carrières au hall principal, nos membres ont eu l’occasion de rencontrer les nobles entreprises partenaires et de découvrir de nouvelles alliances.</p>
+          <p className="text-[#5c3a21]"> - Ce samedi, lors de la réunion des carrières au hall principal, nos membres ont eu l'occasion de rencontrer les nobles entreprises partenaires et de découvrir de nouvelles alliances.</p>
           <li>🏰 Marché de Galdor : artisans et fermiers exposent leurs trésors.</li>
           <p className="text-[#5c3a21]"> - une opportunité unique pour nos membres de rencontrer artisans et fermiers, de créer des alliances et de découvrir des missions rémunératrices.</p>
-          <li>🧙‍♂️ Le Conseil des Mages ouvre une nouvelle session d’enchantements nocturnes.</li>
-          <p className="text-[#5c3a21]">nos recrues auront l’occasion d’apprendre de nouveaux sorts et de montrer leur talent pour intégrer les équipes d’élite.</p>
+          <li>🧙‍♂️ Le Conseil des Mages ouvre une nouvelle session d'enchantements nocturnes.</li>
+          <p className="text-[#5c3a21]">nos recrues auront l'occasion d'apprendre de nouveaux sorts et de montrer leur talent pour intégrer les équipes d'élite.</p>
         </ul>
         <p className="text-sm mt-4 text-center italic">
-          Restez à l’affût : d’autres missions vous attendent !
+          Restez à l'affût : d'autres missions vous attendent !
         </p>
       </div>
       <div className="md:col-span-2 border-4 border-yellow-700 bg-amber-50 hover:not-focus:bg-amber-100 rounded-lg shadow-xl p-6 text-brown-900 font-serif overflow-y-auto">
@@ -56,9 +56,9 @@ const Actualites: React.FC = () => {
           <li>⚔️ La bataille de l'Est s'est soldée par une victoire éclatante.</li>
           <li>🏰 Le marché de Galdor ouvre ses portes ce samedi.</li>
           <li>🧙‍♂️ Le Conseil des Mages se réunira à minuit sous la pleine lune.</li>
-          <li>🐉 Des rumeurs parlent d’un dragon aperçu près des montagnes du Nord.</li>
-          <li>👨‍🌾 Les récoltes d’automne battent leur plein : les fermiers de la vallée de Lirien rapportent une abondance de courges et de blé doré.</li>
-          <li>👩‍🍳 Le concours de pâtisserie royale débute ce dimanche : les meilleurs cuisiniers s’affronteront pour le titre de Maître Sucré.</li>
+          <li>🐉 Des rumeurs parlent d'un dragon aperçu près des montagnes du Nord.</li>
+          <li>👨‍🌾 Les récoltes d'automne battent leur plein : les fermiers de la vallée de Lirien rapportent une abondance de courges et de blé doré.</li>
+          <li>👩‍🍳 Le concours de pâtisserie royale débute ce dimanche : les meilleurs cuisiniers s'affronteront pour le titre de Maître Sucré.</li>
           <li>🧵 La guilde des tisserands présente sa nouvelle collection de capes enchantées au salon de la mode magique.</li>
         </ul>
 

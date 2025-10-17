@@ -115,9 +115,16 @@ export default function Candidater() {
       formData.append("message", candidature.message);
       formData.append("nom_user", candidature.nom_user);
       formData.append("prenom_user", candidature.prenom_user);
-      formData.append("tel_user", candidature.tel_user);
       formData.append("email_user", candidature.email_user);
       formData.append("statut", candidature.statut);
+
+      let tel = candidature.tel_user;
+
+      if (tel.startsWith("0")) {
+        tel = "+33" + tel.slice(1);
+      }
+
+      formData.append("tel_user", tel);
 
       if (candidature.cv instanceof File) {
         formData.append("cv", candidature.cv);

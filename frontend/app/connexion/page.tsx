@@ -78,7 +78,7 @@ export default function ConnexionPage() {
     )
     if(!loading && !user)
     return (
-        <div className="mt-4 flex items-center justify-center bg-[url('/backgroundmed.gif')]">
+        <div className="mt-4 flex items-center justify-center">
             <div className="bg-[#fdf6e3] border-4 border-[#d2b48c] shadow-xl rounded-xl p-8 w-[90%] max-w-md font-serif">
                 <h1 className="text-3xl text-center text-[#5c3a21]">Bienvenue</h1>
                 <p className="mt-4 text-center text-[#5c3a21]">

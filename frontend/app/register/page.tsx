@@ -133,7 +133,7 @@ export default function Inscription() {
   )
   if (!loading && !user)
     return (
-      <div className="min-h-screen py-8 bg-[#f4e8d8] flex items-center justify-center">
+      <div className="min-h-screen py-8 flex items-center justify-center">
         <div className="w-full max-w-3xl bg-[#f4e8d8] p-8 rounded-2xl border-4 border-amber-900/30 shadow-lg">
           <h1 className="text-3xl font-bold mb-6 text-center text-[#5c3a21]">📝 Inscription</h1>
 

@@ -25,12 +25,17 @@ dans backend :
 créer environement virtuel : 
 
 
+python3 -m venv env
 
  l'activée, ensuite télécharger tous les requierements et pymsql 
+
+source env/bin/activate
 
 installer les dépendances: 
 pip install -r requirements.txt
 pip install pymysql
+
+python3 manage.py migrate
 
 python manage.py runserver
 

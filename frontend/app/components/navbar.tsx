@@ -67,7 +67,7 @@ export default function Navbar() {
         
           {user && (
             <li>
-              <button onClick={handleLogout} className="hover:text-gray-300">Déconnexion</button>
+              <button onClick={handleLogout} className="cursor-pointer hover:text-gray-300">Déconnexion</button>
             </li>
           )}
         </ul>

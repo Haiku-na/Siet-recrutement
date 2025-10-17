@@ -70,7 +70,7 @@ export default function AdminPage() {
   const [editing, setEditing] = useState<{ table: Table | null; id: string | null }>({ table: null, id: null });
   const [form, setForm] = useState<any>({});
   const router = useRouter();
-  const itemsPerPage = 10;
+  const itemsPerPage = 5;
   const [pages, setPages] = useState({
     utilisateur: 1,
     annonce: 1,
@@ -180,12 +180,23 @@ export default function AdminPage() {
                     <>
                       {fields.map((f) => (
                         <td key={f} className="px-2 py-1 border">
-                          <input
-                            name={f}
-                            value={form[f] || ""}
-                            onChange={handleChange}
-                            className="border rounded w-full p-1"
-                          />
+                          {editing.table === "utilisateur" && f === "mdp_user" ? (
+                            <input
+                              type="password"
+                              name={f}
+                              value={form[f] || ""}
+                              onChange={handleChange}
+                              placeholder="Laisser vide pour ne pas changer"
+                              className="border rounded w-full p-1"
+                            />
+                          ) : (
+                            <input
+                              name={f}
+                              value={form[f] || ""}
+                              onChange={handleChange}
+                              className="border rounded w-full p-1"
+                            />
+                          )}
                         </td>
                       ))}
                       <td className="px-2 py-1 border flex gap-2">
@@ -233,15 +244,15 @@ export default function AdminPage() {
         <div className="flex justify-center gap-2 mt-2">
           <button
             onClick={() => handlePageChange(table, -1, records.length)}
-            className="px-2 py-1 bg-gray-400 text-white rounded hover:bg-gray-500"
+            className="px-4 py-2 bg-[#d2b48c] text-white rounded hover:bg-gray-500"
             disabled={currentPage === 1}
           >
             Précédent
           </button>
-          <span className="px-2 py-1">{currentPage} / {Math.ceil(records.length / itemsPerPage)}</span>
+          <span className="px-2 py-1 text-white">{currentPage} / {Math.ceil(records.length / itemsPerPage)}</span>
           <button
             onClick={() => handlePageChange(table, 1, records.length)}
-            className="px-2 py-1 bg-gray-400 text-white rounded hover:bg-gray-500"
+            className="px-4 py-2 bg-[#d2b48c] text-white rounded hover:bg-gray-500"
             disabled={currentPage === Math.ceil(records.length / itemsPerPage)}
           >
             Suivant
@@ -277,8 +288,8 @@ export default function AdminPage() {
       {renderTable(
         "utilisateur",
         utilisateurs,
-        ["id_user", "nom_user", "prenom_user", "mail_user", "tel_user", "adresse_user", "cp_user", "pays_user", "employeur_user", "cv", "id_entreprise", "is_admin"],
-        ["ID", "Nom", "Prénom", "Email", "Tel", "Adresse", "CP", "Pays", "Employeur", "CV", "Entreprise", "Admin"]
+        ["id_user", "nom_user", "prenom_user", "mail_user", "tel_user", "adresse_user", "cp_user", "pays_user", "employeur_user", "cv", "id_entreprise", "is_admin", "mdp_user"],
+        ["ID", "Nom", "Prénom", "Email", "Tel", "Adresse", "CP", "Pays", "Employeur", "CV", "Entreprise", "Admin","Mot de Passe"]
       )}
 
       {renderTable(

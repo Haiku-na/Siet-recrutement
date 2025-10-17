@@ -62,103 +62,51 @@ export default function MonCompte() {
   })
   if (loading || !user) return (<Loader />)
   return (
-    <div className="flex justify-center items-center min-h-screen">
-      <div className="bg-[#f4e8d8] shadow-lg rounded-xl p-8 border-4 border-amber-900/30 w-full max-w-2xl flex flex-col gap-4 mt-3">
+    <div className="flex justify-center items-center">
+      <div className="m-4 bg-[#f4e8d8] shadow-lg rounded-xl p-8 border-4 border-amber-900/30 w-full max-w-2xl flex flex-col gap-4">
         <h1 className="text-3xl font-bold mb-4">Mon Compte</h1>
-        <div className="space-y-4">
-          <div>
-            <label className="block">Nom :</label>
-            <input
-              type="text"
-              name="nom_user"
-              value={form.nom_user || ""}
-              onChange={handleChange}
-              className="border p-2 w-full rounded"
-            />
+        <div>
+          <div className="flex gap-4 md:flex-row flex-col">
+            <div className="flex-1">
+              <label className="block">Nom :</label>
+              <input type="text" name="nom_user" value={form.nom_user || ""} onChange={handleChange} className="border p-2 w-full rounded" />
+            </div>
+            <div className="flex-1">
+              <label className="block">Prénom :</label>
+              <input type="text" name="prenom_user" value={form.prenom_user || ""} onChange={handleChange} className="border p-2 w-full rounded" />
+            </div>
           </div>
-
-          <div>
-            <label className="block">Prénom :</label>
-            <input
-              type="text"
-              name="prenom_user"
-              value={form.prenom_user || ""}
-              onChange={handleChange}
-              className="border p-2 w-full rounded"
-            />
-          </div>
-
           <div>
             <label className="block">Email :</label>
-            <input
-              type="email"
-              name="mail_user"
-              value={form.mail_user || ""}
-              onChange={handleChange}
-              className="border p-2 w-full rounded"
-            />
+            <input type="email" name="mail_user" value={form.mail_user || ""} onChange={handleChange} className="border p-2 w-full rounded" />
           </div>
 
           <div>
             <label className="block">Téléphone :</label>
-            <input
-              type="text"
-              name="tel_user"
-              value={form.tel_user || ""}
-              onChange={handleChange}
-              className="border p-2 w-full rounded"
-            />
+            <input type="text" name="tel_user" value={form.tel_user || ""} onChange={handleChange} className="border p-2 w-full rounded" />
           </div>
-
           <div>
             <label className="block">Adresse :</label>
-            <input
-              type="text"
-              name="adresse_user"
-              value={form.adresse_user || ""}
-              onChange={handleChange}
-              className="border p-2 w-full rounded"
-            />
+            <input type="text" name="adresse_user" value={form.adresse_user || ""} onChange={handleChange} className="border p-2 w-full rounded" />
           </div>
 
-          <div>
-            <label className="block">Code Postal :</label>
-            <input
-              type="text"
-              name="cp_user"
-              value={form.cp_user || ""}
-              onChange={handleChange}
-              className="border p-2 w-full rounded"
-            />
+          <div className="flex gap-4 md:flex-row flex-col">
+            <div className="flex-1">
+              <label className="block">Code Postal :</label>
+              <input type="text" name="cp_user" value={form.cp_user || ""} onChange={handleChange} className="border p-2 w-full rounded" />
+            </div>
+            <div className="flex-1">
+              <label className="block">Pays :</label>
+              <input type="text" name="pays_user" value={form.pays_user || ""} onChange={handleChange} className="border p-2 w-full rounded" />
+            </div>
           </div>
-
-          <div>
-            <label className="block">Pays :</label>
-            <input
-              type="text"
-              name="pays_user"
-              value={form.pays_user || ""}
-              onChange={handleChange}
-              className="border p-2 w-full rounded"
-            />
-          </div>
-
           {user.employeur_user === 1 && (
             <div>
               <label className="block">Entreprise :</label>
-              <input
-                type="text"
-                name="id_entreprise"
-                value={form.id_entreprise || ""}
-                readOnly
-                className="border p-2 w-full rounded"
-              />
+              <input type="text" name="id_entreprise" value={form.id_entreprise || ""} readOnly className="border p-2 w-full rounded" />
             </div>
           )}
-
-          <button
-            onClick={handleSave}
-            className="cursor-pointer mt-3 px-3 py-1 text-sm text-white bg-[#5c3a21] rounded hover:bg-amber-900/30">
+          <button onClick={handleSave} className="cursor-pointer mt-3 px-3 py-1 text-sm text-white bg-[#5c3a21] rounded hover:bg-amber-900/30">
             Sauvegarder
           </button>
         </div>

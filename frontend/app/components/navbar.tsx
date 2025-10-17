@@ -56,30 +56,30 @@ export default function Navbar() {
     transition-all duration-300 ease-in-out z-20 md:z-auto
     ${menuOpen ? "max-h-screen py-4" : "max-h-0 opacity-0 md:max-h-full md:opacity-100 overflow-hidden"}`}
         >
-          <li className="border-b border-gray-400 md:border-b-0 md:border-1 md:p1-4">
-            <Link href="/" className="hover:text-gray-300">Accueil</Link>
+          <li className="border-b border-gray-400">
+            <Link href="/" className="hover:text-red-300">Accueil</Link>
           </li>
           {user?.is_admin && (
             <li className="border-b border-gray-400">
-              <Link href="/admin" className="hover:text-gray-300">Administration</Link>
+              <Link href="/admin" className="hover:text-red-300">Administration</Link>
             </li>
           )}
           {!user?.is_admin && user?.employeur_user === 1 && (
             <>
               <li className="border-b border-gray-400">
-                <Link href="/annonces" className="hover:text-gray-300">Quêtes</Link>
+                <Link href="/annonces" className="hover:text-red-300">Quêtes</Link>
               </li>
               <li className="border-b border-gray-400">
-                <Link href="/mes_quetes" className="hover:text-gray-300">Mes quêtes</Link>
+                <Link href="/mes_quetes" className="hover:text-red-300">Mes quêtes</Link>
               </li>
               <li className="border-b border-gray-400">
-                <Link href="/entreprise" className="hover:text-gray-300">Entreprise</Link>
+                <Link href="/entreprise" className="hover:text-red-300">Entreprise</Link>
               </li>
               <li className="border-b border-gray-400">
-                <Link href="/recruteur/candidature" className="hover:text-gray-300">Candidatures reçues</Link>
+                <Link href="/recruteur/candidature" className="hover:text-red-300">Candidatures reçues</Link>
               </li>
               <li className="border-b border-gray-400">
-                <Link href="/compte" className="hover:text-gray-300">Mon Compte</Link>
+                <Link href="/compte" className="hover:text-red-300">Mon Compte</Link>
               </li>
             </>
           )}
@@ -87,24 +87,24 @@ export default function Navbar() {
           {!user?.is_admin && user && user.employeur_user !== 1 && (
             <>
               <li className="border-b border-gray-400">
-                <Link href="/annonces" className="hover:text-gray-300">Offres</Link>
+                <Link href="/annonces" className="hover:text-red-300">Offres</Link>
               </li>
               <li className="border-b border-gray-400">
-                <Link href="/candidature" className="hover:text-gray-300">Mes candidatures</Link>
+                <Link href="/candidature" className="hover:text-red-300">Mes candidatures</Link>
               </li>
               <li className="border-b border-gray-400">
-                <Link href="/compte" className="hover:text-gray-300">Mon Compte</Link>
+                <Link href="/compte" className="hover:text-red-300">Mon Compte</Link>
               </li>
             </>
           )}
           {!user && (
             <li className="border-b border-gray-400">
-              <Link href="/connexion" className="hover:text-gray-300">Connexion</Link>
+              <Link href="/connexion" className="hover:text-red-300">Connexion</Link>
             </li>
           )}
           {user && (
             <li className="border-b border-gray-400">
-              <button onClick={handleLogout} className="hover:text-gray-300">Déconnexion</button>
+              <button onClick={handleLogout} className="hover:text-red-300">Déconnexion</button>
             </li>
           )}
         </ul>

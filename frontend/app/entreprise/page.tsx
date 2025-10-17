@@ -101,7 +101,7 @@ export default function EntreprisePage() {
 
   useEffect(() => {
     const storedUser = localStorage.getItem("user");
-    if (!storedUser) return;
+    if (!storedUser) return     setLoading(false);
     const parsedUser: Utilisateur = JSON.parse(storedUser);
     setUser(parsedUser);
     getEntreprises();
@@ -116,11 +116,11 @@ export default function EntreprisePage() {
   useEffect(() => {
     if (!loading && !user) {
       router.push("/connexion");
+      toast.error("Vous devez vous connecter pour accéder à cette page")
     }
   }, [loading, user]);
 
-  if (loading || !entreprise) return (<Loader />)
-  if (!user) return <p className="text-center text-3xl font-bold mb-4 text-white">Veuillez vous connecter pour accéder à cette page.</p>;
+  if (loading || !entreprise || !user) return (<Loader />)
   if (user.employeur_user !== 1) return (
     <p className="text-center text-3xl font-bold mb-4 text-white">Vous devez être recruteur pour accéder à cette page.</p>
   )

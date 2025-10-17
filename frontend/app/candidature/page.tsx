@@ -78,8 +78,8 @@ export default function MesAnnonces() {
             setUser(parsedUser);
             getCandidatures(parsedUser);
             getAnnonces();
-            setLoading(false);
         }
+        setLoading(false);
     }, []);
 
     const stats = {
@@ -88,15 +88,15 @@ export default function MesAnnonces() {
         accepted: candidatures.filter(c => c.statut === "Acceptée").length,
         rejected: candidatures.filter(c => c.statut === "Refusée").length,
     };
+
     useEffect(() => {
         if (!loading && !user) {
             router.push("/connexion");
+            toast.error("Vous devez vous connecter pour accéder à cette page")
         }
     })
 
-    if (loading) return (<Loader />)
-    if (!user) return <p className="text-center mt-10">Veuillez vous connecter pour accéder à vos candidatures.</p>;
-
+    if (loading || !user) return (<Loader />)
     return (
         <div className="container mx-auto px-4">
             <p className="text-center text-3xl font-bold mb-4 text-white">⚔️ Mes Candiatures ⚔️</p>

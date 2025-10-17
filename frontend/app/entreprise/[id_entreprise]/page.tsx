@@ -87,7 +87,7 @@ export default function EntreprisePage() {
   const fetchData = async () => {
     const storedUser = localStorage.getItem("user");
     if (!storedUser) return;
-    
+
     const parsedUser: Utilisateur = JSON.parse(storedUser);
     setUser(parsedUser);
 
@@ -105,17 +105,19 @@ export default function EntreprisePage() {
     setLoading(false);
   }, [id_entreprise]);
 
-
   useEffect(() => {
-    if (!loading && !user) {
-      router.push("/connexion");
+    if (!loading) {
+      if (!user) {
+        toast.error("Vous devez vous connecter pour accéder à cette page");
+        router.push("/connexion");
+      } else if (user && user.employeur_user !== 1) {
+        toast.error("Vous devez être recruteur pour accéder à cette page");
+        router.push("/");
+      }
     }
-  }, [loading, user]);
+  }, [loading, user, router]);
 
-  if (loading) return (<Loader />)
-  if (!entreprise) return <p className="text-center text-white">Entreprise introuvable</p>;
-  if (!user) return <p className="text-center text-3xl font-bold mb-4 text-white">Veuillez vous connecter pour accéder à cette page.</p>;
-
+  if (loading || !user || !entreprise || user.employeur_user!=1) return (<Loader />)
   return (
     <div className=" bg-cover text-[#5c3a21] p-8">
       <div className="max-w-3xl mx-auto bg-[#f4e8d8] p-6 rounded-lg border-4 border-amber-900/30 shadow-lg">

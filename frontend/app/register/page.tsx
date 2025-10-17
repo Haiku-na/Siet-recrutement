@@ -3,6 +3,8 @@ import { useEffect, useState } from "react";
 import api from "../api";
 import toast from "react-hot-toast";
 import { useRouter } from "next/navigation";
+import Loader from "../components/loader";
+
 
 
 type Entreprise = {
@@ -14,9 +16,17 @@ type Entreprise = {
   logo_entreprise: string;
 };
 
+type Utilisateur = {
+  id_user: string;
+  employeur_user: number;
+  id_entreprise?: string;
+};
+
 export default function Inscription() {
+  const [user, setUser] = useState<Utilisateur | null>(null);
   const [role, setRole] = useState<"candidat" | "recruteur">("candidat");
   const router = useRouter();
+  const [loading, setLoading] = useState(true);
   const [userData, setUserData] = useState({
     nom_user: "",
     prenom_user: "",
@@ -39,18 +49,15 @@ export default function Inscription() {
     logo_entreprise: "" as File | string,
   });
 
-  useEffect(() => {
-    const fetchEntreprises = async () => {
-      try {
-        const res = await api.get<Entreprise[]>("entreprise/");
-        setEntreprises(res.data);
-      } catch (error) {
-        console.error("Erreur chargement entreprises", error);
-        toast.error("Impossible de charger les entreprises.");
-      }
-    };
-    fetchEntreprises();
-  }, []);
+  const fetchEntreprises = async () => {
+    try {
+      const res = await api.get<Entreprise[]>("entreprise/");
+      setEntreprises(res.data);
+    } catch (error) {
+      console.error("Erreur chargement entreprises", error);
+      toast.error("Impossible de charger les entreprises.");
+    }
+  };
 
   const handleSubmit = async () => {
     try {
@@ -107,176 +114,194 @@ export default function Inscription() {
     }
   };
 
-  return (
-    <div className="min-h-screen py-8 bg-[#f4e8d8] flex items-center justify-center">
-      <div className="w-full max-w-3xl bg-[#f4e8d8] p-8 rounded-2xl border-4 border-amber-900/30 shadow-lg">
-        <h1 className="text-3xl font-bold mb-6 text-center text-[#5c3a21]">📝 Inscription</h1>
+  useEffect(() => {
+    const storedUser = localStorage.getItem("user");
+    if (!storedUser) {
+      fetchEntreprises();
+    } else {
+      const userData = JSON.parse(storedUser);
+      setUser(userData);
+      toast.success("Vous êtes déjà connecté")
+      router.push("/");
+    }
+    setLoading(false);
+  }, []);
 
-        <div className="mb-6 text-[#5c3a21] flex justify-center gap-6">
-          <label className="flex items-center gap-2">
+
+  if (loading || (!loading && user)) return (
+    <div><Loader /></div>
+  )
+  if (!loading && !user)
+    return (
+      <div className="min-h-screen py-8 bg-[#f4e8d8] flex items-center justify-center">
+        <div className="w-full max-w-3xl bg-[#f4e8d8] p-8 rounded-2xl border-4 border-amber-900/30 shadow-lg">
+          <h1 className="text-3xl font-bold mb-6 text-center text-[#5c3a21]">📝 Inscription</h1>
+
+          <div className="mb-6 text-[#5c3a21] flex justify-center gap-6">
+            <label className="flex items-center gap-2">
+              <input
+                type="radio"
+                name="role"
+                value="candidat"
+                checked={role === "candidat"}
+                onChange={() => setRole("candidat")}
+              />
+              Candidat
+            </label>
+            <label className="flex items-center gap-2">
+              <input
+                type="radio"
+                name="role"
+                value="recruteur"
+                checked={role === "recruteur"}
+                onChange={() => setRole("recruteur")}
+              />
+              Recruteur
+            </label>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6 text-[#5c3a21]">
             <input
-              type="radio"
-              name="role"
-              value="candidat"
-              checked={role === "candidat"}
-              onChange={() => setRole("candidat")}
+              type="text"
+              placeholder="Nom"
+              className="p-2 border rounded"
+              value={userData.nom_user}
+              onChange={(e) => setUserData({ ...userData, nom_user: e.target.value })}
             />
-            Candidat
-          </label>
-          <label className="flex items-center gap-2">
             <input
-              type="radio"
-              name="role"
-              value="recruteur"
-              checked={role === "recruteur"}
-              onChange={() => setRole("recruteur")}
+              type="text"
+              placeholder="Prénom"
+              className="p-2 border rounded"
+              value={userData.prenom_user}
+              onChange={(e) => setUserData({ ...userData, prenom_user: e.target.value })}
             />
-            Recruteur
-          </label>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6 text-[#5c3a21]">
-          <input
-            type="text"
-            placeholder="Nom"
-            className="p-2 border rounded"
-            value={userData.nom_user}
-            onChange={(e) => setUserData({ ...userData, nom_user: e.target.value })}
-          />
-          <input
-            type="text"
-            placeholder="Prénom"
-            className="p-2 border rounded"
-            value={userData.prenom_user}
-            onChange={(e) => setUserData({ ...userData, prenom_user: e.target.value })}
-          />
-          <input
-            type="email"
-            placeholder="Email"
-            className="p-2 border rounded col-span-1 sm:col-span-2"
-            value={userData.mail_user}
-            onChange={(e) => setUserData({ ...userData, mail_user: e.target.value })}
-          />
-          <input
-            type="text"
-            placeholder="Téléphone"
-            className="p-2 border rounded"
-            value={userData.tel_user}
-            onChange={(e) => setUserData({ ...userData, tel_user: e.target.value })}
-          />
-          <input
-            type="text"
-            placeholder="Adresse"
-            className="p-2 border rounded"
-            value={userData.adresse_user}
-            onChange={(e) => setUserData({ ...userData, adresse_user: e.target.value })}
-          />
-          <input
-            type="text"
-            placeholder="Code postal"
-            className="p-2 border rounded"
-            value={userData.cp_user}
-            onChange={(e) => setUserData({ ...userData, cp_user: e.target.value })}
-          />
-          <input
-            type="text"
-            placeholder="Pays"
-            className="p-2 border rounded"
-            value={userData.pays_user}
-            onChange={(e) => setUserData({ ...userData, pays_user: e.target.value })}
-          />
-          <input
-            type="password"
-            placeholder="Mot de passe"
-            className="p-2 border rounded col-span-1 sm:col-span-2"
-            value={userData.mdp_user}
-            onChange={(e) => setUserData({ ...userData, mdp_user: e.target.value })}
-          />
-
-          {role === "candidat" && (
             <input
-              type="file"
-              accept=".pdf,.doc,.docx"
+              type="email"
+              placeholder="Email"
               className="p-2 border rounded col-span-1 sm:col-span-2"
-              onChange={(e) =>
-                setUserData({ ...userData, cv: e.target.files?.[0] || "" })
-              }
+              value={userData.mail_user}
+              onChange={(e) => setUserData({ ...userData, mail_user: e.target.value })}
             />
-          )}
-        </div>
+            <input
+              type="text"
+              placeholder="Téléphone"
+              className="p-2 border rounded"
+              value={userData.tel_user}
+              onChange={(e) => setUserData({ ...userData, tel_user: e.target.value })}
+            />
+            <input
+              type="text"
+              placeholder="Adresse"
+              className="p-2 border rounded"
+              value={userData.adresse_user}
+              onChange={(e) => setUserData({ ...userData, adresse_user: e.target.value })}
+            />
+            <input
+              type="text"
+              placeholder="Code postal"
+              className="p-2 border rounded"
+              value={userData.cp_user}
+              onChange={(e) => setUserData({ ...userData, cp_user: e.target.value })}
+            />
+            <input
+              type="text"
+              placeholder="Pays"
+              className="p-2 border rounded"
+              value={userData.pays_user}
+              onChange={(e) => setUserData({ ...userData, pays_user: e.target.value })}
+            />
+            <input
+              type="password"
+              placeholder="Mot de passe"
+              className="p-2 border rounded col-span-1 sm:col-span-2"
+              value={userData.mdp_user}
+              onChange={(e) => setUserData({ ...userData, mdp_user: e.target.value })}
+            />
 
-        {role === "recruteur" && (
-          <div className="mb-6">
-            <select
-              className="w-full p-2 border rounded mb-4 text-[#5c3a21]"
-              value={selectedEntreprise}
-              onChange={(e) => setSelectedEntreprise(e.target.value)}
-            >
-              <option value="">Créer une nouvelle entreprise</option>
-              {entreprises.map((e) => (
-                <option key={e.id_entreprise} value={e.id_entreprise}>
-                  {e.nom_entreprise}
-                </option>
-              ))}
-            </select>
-
-            {selectedEntreprise === "" && (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-[#5c3a21]">
-                <input
-                  type="text"
-                  placeholder="Nom de l'entreprise"
-                  className="p-2 border rounded col-span-1 sm:col-span-2"
-                  value={newEntreprise.nom_entreprise}
-                  onChange={(e) =>
-                    setNewEntreprise({ ...newEntreprise, nom_entreprise: e.target.value })
-                  }
-                />
-                <input
-                  type="text"
-                  placeholder="Secteur"
-                  className="p-2 border rounded"
-                  value={newEntreprise.secteur_entreprise}
-                  onChange={(e) =>
-                    setNewEntreprise({ ...newEntreprise, secteur_entreprise: e.target.value })
-                  }
-                />
-                <input
-                  type="text"
-                  placeholder="URL du site"
-                  className="p-2 border rounded"
-                  value={newEntreprise.url_site_entreprise}
-                  onChange={(e) =>
-                    setNewEntreprise({ ...newEntreprise, url_site_entreprise: e.target.value })
-                  }
-                />
-                <input
-                  type="file"
-                  accept=".jpg, .jpeg, .gif, .webp, .png"
-                  className="p-2 border rounded col-span-1 sm:col-span-2"
-                  onChange={(e) =>
-                    setNewEntreprise({ ...newEntreprise, logo_entreprise: e.target.files?.[0] || "" })
-                  }
-                />
-                <textarea
-                  placeholder="Description"
-                  className="p-2 border rounded col-span-1 sm:col-span-2"
-                  value={newEntreprise.descrip_entreprise}
-                  onChange={(e) =>
-                    setNewEntreprise({ ...newEntreprise, descrip_entreprise: e.target.value })
-                  }
-                />
-              </div>
+            {role === "candidat" && (
+              <input
+                type="file"
+                accept=".pdf,.doc,.docx"
+                className="p-2 border rounded col-span-1 sm:col-span-2"
+                onChange={(e) =>
+                  setUserData({ ...userData, cv: e.target.files?.[0] || "" })
+                }
+              />
             )}
           </div>
-        )}
 
-        <button
-          onClick={handleSubmit}
-          className="w-full bg-[#5c3a21] text-white p-3 rounded hover:bg-amber-900/30"
-        >
-          S'inscrire
-        </button>
+          {role === "recruteur" && (
+            <div className="mb-6">
+              <select
+                className="w-full p-2 border rounded mb-4 text-[#5c3a21]"
+                value={selectedEntreprise}
+                onChange={(e) => setSelectedEntreprise(e.target.value)}
+              >
+                <option value="">Créer une nouvelle entreprise</option>
+                {entreprises.map((e) => (
+                  <option key={e.id_entreprise} value={e.id_entreprise}>
+                    {e.nom_entreprise}
+                  </option>
+                ))}
+              </select>
+
+              {selectedEntreprise === "" && (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-[#5c3a21]">
+                  <input
+                    type="text"
+                    placeholder="Nom de l'entreprise"
+                    className="p-2 border rounded col-span-1 sm:col-span-2"
+                    value={newEntreprise.nom_entreprise}
+                    onChange={(e) =>
+                      setNewEntreprise({ ...newEntreprise, nom_entreprise: e.target.value })
+                    }
+                  />
+                  <input
+                    type="text"
+                    placeholder="Secteur"
+                    className="p-2 border rounded"
+                    value={newEntreprise.secteur_entreprise}
+                    onChange={(e) =>
+                      setNewEntreprise({ ...newEntreprise, secteur_entreprise: e.target.value })
+                    }
+                  />
+                  <input
+                    type="text"
+                    placeholder="URL du site"
+                    className="p-2 border rounded"
+                    value={newEntreprise.url_site_entreprise}
+                    onChange={(e) =>
+                      setNewEntreprise({ ...newEntreprise, url_site_entreprise: e.target.value })
+                    }
+                  />
+                  <input
+                    type="file"
+                    accept=".jpg, .jpeg, .gif, .webp, .png"
+                    className="p-2 border rounded col-span-1 sm:col-span-2"
+                    onChange={(e) =>
+                      setNewEntreprise({ ...newEntreprise, logo_entreprise: e.target.files?.[0] || "" })
+                    }
+                  />
+                  <textarea
+                    placeholder="Description"
+                    className="p-2 border rounded col-span-1 sm:col-span-2"
+                    value={newEntreprise.descrip_entreprise}
+                    onChange={(e) =>
+                      setNewEntreprise({ ...newEntreprise, descrip_entreprise: e.target.value })
+                    }
+                  />
+                </div>
+              )}
+            </div>
+          )}
+
+          <button
+            onClick={handleSubmit}
+            className="w-full bg-[#5c3a21] text-white p-3 rounded hover:bg-amber-900/30"
+          >
+            S'inscrire
+          </button>
+        </div>
       </div>
-    </div>
-  );
+    );
 }

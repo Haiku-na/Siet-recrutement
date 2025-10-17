@@ -155,11 +155,12 @@ export default function Candidater() {
   useEffect(()=>{
       if (!loading && !user) {
         router.push("/connexion");
+        toast.error("Vous devez vous connecter pour accéder à cette page");
     }
   }
   )
 
-  if (loading) return (<Loader />)
+  if (loading || !user) return (<Loader />)
   if (user && user.employeur_user === 1) return (
     <p className="text-center text-3xl font-bold mb-4 text-white">Si vous souhaitez postuler à une quête utilisez un compte personnel et pas employeur.</p>
   );

@@ -103,16 +103,17 @@ export default function Annonces() {
       getAnnonces();
       getEntreprises();
       getCandidatures(parsedUser);
-      setLoading(false);
     }
+       setLoading(false);
   }, []);
 
   useEffect(() => {
     if (!loading && !user) {
       router.push("/connexion");
+      toast.error("Vous devez vous connecter pour accéder à cette page")
     }
   })
-  if (loading) return (<Loader />)
+  if (loading || !user) return (<Loader />)
   return (
     <div className="py-8 text-[#5c3a21]">
       <div className="container mx-auto px-4">

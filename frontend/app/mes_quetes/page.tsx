@@ -29,7 +29,6 @@ type Utilisateur = {
 export default function MesQuetes() {
   const router = useRouter();
   const [loading, setLoading] = useState(true);
-
   const [user, setUser] = useState<Utilisateur | null>(null);
   const [annonces, setAnnonces] = useState<Annonce[]>([]);
   const [newAnnonce, setNewAnnonce] = useState<Partial<Annonce>>({
@@ -111,15 +110,18 @@ export default function MesQuetes() {
 
 
   useEffect(() => {
-    if (!loading && !user) {
-      router.push("/connexion");
+    if (!loading) {
+      if (!user) {
+        toast.error("Vous devez vous connecter pour accéder à cette page");
+        router.push("/connexion");
+      } else if (user && user.employeur_user !== 1) {
+        toast.error("Vous devez être recruteur pour accéder à cette page");
+        router.push("/");
+      }
     }
-  })
+  }, [loading, user, router]);
 
-
-  if (loading) return (<Loader />)
-  if (!user) return <p className="text-center text-3xl font-bold mb-4 text-white">Veuillez vous connecter pour accéder à vos quêtes.</p>;
-
+  if (loading || !user || user.employeur_user !== 1) return (<Loader />)
   return (
     <div className="min-h-screen py-8 bg-cover text-[#5c3a21]">
       <div className="container mx-auto px-4">

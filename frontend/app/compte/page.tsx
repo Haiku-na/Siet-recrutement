@@ -33,8 +33,9 @@ export default function MonCompte() {
       const parsedUser: Utilisateur = JSON.parse(storedUser);
       setUser(parsedUser);
       setForm(parsedUser);
-      setLoading(false);
     }
+    setLoading(false);
+
   }, []);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -56,6 +57,7 @@ export default function MonCompte() {
   useEffect(() => {
     if (!loading && !user) {
       router.push("/connexion");
+      toast.error("Vous devez vous connecter pour accéder à cette page")
     }
   })
   if (loading || !user) return (<Loader />)

@@ -1,16 +1,28 @@
 "use client";
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useUser } from "../contexts/UserContext";
+import Loader from "../components/loader";
+import toast from "react-hot-toast";
 
+
+type Utilisateur = {
+    id_user: string;
+    employeur_user: number;
+    id_entreprise?: string;
+};
 export default function ConnexionPage() {
     const { setUser } = useUser();
+    const [user, setConnectUser] = useState<Utilisateur | null>(null);
     const router = useRouter();
+    const [loading, setLoading] = useState(true);
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [message, setMessage] = useState("");
     const [isError, setIsError] = useState(false);
+
+
 
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
@@ -36,7 +48,7 @@ export default function ConnexionPage() {
                     if (data.user.is_admin) {
                         router.push("/admin");
                     } else if (data.user.employeur_user === 1) {
-                        router.push("/mes_quetes"); 
+                        router.push("/mes_quetes");
                     } else {
                         router.push("/annonces");
                     }
@@ -49,6 +61,22 @@ export default function ConnexionPage() {
         }
     };
 
+    useEffect(() => {
+        const storedUser = localStorage.getItem("user");
+        if (storedUser) {
+            const userData = JSON.parse(storedUser);
+            toast.success("Vous êtes déjà connecté")
+            setConnectUser(userData);
+            router.push("/");
+        }
+        setLoading(false);
+    }, []);
+
+
+    if (loading || (!loading && user)) return (
+        <div><Loader /></div>
+    )
+    if(!loading && !user)
     return (
         <div className="mt-4 flex items-center justify-center bg-[url('/backgroundmed.gif')]">
             <div className="bg-[#fdf6e3] border-4 border-[#d2b48c] shadow-xl rounded-xl p-8 w-[90%] max-w-md font-serif">

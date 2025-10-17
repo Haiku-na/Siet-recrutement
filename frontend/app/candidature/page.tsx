@@ -102,7 +102,7 @@ export default function MesAnnonces() {
             <p className="text-center text-3xl font-bold mb-4 text-white">⚔️ Mes Candiatures ⚔️</p>
             <div className="py-8 text-[#5c3a21]">
 
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+                <div className="grid grid-cols-2 md:grid-cols-1 gap-4 mb-8">
                     <div className="m-2 bg-[#f4e8d8] border-4 border-amber-900/30 rounded-full">
                         <div className="p-6 text-center">
                             <div className="text-3xl mb-1 text-primary">{stats.total}</div>

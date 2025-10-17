@@ -1,5 +1,5 @@
 "use client";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useUser } from "../contexts/UserContext";
@@ -7,7 +7,7 @@ import { useUser } from "../contexts/UserContext";
 export default function Navbar() {
   const { user, setUser } = useUser();
   const router = useRouter();
-
+  const [isMounted, setIsMounted] = useState(false);
   const handleLogout = () => {
     localStorage.removeItem("user");
     setUser(null);
@@ -15,17 +15,30 @@ export default function Navbar() {
   };
 
   useEffect(() => {
+    setIsMounted(true);
     if (!user) {
       const storedUser = localStorage.getItem("user");
       if (storedUser) {
-        const parsedUser = JSON.parse(storedUser);
-        console.log("Navbar loaded user:", parsedUser);
-        setUser(parsedUser);
+        setUser(JSON.parse(storedUser));
       }
-    } else {
-      console.log("Navbar context user:", user);
     }
   }, [user, setUser]);
+
+  if (!isMounted) {
+    return (
+      <div>
+        <nav className="navbar">
+          <div className="text-4xl font-bold flex items-center gap-2">
+            <img src="/bouclier.webp" className="img1" alt="logo" />
+            QuestJobs
+          </div>
+          <ul className="flex gap-6">
+            <li><Link href="/" className="hover:text-gray-300">Accueil</Link></li>
+          </ul>
+        </nav>
+      </div>
+    );
+  }
 
   return (
     <div>
@@ -38,9 +51,7 @@ export default function Navbar() {
           <li><Link href="/" className="hover:text-gray-300">Accueil</Link></li>
 
           {user?.is_admin && (
-            <li>
-              <Link href="/admin" className="hover:text-gray-300">Administration</Link>
-            </li>
+            <li><Link href="/admin" className="hover:text-gray-300">Administration</Link></li>
           )}
 
           {!user?.is_admin && user?.employeur_user === 1 && (

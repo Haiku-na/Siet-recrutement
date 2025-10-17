@@ -24,15 +24,16 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className="min-h-screen overflow-hidden">
-      <body className={`h-screen bg-cover ${geistSans.variable} ${geistMono.variable} antialiased bg-[url('/backgroundmed.gif')]`} >
-        <div className={`relative flex flex-col h-screen bg-cover bg-no-repeat ${geistSans.variable} ${geistMono.variable} antialiased bg-[url('/backgroundmed.gif')] overflow-x-hidden `} >
+
+      <body className={`h-screen antialiased ${geistSans.variable} bg-cover bg-center bg-no-repeat bg-[url('/backgroundmed.gif')]`}>
+        <div className="relative flex flex-col h-screen overflow-x-hidden">
           <UserProvider>
-            <Toaster />
-            <Navbar />
-            <main className="flex-grow">
-              {children}
-            </main>
-          </UserProvider>
+          <Toaster />
+          <Navbar />
+          <main className="flex-grow">
+            {children}
+          </main>
+        </UserProvider>
           <footer>
             <Footers />
           </footer>

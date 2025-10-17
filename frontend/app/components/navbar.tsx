@@ -73,7 +73,7 @@ export default function Navbar() {
                 <Link href="/mes_quetes" className="hover:text-red-300">Mes quêtes</Link>
               </li>
               <li className="border-b border-gray-400">
-                <Link href="/entreprise" className="hover:text-red-300">Entreprise</Link>
+                <Link href= {`/entreprise/${user.id_entreprise}`} className="hover:text-red-300">Entreprise</Link>
               </li>
               <li className="border-b border-gray-400">
                 <Link href="/recruteur/candidature" className="hover:text-red-300">Candidatures reçues</Link>

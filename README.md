@@ -201,6 +201,12 @@ Les champs affichés sont cohérents avec les colonnes de la table Candidature e
 
 ### Etape 6 :  
 
+ - Une page dédiée `/compte` permet à l'utilisateur de :
+ - Modifier ses données personnelles (nom, prénom, email, téléphone, etc.).
+ - Changer son mot de passe s’il le souhaite.
+ - Mettre à jour les informations côté API via une requête `PUT`.
+ - Les modifications sont sauvegardées dans l’API puis mises à jour dans `localStorage`.
+ 
 - Un système d’inscription (`register/page.tsx`) et de connexion (`connexion/page.tsx`) a été implémenté.
 - Lors de la connexion :
   - Les identifiants sont envoyés via `fetch` à l’API Django (`/api/connexion/`).

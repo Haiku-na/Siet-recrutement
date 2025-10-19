@@ -200,6 +200,23 @@ Si l’utilisateur a déjà postulé, un message l’informe. Les utilisateurs n
 Les champs affichés sont cohérents avec les colonnes de la table Candidature et la communication avec l’API se fait via Axios depuis le frontend Next.js.
 
 ### Etape 6 :  
+
+- Un système d’inscription (`register/page.tsx`) et de connexion (`connexion/page.tsx`) a été implémenté.
+- Lors de la connexion :
+  - Les identifiants sont envoyés via `fetch` à l’API Django (`/api/connexion/`).
+  - Si la connexion est valide, les données utilisateur sont stockées dans le `localStorage`.
+  - Le contexte React `UserContext` permet de gérer l’état global de l'utilisateur connecté.
+  - Une redirection automatique est effectuée selon le rôle :
+    - `admin` → `/admin`
+    - `recruteur` → `/mes_quetes`
+    - `candidat` → `/annonces`
+
+- Si un utilisateur est déjà connecté, les pages de connexion et d’inscription le détectent et le redirigent automatiquement vers la page d’accueil.
+
+---
+
+Lorsqu’un utilisateur est connecté et souhaite postuler à une annonce, ses données personnelles sont automatiquement récupérées via le contexte utilisateur (`useUser`) ou via `localStorage`.
+
 ### Étape 7 :
 
 Une page d’administration permet de gérer toutes les tables de la base (Utilisateur, Annonce, Entreprise, Candidature). 

@@ -2,6 +2,9 @@
 django
 djangorestframework
 
+#Database 
+pymysql
+
 # Database connectors
 mysqlclient
 

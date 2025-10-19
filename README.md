@@ -12,42 +12,52 @@ Il comprend :
 
 ## Technologies Utilisée 
 
-Pour la base de donnée, nous avons choisis d'utiliser MySQL. 
+- Base de donnée : MySQL. 
+- Backend : Django Framework
+- Frontend : Next.JS
 
-Dans frontend : 
-créer un fichier : .env avec dedans : 
+## Mise en place de l'application
 
+#### Frontend 
+
+1) créer un fichier .env à la racine du frontend
+
+y insérer : 
+
+```
 NEXT_PUBLIC_API_URL=http://localhost:8000/
+```
 
+2) Dans le terminal exécuter : `npm install`
 
-dans backend : 
+3) Lancer le frontend : `npm run dev`
 
-créer environement virtuel : 
+##### Backend 
 
+1) créer environement virtuel à la racine du backend: `python -m venv env`
 
-python3 -m venv env
+2) l'activer : 
 
- l'activée, ensuite télécharger tous les requierements et pymsql 
+sur WSL : `source env/bin/activate`
+sur Windows : `env/Scripts/activate`
 
-source env/bin/activate
+3) télécharger les dépendances : `pip install -r requirements.txt`
 
-installer les dépendances: 
-pip install -r requirements.txt
-pip install pymysql
+4) Se connecter à mysql et créer un nouvel utilisateur django : 
 
-python3 manage.py migrate
+`CREATE USER 'django'@'localhost' IDENTIFIED BY 'DjangoPass123!';`
 
-python manage.py runserver
+5) Créer une base de donnée se nommant questjob : `CREATE DATABASE questjob`
 
+6) Donner les droits à l'utilisateur django pour modifier cette base de donnée : 
+```
+GRANT ALL PRIVILEGES ON questjob.* TO 'django'@'localhost';
+FLUSH PRIVILEGES;
+```
 
-dans frontend 
-faire un npm install 
+4) Faire les migrations : `python manage.py migrate`
 
-pour lancer le backend : 
+5) Lancer le serveur : `python manage.py runserver`
 
-
-pour lancer le front 
-
-npm run dev
 
 

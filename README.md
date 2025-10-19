@@ -151,8 +151,31 @@ python manage.py migrate
 ```
 Ces commandes ont permis de générer et d’appliquer les migrations, créant automatiquement les 4 tables liées entre elles. 
 
-### Etape 2 :  
-### Etape 3 :  
+### Etape 2 et 3
+- Un fichier `annonce/page.tsx` qui affiche les annonces du jobboard
+- Faire ppel à une API backend pour récupérer dynamiquement les annonces.
+- Affichage de chaque annonce dans une carte avec :
+    Titre, date de publication, entreprise, lieu
+- Une notification "Déjà postulé" si l'utilisateur a déjà candidaté.
+- Un bouton "Voir plus" qui ouvre une fenêtre sur la même page avec plus de détails (titre, lieu, contrat, salaire, avantages, description).
+
+- L’affichage est conditionnel :
+  - Un clic sur "Voir plus" ouvre l’annonce sélectionnée.
+  - Un second clic ou un clic sur une autre carte la referme.
+
+--- 
+- `api.ts` : Gestion des appels API (non inclus ici).
+- `components/loader.tsx` : Composant de chargement.
+- `types.ts` : Types TypeScript des entités (Annonce, Entreprise, Utilisateur, Candidature).
+
+---
+
+Afin d'afficher la page annonces, il faut :
+- Démarrer le backend si nécessaire.
+- Lancer le frontend :
+   npm install
+   npm run dev
+
 ### Etape 4 :  
 ### Etape 5 :  
 ### Etape 6 :  

@@ -153,7 +153,7 @@ Ces commandes ont permis de générer et d’appliquer les migrations, créant a
 
 ### Etape 2 et 3
 - Un fichier `annonce/page.tsx` qui affiche les annonces du jobboard
-- Faire ppel à une API backend pour récupérer dynamiquement les annonces.
+- Faire appel à une API backend pour récupérer dynamiquement les annonces.
 - Affichage de chaque annonce dans une carte avec :
     Titre, date de publication, entreprise, lieu
 - Une notification "Déjà postulé" si l'utilisateur a déjà candidaté.
@@ -177,64 +177,39 @@ Afin d'afficher la page annonces, il faut :
    npm run dev
 
 ### Etape 4 :  
-### Etape 5 : 
+
+Une structure d’API REST a été mise en place dans le backend Django.
+
+Chaque modèle de la base de données (Utilisateur, Entreprise, Annonce, Candidature) possède un ViewSet correspondant permettant les opérations CRUD.
+
+Les routes sont centralisées dans le fichier `api/urls.py`, puis intégrées dans le routeur principal via urls.py du projet Django.
+
+Sur la page des annonces `app/page.tsx`, le bouton "Voir plus" déclenche l’affichage des informations complètes de l’annonce, via un appel vers l’API.
+
+L'appel est réalisé dynamiquement en front grâce à Axios.
+Les champs affichés sont cohérents avec les colonnes de la base de donnée
 
 ### Étape 5 : Postuler à une annonce
 
-Cette étape permet aux utilisateurs de **soumettre leur candidature** directement depuis la page des annonces.
+Une API REST a été utilisée pour gérer les candidatures. Chaque utilisateur connecté peut postuler à une annonce via la page /annonces/[id_annonce]. 
 
-#### Fonctionnalités principales
-- Ajout d’un **bouton "Postuler"** sur chaque annonce pour les utilisateurs non-employeurs.  
-- Vérification si l’utilisateur a déjà postulé à l’annonce :  
-  - Si oui, le bouton affiche une notification "Vous avez déjà postulé".  
-  - Sinon, le bouton redirige vers le formulaire de candidature.  
+Le formulaire est pré-rempli avec les informations de l’utilisateur et permet d’ajouter un message et un CV. L’envoi déclenche une requête POST vers candidature/ pour créer l’enregistrement dans la base avec le statut "En attente". 
 
-#### Page de candidature
-La page `/annonces/[id_annonce]` permet à l’utilisateur de remplir et envoyer sa candidature :  
-- Les champs du formulaire sont pré-remplis avec les informations de l’utilisateur connecté (nom, prénom, email, téléphone, CV) si l’utilisateur est authentifié.  
-- L’utilisateur peut ajouter un message personnalisé pour l’annonce.  
-- Possibilité d’uploader ou remplacer le CV.  
+Si l’utilisateur a déjà postulé, un message l’informe. Les utilisateurs non-connectés sont redirigés vers /connexion. 
 
-#### Gestion de l’envoi
-- Lors de la soumission du formulaire, les données sont envoyées au backend via une requête POST sur la route `candidature/`.  
-- Le backend enregistre la candidature dans la base de données avec le statut "En attente".  
-- Une notification est affichée pour confirmer l’envoi : `"Candidature envoyée !"`.  
-- Si un utilisateur non connecté tente d’accéder à la page, il est redirigé vers `/connexion` avec un message d’erreur.
-- Les utilisateurs employeurs ne peuvent pas postuler et voient un message expliquant la restriction.
-
-#### Intégration technique
-- **Frontend** : Next.js + React, gestion du formulaire avec `useState` et `FormData` pour l’upload du CV.  
-- **Backend** : Django REST Framework, route `POST /candidature/` pour créer la candidature.  
-- Les candidatures sont liées à l’annonce et à l’utilisateur grâce aux clés étrangères `id_annonce` et `id_user`.
+Les champs affichés sont cohérents avec les colonnes de la table Candidature et la communication avec l’API se fait via Axios depuis le frontend Next.js.
 
 ### Etape 6 :  
 ### Etape 7 : 
 ### Étape 7 : Interface d'administration
 
-Cette étape a permis de créer une **page d'administration** accessible uniquement aux utilisateurs ayant le rôle administrateur. Elle permet de gérer toutes les données de la plateforme : utilisateurs, annonces, entreprises et candidatures.
+Une page d’administration permet de gérer toutes les tables de la base (Utilisateur, Annonce, Entreprise, Candidature). 
 
-#### Fonctionnalités principales
-- **Liste complète des enregistrements** pour chaque table (`utilisateur`, `annonce`, `entreprise`, `candidature`).  
-- **Pagination** : affichage limité à 5 éléments par page avec navigation précédente/suivante.  
-- **Création, modification et suppression** d’enregistrements directement depuis l’interface.  
-  - Les champs des utilisateurs, annonces, entreprises et candidatures peuvent être édités inline.  
-  - La suppression d’un enregistrement demande une confirmation pour éviter les erreurs.  
-- **Gestion des mots de passe utilisateurs** : possibilité de laisser vide pour ne pas modifier le mot de passe.  
-- Les formulaires utilisent des **champs pré-remplis** pour faciliter la modification.  
-- Les utilisateurs non-admin sont **redirigés vers la page principale** avec un message d’erreur s’ils tentent d’accéder à cette page.  
-- L’interface est responsive et utilise des couleurs distinctes pour chaque table afin d’améliorer la lisibilité.  
+Les données sont récupérées via l’API REST et affichées dans des tableaux paginés. Chaque enregistrement peut être créé, modifié ou supprimé via des requêtes POST, PUT et DELETE vers les routes correspondantes. L’accès est limité aux utilisateurs avec le rôle administrateur ; les autres sont redirigés vers la page principale. 
 
-#### Intégration technique
-- **Frontend** : Next.js + React  
-  - Gestion des états avec `useState` pour le formulaire et `useEffect` pour charger les données.  
-  - Utilisation de `FormData` pour gérer les modifications et envois vers l’API.  
-- **Backend** : Django REST Framework  
-  - Routes CRUD pour chaque modèle (`utilisateur/`, `annonce/`, `entreprise/`, `candidature/`)  
-  - Sécurisation de l’accès à l’API via les droits administrateurs.  
-- Les actions **Créer, Modifier, Supprimer** déclenchent des requêtes `POST`, `PUT` et `DELETE` vers l’API.  
+Les champs affichés et modifiables sont cohérents avec les modèles de la base et toutes les modifications sont synchronisées dynamiquement via Axios depuis le frontend.
 
 ### Etape 8 :
-
 
 ## Mise en place de l'application
 

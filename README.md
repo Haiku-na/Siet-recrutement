@@ -153,7 +153,7 @@ Ces commandes ont permis de générer et d’appliquer les migrations, créant a
 
 ### Etape 2 et 3
 - Un fichier `annonce/page.tsx` qui affiche les annonces du jobboard
-- Faire ppel à une API backend pour récupérer dynamiquement les annonces.
+- Faire appel à une API backend pour récupérer dynamiquement les annonces.
 - Affichage de chaque annonce dans une carte avec :
     Titre, date de publication, entreprise, lieu
 - Une notification "Déjà postulé" si l'utilisateur a déjà candidaté.
@@ -177,7 +177,17 @@ Afin d'afficher la page annonces, il faut :
    npm run dev
 
 ### Etape 4 :  
-### Etape 5 : 
+
+Une structure d’API REST a été mise en place dans le backend Django.
+
+Chaque modèle de la base de données (Utilisateur, Entreprise, Annonce, Candidature) possède un ViewSet correspondant permettant les opérations CRUD.
+
+Les routes sont centralisées dans le fichier `api/urls.py`, puis intégrées dans le routeur principal via urls.py du projet Django.
+
+Sur la page des annonces `app/page.tsx`, le bouton "Voir plus" déclenche l’affichage des informations complètes de l’annonce, via un appel vers l’API.
+
+L'appel est réalisé dynamiquement en front grâce à Axios.
+Les champs affichés sont cohérents avec les colonnes de la base de donnée
 
 ### Étape 5 : Postuler à une annonce
 

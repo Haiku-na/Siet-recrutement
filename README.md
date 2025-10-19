@@ -208,8 +208,32 @@ La page `/annonces/[id_annonce]` permet à l’utilisateur de remplir et envoyer
 - Les candidatures sont liées à l’annonce et à l’utilisateur grâce aux clés étrangères `id_annonce` et `id_user`.
 
 ### Etape 6 :  
-### Etape 7 :  
-### Etape 8 :  
+### Etape 7 : 
+### Étape 7 : Interface d'administration
+
+Cette étape a permis de créer une **page d'administration** accessible uniquement aux utilisateurs ayant le rôle administrateur. Elle permet de gérer toutes les données de la plateforme : utilisateurs, annonces, entreprises et candidatures.
+
+#### Fonctionnalités principales
+- **Liste complète des enregistrements** pour chaque table (`utilisateur`, `annonce`, `entreprise`, `candidature`).  
+- **Pagination** : affichage limité à 5 éléments par page avec navigation précédente/suivante.  
+- **Création, modification et suppression** d’enregistrements directement depuis l’interface.  
+  - Les champs des utilisateurs, annonces, entreprises et candidatures peuvent être édités inline.  
+  - La suppression d’un enregistrement demande une confirmation pour éviter les erreurs.  
+- **Gestion des mots de passe utilisateurs** : possibilité de laisser vide pour ne pas modifier le mot de passe.  
+- Les formulaires utilisent des **champs pré-remplis** pour faciliter la modification.  
+- Les utilisateurs non-admin sont **redirigés vers la page principale** avec un message d’erreur s’ils tentent d’accéder à cette page.  
+- L’interface est responsive et utilise des couleurs distinctes pour chaque table afin d’améliorer la lisibilité.  
+
+#### Intégration technique
+- **Frontend** : Next.js + React  
+  - Gestion des états avec `useState` pour le formulaire et `useEffect` pour charger les données.  
+  - Utilisation de `FormData` pour gérer les modifications et envois vers l’API.  
+- **Backend** : Django REST Framework  
+  - Routes CRUD pour chaque modèle (`utilisateur/`, `annonce/`, `entreprise/`, `candidature/`)  
+  - Sécurisation de l’accès à l’API via les droits administrateurs.  
+- Les actions **Créer, Modifier, Supprimer** déclenchent des requêtes `POST`, `PUT` et `DELETE` vers l’API.  
+
+### Etape 8 :
 
 
 ## Mise en place de l'application

@@ -1,0 +1,18 @@
+# Core Django and REST Framework
+django
+djangorestframework
+
+#Database 
+pymysql
+
+# Database connectors
+mysqlclient
+
+# Phone number field support
+django-phonenumber-field[phonenumbers]
+
+# Security and encryption
+cryptography
+
+# CORS middleware
+django-cors-headers

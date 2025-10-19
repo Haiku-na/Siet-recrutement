@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+.htmlpage, .bodypage, .pageroot{
+    height: 100vh;
+    width: 100vw;
+    margin: 0;
+    padding: 0;
+    background-image: url("/backgroundmed.gif");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    overflow: hidden;
+}
+
+.h1page{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 200px;
+    color: hsl(9, 26%, 89%);
+    font-family: Trattatello, fantasy;
+}
+
+
+.navbar {
+  background-color: #e5d6d699; 
+  text-shadow: 1px 1px 2px brown;
+  padding: 1rem 1.5rem;
+  color: aliceblue;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.navbar a {
+  color: white;
+  text-decoration: none;
+}
+
+.navbar a:hover {
+  color: rgb(255, 123, 0); 
+}
+
+.img1{
+    display: inline-block;
+    width: 40px;
+    margin-top: -5%;
+}
+
+
+.Sbar{
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+} 
+
+
+@keyframes tranche{
+  0% {
+    transform: rotate(0deg) translateY(0);
+  }
+  20% {
+    transform: rotate(-45deg) translateY(10px);
+  }
+  40% {
+    transform: rotate(45deg) translateY(-10px);
+  }
+  60% {
+    transform: rotate(-30deg) translateY(5px);
+  }
+  80% {
+    transform: rotate(15deg) translateY(-5px);
+  }
+  100% {
+    transform: rotate(0deg) translateY(0);
+  }
+}
+
+.anime_lodaer {
+  animation: tranche 1s ease-in-out infinite;
+  transform-origin: center;
+}

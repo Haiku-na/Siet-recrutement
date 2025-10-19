@@ -210,6 +210,16 @@ Les champs affichés et modifiables sont cohérents avec les modèles de la base
 
 ### Etape 8 :
 
+Le Job Board a été enrichi avec des fonctionnalités avancées et un style visuel inspiré de l’univers médiéval/fantasy.
+
+Chaque utilisateur peut consulter ses candidatures envoyées via une page dédiée, tandis que les recruteurs peuvent suivre les candidatures reçues pour leurs annonces.
+
+Une page mes annonces permet au recruteur de lister toutes les annonces qui à créées, avec la possibilité de les modifier ou supprimer.
+
+La page d'entreprise affiche toutes les informations de l'entreprise et liste toutes les annonces qui y sont associées.
+
+Toutes les actions sont synchronisées avec la base de données via l’API REST, utilisant les requêtes GET, POST, PUT et DELETE. L’interface a été stylisée pour être agréable et intuitive, en accord avec l’inspiration médiévale/fantasy.
+
 ## Mise en place de l'application
 
 ### Frontend 

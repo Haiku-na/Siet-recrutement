@@ -199,8 +199,6 @@ La page `/annonces/[id_annonce]` permet à l’utilisateur de remplir et envoyer
 - Lors de la soumission du formulaire, les données sont envoyées au backend via une requête POST sur la route `candidature/`.  
 - Le backend enregistre la candidature dans la base de données avec le statut "En attente".  
 - Une notification est affichée pour confirmer l’envoi : `"Candidature envoyée !"`.  
-
-#### Comportement spécifique
 - Si un utilisateur non connecté tente d’accéder à la page, il est redirigé vers `/connexion` avec un message d’erreur.
 - Les utilisateurs employeurs ne peuvent pas postuler et voient un message expliquant la restriction.
 

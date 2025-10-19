@@ -191,11 +191,11 @@ Les champs affichés sont cohérents avec les colonnes de la base de donnée
 
 ### Étape 5 :
 
-Une API REST a été utilisée pour gérer les candidatures. Chaque utilisateur connecté peut postuler à une annonce via la page /annonces/[id_annonce]. 
+Une API REST a été utilisée pour gérer les candidatures. Chaque utilisateur connecté peut postuler à une annonce via la page `/annonces/[id_annonce]`. 
 
 Le formulaire est pré-rempli avec les informations de l’utilisateur et permet d’ajouter un message et un CV. L’envoi déclenche une requête POST vers candidature/ pour créer l’enregistrement dans la base avec le statut "En attente". 
 
-Si l’utilisateur a déjà postulé, un message l’informe. Les utilisateurs non-connectés sont redirigés vers /connexion. 
+Si l’utilisateur a déjà postulé, un message l’informe. Les utilisateurs non-connectés sont redirigés vers `/connexion`. 
 
 Les champs affichés sont cohérents avec les colonnes de la table Candidature et la communication avec l’API se fait via Axios depuis le frontend Next.js.
 

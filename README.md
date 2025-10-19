@@ -61,7 +61,7 @@ Cette base a d’abord été pensée en SQL, puis implémentée sous forme de mo
 #### Modèles créés :
 
 
-- Utilisateur
+- Utilisateur : 
 Représente les comptes utilisateurs de la plateforme (candidats, recruteurs ou administrateurs).
 
 | Champ | Type |
@@ -80,7 +80,7 @@ Représente les comptes utilisateurs de la plateforme (candidats, recruteurs ou 
 | id_entreprise | clé etrangère -> Entreprise |
 | admin_user | BooleanField |
 
-- Entreprise
+- Entreprise :
 Contient les informations relatives aux entreprises proposant des offres.
 
 | Champ | Type |
@@ -92,7 +92,7 @@ Contient les informations relatives aux entreprises proposant des offres.
 | url_site_entreprise | CharField(1000) |
 | logo_entreprise | FileField |
 
-- Annonce 
+- Annonce :
 Représente les offres d’emploi publiées sur la plateforme.
 
 | Champ | Type |
@@ -109,7 +109,7 @@ Représente les offres d’emploi publiées sur la plateforme.
 | date_publication | DateTime |
 
 
-- Candidature
+- Candidature :
 Stocke les candidatures envoyées par les utilisateurs à une annonce.
 
 | Champ | Type |
@@ -151,7 +151,9 @@ python manage.py migrate
 ```
 Ces commandes ont permis de générer et d’appliquer les migrations, créant automatiquement les 4 tables liées entre elles. 
 
---- 
+### Etape 2 :  
+
+
 ## Mise en place de l'application
 
 ### Frontend 

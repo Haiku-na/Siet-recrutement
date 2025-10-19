@@ -49,10 +49,22 @@ T-WEB-501-PAR_11/
 
 ### Etape 1 : Base de donnée 
 
-On commencer par créer la base de donnée en sql, pour cela on à creér 4 table : 
-- Utilisateur
+La première étape du projet consistait à concevoir la base de données permettant de gérer toutes les entités du Job Board :
 
-| Champs | Type |
+- les utilisateurs (candidats, recruteurs, administrateurs),
+- les entreprises,
+- les annonces d’emploi,
+- et les candidatures.
+
+Cette base a d’abord été pensée en SQL, puis implémentée sous forme de modèles Django dans l’application backend.
+
+#### Modèles créés :
+
+
+- Utilisateur
+Représente les comptes utilisateurs de la plateforme (candidats, recruteurs ou administrateurs).
+
+| Champ | Type |
 |------------|------------|
 | id_user | UUID (clé primaire) |
 | nom_user | CharField(100) |
@@ -69,8 +81,9 @@ On commencer par créer la base de donnée en sql, pour cela on à creér 4 tabl
 | admin_user | BooleanField |
 
 - Entreprise
+Contient les informations relatives aux entreprises proposant des offres.
 
-| Champs | Type |
+| Champ | Type |
 |------------|------------|
 | id_entreprise | UUID (clé primaire) |
 | nom_entreprise | CharField(100) |
@@ -80,8 +93,9 @@ On commencer par créer la base de donnée en sql, pour cela on à creér 4 tabl
 | logo_entreprise | FileField |
 
 - Annonce 
+Représente les offres d’emploi publiées sur la plateforme.
 
-| Champs | Type |
+| Champ | Type |
 |------------|------------|
 | id_annonce | UUID (clé primaire) |
 | id_entreprise | clé etrangère -> Entreprise |
@@ -96,8 +110,9 @@ On commencer par créer la base de donnée en sql, pour cela on à creér 4 tabl
 
 
 - Candidature
+Stocke les candidatures envoyées par les utilisateurs à une annonce.
 
-| Champs | Type |
+| Champ | Type |
 |------------|------------|
 | id_candidature | UUID (clé primaire) |
 | id_annonce | clé etrangère -> Annonce |
@@ -111,8 +126,32 @@ On commencer par créer la base de donnée en sql, pour cela on à creér 4 tabl
 | statut | CharField(50) |
 | cv | FileField |
 
+#### Relations entre les tables
+- Une entreprise peut être liée à plusieurs annonces.
+- Un recruteur (utilisateur lié à une entreprise) peut publier plusieurs annonces.
+- Un candidat peut postuler à plusieurs annonces.
+- Une annonce peut recevoir plusieurs candidatures.
 
+#### Serialisation des données 
+Un fichier serializers.py a été ajouté dans l’application Django pour formater les données des modèles en JSON, afin qu’elles puissent être facilement utilisées par le frontend via l'api rest.
 
+#### Mise en place des urls
+Pour permettre la communication entre le frontend et le backend, nous avons configuré les routes de l’api.
+
+Dans le dossier de l’application api/, un fichier urls.py a été créé afin de regrouper toutes les routes vers les différents CRUD des modèles :
+(Utilisateur, Entreprise, Annonce, et Candidature).
+Ensuite, dans le fichier urls.py principal du projet Django (à la racine du backend), nous avons ajouté la route vers notre api. 
+
+#### Migration de la base de données
+
+Enfin, après la configuration des modèles et des routes, nous avons exécuté les commandes suivantes pour créer les tables dans la base de données MySQL :
+```
+python manage.py makemigrations
+python manage.py migrate
+```
+Ces commandes ont permis de générer et d’appliquer les migrations, créant automatiquement les 4 tables liées entre elles. 
+
+--- 
 ## Mise en place de l'application
 
 ### Frontend 

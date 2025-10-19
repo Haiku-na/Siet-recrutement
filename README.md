@@ -189,7 +189,7 @@ Sur la page des annonces `app/page.tsx`, le bouton "Voir plus" déclenche l’af
 L'appel est réalisé dynamiquement en front grâce à Axios.
 Les champs affichés sont cohérents avec les colonnes de la base de donnée
 
-### Étape 5 : Postuler à une annonce
+### Étape 5 :
 
 Une API REST a été utilisée pour gérer les candidatures. Chaque utilisateur connecté peut postuler à une annonce via la page /annonces/[id_annonce]. 
 
@@ -200,8 +200,7 @@ Si l’utilisateur a déjà postulé, un message l’informe. Les utilisateurs n
 Les champs affichés sont cohérents avec les colonnes de la table Candidature et la communication avec l’API se fait via Axios depuis le frontend Next.js.
 
 ### Etape 6 :  
-### Etape 7 : 
-### Étape 7 : Interface d'administration
+### Étape 7 :
 
 Une page d’administration permet de gérer toutes les tables de la base (Utilisateur, Annonce, Entreprise, Candidature). 
 

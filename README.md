@@ -152,6 +152,12 @@ python manage.py migrate
 Ces commandes ont permis de générer et d’appliquer les migrations, créant automatiquement les 4 tables liées entre elles. 
 
 ### Etape 2 :  
+### Etape 3 :  
+### Etape 4 :  
+### Etape 5 :  
+### Etape 6 :  
+### Etape 7 :  
+### Etape 8 :  
 
 
 ## Mise en place de l'application

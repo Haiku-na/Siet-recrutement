@@ -20,7 +20,7 @@ Il comprend :
 
 #### Frontend 
 
-1) créer un fichier .env à la racine du frontend
+1) Créer un fichier .env à la racine du frontend
 
 y insérer : 
 
@@ -34,14 +34,14 @@ NEXT_PUBLIC_API_URL=http://localhost:8000/
 
 ##### Backend 
 
-1) créer environement virtuel à la racine du backend: `python -m venv env`
+1) Créer environement virtuel à la racine du backend: `python -m venv env`
 
-2) l'activer : 
+2) L'activer : 
 
-sur WSL : `source env/bin/activate`
-sur Windows : `env/Scripts/activate`
+Sur WSL : `source env/bin/activate`.
+Sur Windows : `env/Scripts/activate`.
 
-3) télécharger les dépendances : `pip install -r requirements.txt`
+3) Télécharger les dépendances : `pip install -r requirements.txt`
 
 4) Se connecter à mysql et créer un nouvel utilisateur django : 
 

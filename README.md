@@ -289,9 +289,9 @@ GRANT ALL PRIVILEGES ON questjob.* TO 'django'@'localhost';
 FLUSH PRIVILEGES;
 ```
 
-4) Faire les migrations : `python manage.py migrate`
+5) Faire les migrations : `python manage.py migrate`
 
-5) Lancer le serveur : `python manage.py runserver`
+6) Lancer le serveur : `python manage.py runserver`
 
 
 

@@ -177,7 +177,38 @@ Afin d'afficher la page annonces, il faut :
    npm run dev
 
 ### Etape 4 :  
-### Etape 5 :  
+### Etape 5 : 
+
+### Étape 5 : Postuler à une annonce
+
+Cette étape permet aux utilisateurs de **soumettre leur candidature** directement depuis la page des annonces.
+
+#### Fonctionnalités principales
+- Ajout d’un **bouton "Postuler"** sur chaque annonce pour les utilisateurs non-employeurs.  
+- Vérification si l’utilisateur a déjà postulé à l’annonce :  
+  - Si oui, le bouton affiche une notification "Vous avez déjà postulé".  
+  - Sinon, le bouton redirige vers le formulaire de candidature.  
+
+#### Page de candidature
+La page `/annonces/[id_annonce]` permet à l’utilisateur de remplir et envoyer sa candidature :  
+- Les champs du formulaire sont pré-remplis avec les informations de l’utilisateur connecté (nom, prénom, email, téléphone, CV) si l’utilisateur est authentifié.  
+- L’utilisateur peut ajouter un message personnalisé pour l’annonce.  
+- Possibilité d’uploader ou remplacer le CV.  
+
+#### Gestion de l’envoi
+- Lors de la soumission du formulaire, les données sont envoyées au backend via une requête POST sur la route `candidature/`.  
+- Le backend enregistre la candidature dans la base de données avec le statut "En attente".  
+- Une notification est affichée pour confirmer l’envoi : `"Candidature envoyée !"`.  
+
+#### Comportement spécifique
+- Si un utilisateur non connecté tente d’accéder à la page, il est redirigé vers `/connexion` avec un message d’erreur.
+- Les utilisateurs employeurs ne peuvent pas postuler et voient un message expliquant la restriction.
+
+#### Intégration technique
+- **Frontend** : Next.js + React, gestion du formulaire avec `useState` et `FormData` pour l’upload du CV.  
+- **Backend** : Django REST Framework, route `POST /candidature/` pour créer la candidature.  
+- Les candidatures sont liées à l’annonce et à l’utilisateur grâce aux clés étrangères `id_annonce` et `id_user`.
+
 ### Etape 6 :  
 ### Etape 7 :  
 ### Etape 8 :  
